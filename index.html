@@ -3,33 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ascenda 5</title>
-<meta name="description" content="Treino de calistenia: do Rank E ao S.">
+<title>Ascenda 5 · Descubra seu Rank e evolua seus 5 atributos</title>
+<meta name="description" content="Treino de calistenia em forma de jogo: faça a avaliação grátis, descubra seu Rank e suba do E ao S evoluindo Empurrar, Puxar, Pernas, Core e Cardio. Sem academia.">
+<meta property="og:title" content="Qual é o seu Rank? · Ascenda 5">
+<meta property="og:description" content="Avaliação grátis. Treino em casa que só sobe de Rank quando você prova que evoluiu.">
+<meta property="og:image" content="https://ascendacinco.github.io/app/ranks/rank-S.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080C26">
+<link rel="icon" type="image/webp" href="app/icons/icon-96.webp">
 <style>
-  :root { --bg:#080C26; --card:#0F1538; --text:#E8ECFF; --muted:#A9B2D9; --accent:#5CC8FF; }
+  :root { --bg:#080C26; --bg2:#0B1030; --card:#0F1538; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#5CC8FF; --gold:#F5C451; --red:#FF5C7A; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  header a { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .04em; }
-  h1 { font-size: 1.8rem; line-height: 1.2; margin: 24px 0 4px; }
-  h2 { font-size: 1.1rem; margin: 28px 0 6px; color: var(--accent); }
-  p, li { color: var(--muted); }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   a { color: var(--accent); }
-  .meta { font-size: .9rem; }
-  .card { background: var(--card); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
-  .card h2:first-child { margin-top: 0; }
-  .cta { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none; }
-  nav { display:flex; gap:16px; flex-wrap:wrap; margin-top: 40px; font-size: .9rem; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; padding: 18px 0; }
+  header.top img { height: 30px; display:block; }
+  header.top a.small { font-size:.9rem; text-decoration:none; font-weight:600; }
+  .hero { padding: 40px 0 56px; display:grid; gap: 32px; grid-template-columns: 1.1fr .9fr; align-items:center; }
+  .tag { display:inline-block; font: 600 .78rem/1 ui-monospace,Consolas,monospace; letter-spacing:.12em; color:var(--accent); border:1px solid var(--line); padding:6px 10px; border-radius: 6px; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height:1.08; margin: 16px 0 14px; letter-spacing:-.01em; }
+  h1 em { font-style:normal; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 1.12rem; max-width: 34em; }
+  .btn { display:inline-block; margin-top: 22px; padding: 15px 26px; border-radius: 12px; background: var(--accent); color: var(--bg); font-weight: 800; text-decoration:none; font-size: 1.05rem; box-shadow: 0 0 0 1px #8fdcff55, 0 10px 30px #5cc8ff33; }
+  .btn:hover { filter: brightness(1.08); }
+  .fine { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  .hero-art { position:relative; height: 420px; }
+  .hero-art img { position:absolute; bottom:0; border-radius: 16px; border:1px solid var(--line); background: var(--card); object-fit: cover; }
+  .hero-art .e { left:0; width:42%; height: 62%; opacity:.75; }
+  .hero-art .s { right:0; width:58%; height: 100%; box-shadow: 0 0 60px #f5c45133; border-color:#f5c45166; }
+  .hero-art .arrow { position:absolute; left:41.5%; bottom: 30%; text-shadow: 0 0 12px #080C26; color: var(--gold); font-weight:900; font-size: 2rem; }
+  section { padding: 56px 0; }
+  section.alt { background: var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height:1.15; margin: 0 0 10px; }
+  .sub { color: var(--muted); max-width: 40em; margin: 0 0 28px; }
+  .ranks { display:grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .rank { background: var(--card); border:1px solid var(--line); border-radius: 14px; overflow:hidden; text-align:center; }
+  .rank img { width:100%; aspect-ratio: 3/4; object-fit: cover; display:block; }
+  .rank b { display:block; padding: 8px 0; font: 800 1.1rem ui-monospace,Consolas,monospace; }
+  .rank.s { border-color: #f5c45188; } .rank.s b { color: var(--gold); }
+  .steps { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .steps .card::before { counter-increment: s; content: counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 900; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+  .attrs { display:grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .attrs .card { padding: 18px; }
+  .attrs h3 { color: var(--accent); }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .penalty { border-color: #ff5c7a66; } .penalty h3 { color: var(--red); }
+  ul.check { list-style:none; padding:0; margin: 0; }
+  ul.check li { padding-left: 28px; position:relative; margin: 8px 0; color: var(--muted); }
+  ul.check li::before { content: "▸"; position:absolute; left: 6px; color: var(--accent); }
+  .plans { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .plan { display:flex; flex-direction:column; }
+  .plan .price { font-size: 2rem; font-weight: 900; margin: 6px 0 2px; }
+  .plan .price small { font-size: .95rem; color: var(--muted); font-weight: 600; }
+  .plan.best { border-color: #f5c451aa; box-shadow: 0 0 40px #f5c45122; position:relative; }
+  .plan.best .badge { position:absolute; top:-12px; right: 16px; background: var(--gold); color: var(--bg); font-weight: 800; font-size: .78rem; padding: 4px 10px; border-radius: 999px; }
+  .plan ul.check { margin-top: 12px; flex:1; }
+  .trust { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+  .trust div { font-size: .92rem; color: var(--muted); border:1px dashed var(--line); border-radius: 12px; padding: 12px 14px; }
+  .trust b { color: var(--text); display:block; }
+  details { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0; }
+  summary { cursor:pointer; font-weight: 700; }
+  details p { color: var(--muted); margin: 10px 0 2px; }
+  .final { text-align:center; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  footer nav { display:flex; gap: 18px; flex-wrap:wrap; margin-bottom: 10px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; }
+    .hero-art { height: 300px; }
+    .ranks { grid-template-columns: repeat(3, 1fr); }
+    .steps, .plans, .two { grid-template-columns: 1fr; }
+    .attrs { grid-template-columns: 1fr 1fr; }
+    .trust { grid-template-columns: 1fr 1fr; }
+  }
 </style>
 </head>
-<body><main>
-<header><a href="./">ASCENDA 5</a></header>
-<h1>Ascenda 5</h1>
-<p>Treino de calistenia em forma de jornada: faça a avaliação, receba seu Rank e suba do E ao S provando cada passo, com missões que se ajustam ao seu nível e às suas dores.</p>
-<p><a class="cta" href="app/">Abrir o app no navegador</a></p>
-<div class="card">
-<p>Dúvidas, suporte ou parcerias: <a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></p>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="app/brand/logo-horizontal.webp" alt="Ascenda 5">
+    <a class="small" href="app/?utm_source=site&amp;utm_content=topo">Entrar no app</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag">[ SISTEMA DE EVOLUÇÃO ]</span>
+      <h1>Qual é o seu Rank?<br><em>Desperte e suba do E ao S.</em></h1>
+      <p class="lead">Treino de calistenia em forma de jogo. Faça a avaliação grátis, receba seu Rank e evolua seus 5 atributos com missões em casa, sem academia. O Rank só sobe quando você prova que evoluiu.</p>
+      <a class="btn" href="app/?utm_source=site&amp;utm_content=hero">Descobrir meu Rank grátis</a>
+      <p class="fine">Avaliação em cerca de 3 minutos · sem cartão · a partir de 13 anos</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img class="e" src="app/ranks/rank-E.webp" alt="">
+      <span class="arrow">→</span>
+      <img class="s" src="app/ranks/rank-S.webp" alt="">
+    </div>
+  </div>
 </div>
-<nav><a href="./">Início</a><a href="privacidade.html">Política de Privacidade</a><a href="excluir-conta.html">Excluir conta e dados</a><a href="mailto:ascendacinco@gmail.com">Contato</a></nav>
-</main></body>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Seis Ranks. Um caminho.</h2>
+    <p class="sub">Todo mundo começa em algum lugar. A avaliação mostra onde você está hoje, e cada Rank acima exige que você domine os exercícios do anterior.</p>
+    <div class="ranks">
+      <div class="rank"><img src="app/ranks/rank-E.webp" alt="Rank E" loading="lazy"><b>E</b></div>
+      <div class="rank"><img src="app/ranks/rank-D.webp" alt="Rank D" loading="lazy"><b>D</b></div>
+      <div class="rank"><img src="app/ranks/rank-C.webp" alt="Rank C" loading="lazy"><b>C</b></div>
+      <div class="rank"><img src="app/ranks/rank-B.webp" alt="Rank B" loading="lazy"><b>B</b></div>
+      <div class="rank"><img src="app/ranks/rank-A.webp" alt="Rank A" loading="lazy"><b>A</b></div>
+      <div class="rank s"><img src="app/ranks/rank-S.webp" alt="Rank S" loading="lazy"><b>S</b></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="sub">Sem planilha, sem adivinhar o que fazer hoje.</p>
+    <div class="steps">
+      <div class="card"><h3>Faça a avaliação</h3><p>Perguntas rápidas sobre o que você consegue fazer, seu tempo, seu equipamento e suas dores.</p></div>
+      <div class="card"><h3>Receba seu Rank</h3><p>Você vê seu Rank e o pentágono dos 5 atributos, com o ponto fraco destacado.</p></div>
+      <div class="card"><h3>Cumpra as missões</h3><p>O treino do dia vai direto no que precisa subir. Passe no teste de domínio e o próximo nível libera.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Os 5 atributos que você vai evoluir</h2>
+    <p class="sub">Cada atributo tem uma árvore de exercícios, do mais fácil ao mais difícil. Você sobe um degrau por vez.</p>
+    <div class="attrs">
+      <div class="card"><h3>Empurrar</h3><p>Flexões e paralelas: peito, ombro e tríceps.</p></div>
+      <div class="card"><h3>Puxar</h3><p>Barra e remadas: costas e braços. Tem caminho sem barra.</p></div>
+      <div class="card"><h3>Pernas</h3><p>Agachamentos e avanços até as variações de uma perna.</p></div>
+      <div class="card"><h3>Core</h3><p>Prancha e controle do tronco, base de todo o resto.</p></div>
+      <div class="card"><h3>Cardio</h3><p>Fôlego para aguentar o treino e o dia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Feito para quem cansou de começar e parar</h2>
+    <p class="sub">Força de vontade acaba. Sistema não. O Ascenda 5 transforma o treino em missões com regra, progresso visível e consequência.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Para quem é</h3>
+        <ul class="check">
+          <li>Quem quer sair do zero e ganhar força, fôlego e disciplina</li>
+          <li>Quem largou a academia ou nunca se adaptou a ela</li>
+          <li>Quem treina em casa e não sabe qual é o próximo passo</li>
+          <li>Jovens a partir de 13 anos que querem cuidar do físico, com autorização do responsável</li>
+        </ul>
+      </div>
+      <div class="card penalty">
+        <h3>Zona de Penalidade</h3>
+        <p>Faltou no dia combinado? O sistema cobra. Uma missão curta de penalidade para você não perder o ritmo. Ela é grátis, para sempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="planos">
+  <div class="wrap">
+    <h2>Comece grátis. Assine quando quiser mais.</h2>
+    <p class="sub">Sua avaliação, seu Rank e seu histórico são seus e continuam abertos. A assinatura libera o treino completo.</p>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Grátis</h3>
+        <div class="price">R$ 0</div>
+        <ul class="check"><li>Avaliação e Rank</li><li>2 missões por semana</li><li>Zona de Penalidade</li></ul>
+        <a class="btn" href="app/?utm_source=site&amp;utm_content=plano_gratis">Começar grátis</a>
+      </div>
+      <div class="card plan best">
+        <span class="badge">MAIS ESCOLHIDO</span>
+        <h3>Anual</h3>
+        <div class="price">R$ 149,90 <small>/ano</small></div>
+        <p>equivale a R$ 12,49/mês</p>
+        <ul class="check"><li>Todas as missões do seu plano</li><li>Testes de Domínio para subir de Rank</li><li>7 dias grátis no cartão, ou pagamento único no Pix</li></ul>
+        <a class="btn" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
+      </div>
+      <div class="card plan">
+        <h3>Mensal</h3>
+        <div class="price">R$ 19,90 <small>/mês</small></div>
+        <ul class="check"><li>Todas as missões do seu plano</li><li>Testes de Domínio para subir de Rank</li><li>3 dias grátis no cartão</li></ul>
+        <a class="btn" href="app/?utm_source=site&amp;utm_content=plano_mensal">Testar 3 dias grátis</a>
+      </div>
+    </div>
+    <div class="trust">
+      <div><b>Cancele no app</b>Em Configurações, com dois toques. Sem ligar para ninguém.</div>
+      <div><b>7 dias para desistir</b>Pediu, recebe o dinheiro de volta.</div>
+      <div><b>Sem conta no Mercado Pago</b>Cartão de crédito no app ou Pix, com pagamento processado pelo Mercado Pago.</div>
+      <div><b>Seus dados são seus</b>Exporte ou exclua a conta quando quiser.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Para pais e responsáveis</h2>
+    <p class="sub">O Ascenda 5 aceita jovens a partir de 13 anos. Entre 13 e 17, o uso depende da autorização e do acompanhamento de um responsável.</p>
+    <div class="two">
+      <div class="card"><h3>O que o app faz</h3><ul class="check"><li>Treino com o peso do corpo, adaptado ao nível e às dores informadas</li><li>Vídeos curtos só com a execução de cada exercício</li><li>Sem chat, sem perfis públicos e sem contato com estranhos</li></ul></div>
+      <div class="card"><h3>Como fica o pagamento</h3><p>A assinatura deve ser feita por um responsável. O plano grátis já permite conhecer o app antes de qualquer cobrança.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme ou barra, o app usa a seu favor.</p></details>
+    <details><summary>Quanto tempo por dia?</summary><p>Você escolhe na avaliação: de 10 a 75 minutos por sessão, incluindo aquecimento e descanso.</p></details>
+    <details><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí. O próximo exercício só entra quando você domina o atual.</p></details>
+    <details><summary>Tenho dor no joelho, punho ou ombro. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
+    <details><summary>Preciso ter conta no Mercado Pago?</summary><p>Não. Você paga com cartão de crédito dentro do próprio app ou, no plano anual, com Pix.</p></details>
+    <details><summary>Como cancelo?</summary><p>No app, em Configurações → Assinatura → Cancelar renovação. Nada mais é cobrado e o acesso continua até o fim do período pago.</p></details>
+    <details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta pelo e-mail de contato.</p></details>
+    <details><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador. A versão da Google Play está a caminho.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>O primeiro passo leva 3 minutos.</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Descubra seu Rank agora. Se não fizer sentido para você, não custou nada.</p>
+    <a class="btn" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank grátis</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <nav><a href="app/">Abrir o app</a><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav>
+    <p>Ascenda 5 é um app de treino e não substitui orientação médica. Em caso de dor forte, lesão ou condição de saúde, procure um profissional antes de treinar.</p>
+    <p>Desenvolvedor independente (pessoa física) · Pagamentos processados pelo Mercado Pago.</p>
+  </footer>
+</div>
+</body>
 </html>
