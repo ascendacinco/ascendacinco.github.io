@@ -416,6 +416,39 @@
     seg.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     mission.src = b.dataset.img; note.textContent = b.dataset.note;
   }));
+
+  // Preserva utm_source/utm_medium/utm_campaign da visita (ex.: Instagram, TikTok) ao clicar nos links do app.
+  const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  const incoming = new URLSearchParams(location.search);
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('ascenda5:utm') || '{}') || {}; } catch {}
+  const utm = { ...saved };
+  let hasIncoming = false;
+  utmKeys.forEach((k) => {
+    const v = incoming.get(k);
+    if (v && v.trim()) { utm[k] = v.trim(); hasIncoming = true; }
+  });
+  if (hasIncoming) {
+    try { sessionStorage.setItem('ascenda5:utm', JSON.stringify(utm)); } catch {}
+  }
+  if (utm.utm_source || utm.utm_medium || utm.utm_campaign) {
+    document.querySelectorAll('a[href^="app/"]').forEach((a) => {
+      const raw = a.getAttribute('href');
+      if (!raw) return;
+      const hashIdx = raw.indexOf('#');
+      const baseAndQuery = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+      const hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+      const qIdx = baseAndQuery.indexOf('?');
+      const pathPart = qIdx >= 0 ? baseAndQuery.slice(0, qIdx) : baseAndQuery;
+      const params = new URLSearchParams(qIdx >= 0 ? baseAndQuery.slice(qIdx + 1) : '');
+      if (utm.utm_source) params.set('utm_source', utm.utm_source);
+      if (utm.utm_medium) params.set('utm_medium', utm.utm_medium);
+      if (utm.utm_campaign) params.set('utm_campaign', utm.utm_campaign);
+      if (utm.utm_content && !params.get('utm_content')) params.set('utm_content', utm.utm_content);
+      const qs = params.toString();
+      a.setAttribute('href', pathPart + (qs ? '?' + qs : '') + hash);
+    });
+  }
 }
 </script>
 </body>
