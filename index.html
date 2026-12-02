@@ -12,6 +12,28 @@
 <meta name="theme-color" content="#080C26">
 <link rel="icon" type="image/webp" href="app/icons/icon-96.webp">
 <link rel="preload" as="image" href="landing/emp.webp">
+<script type="text/javascript">
+(function () {
+  try {
+    if (localStorage.getItem('cacador:mode') === 'test') return;
+    var q = [location.search, location.hash.indexOf('?') >= 0 ? location.hash.slice(location.hash.indexOf('?')) : ''];
+    var urlSrc = '';
+    for (var k = 0; k < q.length && !urlSrc; k++) {
+      if (q[k]) urlSrc = (new URLSearchParams(q[k]).get('utm_source') || '').trim().toLowerCase();
+    }
+    if (urlSrc === 'teste') return;
+    if (!urlSrc) {
+      var saved = JSON.parse(localStorage.getItem('cacador:utm') || '{}');
+      if (saved && String(saved.utm_source || '').toLowerCase() === 'teste') return;
+    }
+  } catch (e) {}
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zmj2iqfb4z");
+})();
+</script>
 <style>
   /* VOICE: sistema de jogo sério e direto; foco, disciplina, prontidão.
      IDEA: cinco despertares; cada atributo tem o seu caçador e a sua cor, e o app aparece como ele é.
