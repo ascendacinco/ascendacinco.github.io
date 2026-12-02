@@ -47,7 +47,7 @@
   @font-face { font-family:'Chakra Petch'; font-weight:700; font-display:swap; src:url('fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); }
   :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
   * { box-sizing:border-box; min-width:0; }
-  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  html { scroll-behavior:smooth; scroll-padding-top:108px; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; overflow-x:clip; }
   h1, h2, h3, .btn, .ghost, .k, .num, .price, .tab, .seg button { font-family:'Chakra Petch',sans-serif; }
   a { color:var(--accent); }
@@ -68,10 +68,12 @@
   .ghost:hover { border-color:var(--accent); color:var(--accent); }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 
-  header.top { position:sticky; top:0; z-index:20; background:#080C26e8; backdrop-filter:blur(8px); border-bottom:1px solid #1E2A6688; }
-  header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; gap:12px; }
-  header.top img { height:26px; width:auto; }
-  header.top .ghost { min-height:40px; padding:0 14px; font-size:.9rem; }
+  header.top { position:sticky; top:0; z-index:20; background:#080C26f2; backdrop-filter:blur(8px); border-bottom:1px solid #1E2A6688; }
+  header.top .wrap { display:flex; flex-direction:column; align-items:stretch; padding-block:8px 10px; gap:8px; }
+  header.top .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  header.top img { height:22px; width:auto; }
+  header.top .sticky-cta { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 14px; border-radius:10px; background:#00EDF4; color:#080C26; font:700 .92rem/1.15 'Chakra Petch',sans-serif; text-decoration:none; text-align:center; box-shadow:0 0 0 1px #7ff6fa55, 0 8px 24px #00EDF433; }
+  header.top .sticky-cta:hover { filter:brightness(1.08); }
 
   /* topo */
   .hero { padding:28px 0 8px; }
@@ -173,7 +175,11 @@
   .socials a:hover { border-color:var(--accent); color:var(--accent); }
 
   @media (min-width:760px) {
+    html { scroll-padding-top:76px; }
     body { font-size:17px; }
+    header.top .wrap { flex-direction:row; align-items:center; justify-content:space-between; padding-block:10px; gap:16px; }
+    header.top img { height:26px; }
+    header.top .sticky-cta { width:auto; padding:0 20px; font-size:.95rem; white-space:nowrap; }
     .wrap { padding:0 32px; }
     .band { padding:84px 0; }
     .hero { padding:56px 0 16px; }
@@ -203,8 +209,10 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a href="#topo" aria-label="Ascenda 5, início"><img src="app/brand/logo-horizontal.webp" alt="Ascenda 5" width="139" height="26"></a>
-    <a class="ghost" href="app/?utm_source=site&amp;utm_content=topo">Entrar no app</a>
+    <div class="top-row">
+      <a href="#topo" aria-label="Ascenda 5, início"><img src="app/brand/logo-horizontal.webp" alt="Ascenda 5" width="139" height="26"></a>
+    </div>
+    <a class="sticky-cta" href="/app/?utm_source=site&amp;utm_content=topo_sticky">Descobrir meu Rank grátis (3 min)</a>
   </div>
 </header>
 
@@ -471,22 +479,24 @@
     mission.src = b.dataset.img; note.textContent = b.dataset.note;
   }));
 
-  // Preserva utm_source/utm_medium/utm_campaign da visita (ex.: Instagram, TikTok) ao clicar nos links do app.
-  const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  // Preserva todos os parâmetros utm_* e o código de criador (c) da visita ao clicar nos links do app.
   const incoming = new URLSearchParams(location.search);
   let saved = {};
   try { saved = JSON.parse(sessionStorage.getItem('ascenda5:utm') || '{}') || {}; } catch {}
-  const utm = { ...saved };
+  const preserved = { ...saved };
   let hasIncoming = false;
-  utmKeys.forEach((k) => {
-    const v = incoming.get(k);
-    if (v && v.trim()) { utm[k] = v.trim(); hasIncoming = true; }
+  incoming.forEach((v, k) => {
+    if ((k.startsWith('utm_') || k === 'c') && v && v.trim()) {
+      preserved[k] = v.trim();
+      hasIncoming = true;
+    }
   });
   if (hasIncoming) {
-    try { sessionStorage.setItem('ascenda5:utm', JSON.stringify(utm)); } catch {}
+    try { sessionStorage.setItem('ascenda5:utm', JSON.stringify(preserved)); } catch {}
   }
-  if (utm.utm_source || utm.utm_medium || utm.utm_campaign) {
-    document.querySelectorAll('a[href^="app/"]').forEach((a) => {
+  const preservedKeys = Object.keys(preserved).filter((k) => (k.startsWith('utm_') || k === 'c') && preserved[k]);
+  if (preservedKeys.length > 0) {
+    document.querySelectorAll('a[href^="app/"], a[href^="/app/"]').forEach((a) => {
       const raw = a.getAttribute('href');
       if (!raw) return;
       const hashIdx = raw.indexOf('#');
@@ -495,10 +505,7 @@
       const qIdx = baseAndQuery.indexOf('?');
       const pathPart = qIdx >= 0 ? baseAndQuery.slice(0, qIdx) : baseAndQuery;
       const params = new URLSearchParams(qIdx >= 0 ? baseAndQuery.slice(qIdx + 1) : '');
-      if (utm.utm_source) params.set('utm_source', utm.utm_source);
-      if (utm.utm_medium) params.set('utm_medium', utm.utm_medium);
-      if (utm.utm_campaign) params.set('utm_campaign', utm.utm_campaign);
-      if (utm.utm_content && !params.get('utm_content')) params.set('utm_content', utm.utm_content);
+      preservedKeys.forEach((k) => params.set(k, preserved[k]));
       const qs = params.toString();
       a.setAttribute('href', pathPart + (qs ? '?' + qs : '') + hash);
     });
