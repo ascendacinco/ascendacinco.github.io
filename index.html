@@ -47,8 +47,8 @@
   @font-face { font-family:'Chakra Petch'; font-weight:700; font-display:swap; src:url('fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); }
   :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
   * { box-sizing:border-box; min-width:0; }
-  html { scroll-behavior:smooth; scroll-padding-top:108px; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; overflow-x:clip; }
+  html { scroll-behavior:smooth; scroll-padding-top:108px; max-width:100%; overflow-x:clip; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; max-width:100%; overflow-x:clip; }
   h1, h2, h3, .btn, .ghost, .k, .num, .price, .tab, .seg button { font-family:'Chakra Petch',sans-serif; }
   a { color:var(--accent); }
   img { display:block; }
