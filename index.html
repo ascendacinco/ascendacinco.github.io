@@ -99,10 +99,10 @@
   .stat span:last-child { color:var(--muted); font-size:.88rem; }
 
   /* vídeo explicativo */
-  .video-wrap { max-width:880px; margin:28px auto 0; }
+  .video-wrap { width:100%; max-width:880px; margin:28px auto 0; min-width:0; }
   .video-title { font-size:1.1rem; font-weight:700; color:var(--text); margin:0 0 10px; text-align:center; }
-  .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000; }
-  .video-trigger { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
+  .video-box { position:relative; width:100%; max-width:100%; height:0; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000; }
+  .video-trigger { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
   .video-trigger img { width:100%; height:100%; object-fit:cover; display:block; }
   .video-play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(180deg, #080C2622, #080C2666); transition:background .15s; }
   .video-trigger:hover .video-play { background:linear-gradient(180deg, #080C2611, #080C2644); }
