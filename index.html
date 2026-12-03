@@ -98,6 +98,18 @@
   .stat .num { display:block; font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1; }
   .stat span:last-child { color:var(--muted); font-size:.88rem; }
 
+  /* vídeo explicativo */
+  .video-wrap { max-width:880px; margin:28px auto 0; }
+  .video-title { font-size:1.1rem; font-weight:700; color:var(--text); margin:0 0 10px; text-align:center; }
+  .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000; }
+  .video-trigger { position:relative; display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
+  .video-trigger img { width:100%; height:100%; object-fit:cover; display:block; }
+  .video-play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(180deg, #080C2622, #080C2666); transition:background .15s; }
+  .video-trigger:hover .video-play { background:linear-gradient(180deg, #080C2611, #080C2644); }
+  .video-play-btn { display:inline-flex; align-items:center; justify-content:center; width:68px; height:68px; border-radius:999px; background:var(--accent); color:var(--bg); box-shadow:0 0 28px #00EDF499; transition:transform .15s; }
+  .video-trigger:hover .video-play-btn { transform:scale(1.06); }
+  .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
   /* app por dentro */
   .phone { width:min(300px, 78vw); margin:0 auto; border-radius:34px; padding:10px; background:#05071a; border:1px solid #2a3878; box-shadow:0 30px 60px -20px #000, 0 0 0 6px #0b1236; }
   .phone img { width:100%; height:auto; border-radius:26px; }
@@ -228,6 +240,20 @@
       <div class="actions">
         <a class="btn" href="app/?utm_source=site&amp;utm_content=hero">Descobrir meu Rank grátis</a>
         <p class="fine">Avaliação de 3 minutos · sem cartão · a partir de 13 anos</p>
+      </div>
+    </div>
+
+    <div class="video-wrap">
+      <h2 class="video-title">Veja como funciona em 4 minutos</h2>
+      <div class="video-box" id="explainer-box">
+        <button type="button" class="video-trigger" id="explainer-trigger" aria-label="Assistir: Veja como funciona em 4 minutos">
+          <img src="landing/video-thumb.webp" alt="Como funciona o Ascenda 5 (calistenia em casa, do Rank E ao S)" width="1280" height="720" loading="lazy">
+          <span class="video-play">
+            <span class="video-play-btn" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+            </span>
+          </span>
+        </button>
       </div>
     </div>
 
@@ -508,6 +534,53 @@
       preservedKeys.forEach((k) => params.set(k, preserved[k]));
       const qs = params.toString();
       a.setAttribute('href', pathPart + (qs ? '?' + qs : '') + hash);
+    });
+  }
+
+  // Player preguiçoso do YouTube + registro do evento explainer_opened.
+  const trigger = document.getElementById('explainer-trigger');
+  const box = document.getElementById('explainer-box');
+  if (trigger && box) {
+    trigger.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/5grMJSH-BM8?autoplay=1&rel=0';
+      iframe.title = 'Como funciona o Ascenda 5';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      box.replaceChildren(iframe);
+
+      const sbUrl = "https://cmsguhjqniqmyhrfgnuy.supabase.co";
+      const sbKey = "sb_publishable_TjluAYy4KNu1YOU8WiY3CQ_B7aPGUtw";
+      if (sbUrl && sbKey) {
+        try {
+          let dev = localStorage.getItem('cacador:device-id');
+          if (!dev) {
+            dev = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(16) + '-' + Math.random().toString(16).slice(2);
+            localStorage.setItem('cacador:device-id', dev);
+          }
+          const isTest = localStorage.getItem('cacador:mode') === 'test' || (preserved.utm_source || '').toLowerCase() === 'teste';
+          const props = { ...preserved, where: 'landing' };
+          fetch(sbUrl + '/rest/v1/events', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': sbKey,
+              'Authorization': 'Bearer ' + sbKey,
+              'Prefer': 'return=minimal',
+            },
+            body: JSON.stringify([{
+              device_id: dev,
+              user_id: null,
+              name: 'explainer_opened',
+              props,
+              namespace: isTest ? 'test' : 'real',
+              platform: 'web',
+              client_at: new Date().toISOString(),
+            }]),
+            keepalive: true,
+          }).catch(() => {});
+        } catch {}
+      }
     });
   }
 }
