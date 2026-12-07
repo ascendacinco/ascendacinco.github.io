@@ -1,0 +1,376 @@
+/* ==========================================================================
+   ASCENDA 5 — JANELA DO SISTEMA (System window) · design system v1.0
+   Fonte: suplemento do manual da marca v1.2 + projeto Stitch
+   "Ascenda 5 System UI" (7 telas, CSS nativo — nunca imagem colada).
+   Regras que este arquivo aplica:
+   - Janelas do Sistema com trilhos, linhas laterais e linhas leves.
+   - Borda da janela na cor do Rank do usuário; ciano #00EDF4 antes
+     de existir Rank. Atributos (EMP/PUX/PER/COR/CAR) sempre iguais
+     em ciano — sem hierarquia, sem cores de raridade.
+   - Linhas leves internas (moldura interna, scanlines, hairlines de
+     circuito) SEMPRE em ciano #00EDF4, independente do Rank.
+   - Letras do holograma com leve transparência + brilho (nunca
+     branco sólido e chapado). Ouro #FFC747 só para QUEST RECEBIDA
+     e momentos de Rank S.
+   ========================================================================== */
+
+:root {
+  --sys-midnight: #080C26;
+  --sys-bg2: #0A1030;
+  --sys-panel: rgba(8, 16, 42, 0.88);
+  --sys-cyan: #00EDF4;
+  --sys-blue: #00A8FF;
+  --sys-ink: #E8ECFF;
+  --sys-muted: #A9B2D9;
+  --sys-gold: #FFC747;
+  --sys-rank-e: #C1C4E7;
+  --sys-rank-d: #00E676;
+  --sys-rank-c: #00A8FF;
+  --sys-rank-b: #AD78FF;
+  --sys-rank-a: #FF6B1A;
+  --sys-rank-s: #FFC747;
+  /* Cor ativa da janela: ciano antes de existir Rank. */
+  --sys-rank: var(--sys-cyan);
+}
+
+/* Cor do Rank ativa na janela (borda, trilhos, linhas laterais). */
+.sys-rank-e { --sys-rank: var(--sys-rank-e); }
+.sys-rank-d { --sys-rank: var(--sys-rank-d); }
+.sys-rank-c { --sys-rank: var(--sys-rank-c); }
+.sys-rank-b { --sys-rank: var(--sys-rank-b); }
+.sys-rank-a { --sys-rank: var(--sys-rank-a); }
+.sys-rank-s { --sys-rank: var(--sys-rank-s); }
+
+/* --------------------------------------------------------------------------
+   .sys-window — a peça oficial. Fundo translúcido meia-noite, borda de 2px
+   na cor ativa, brilho externo duplo, brilho interno, scanlines e
+   hairlines horizontais/verticais — tudo em código.
+   -------------------------------------------------------------------------- */
+.sys-window {
+  position: relative;
+  background-color: var(--sys-panel);
+  background-image:
+    radial-gradient(circle at 50% 20%, rgba(0, 237, 244, 0.14) 0%, transparent 60%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 237, 244, 0.06) 14%, transparent 14.3%, transparent 85.7%, rgba(0, 237, 244, 0.06) 86%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 237, 244, 0.05) 24%, transparent 24.4%, transparent 75.6%, rgba(0, 237, 244, 0.05) 76%, transparent 100%),
+    repeating-linear-gradient(to bottom, rgba(0, 237, 244, 0.04) 0px, rgba(0, 237, 244, 0.04) 1px, transparent 1px, transparent 4px);
+  border: 2px solid var(--sys-rank);
+  border-radius: 2px;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    0 0 36px color-mix(in srgb, var(--sys-rank) 72%, transparent),
+    0 0 76px rgba(0, 140, 255, 0.42),
+    inset 0 0 28px color-mix(in srgb, var(--sys-rank) 24%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 22px 20px;
+  animation:
+    hologram-materialize 550ms cubic-bezier(0.2, 0, 1) forwards,
+    hologram-pulse 3.6s ease-in-out 550ms infinite;
+}
+.sys-window > * { position: relative; z-index: 1; }
+
+/* Moldura interna luminosa (1px, rgba(0,237,244,0.52) — sempre ciano). */
+.sys-window::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(0, 237, 244, 0.52);
+  box-shadow:
+    0 0 8px rgba(0, 237, 244, 0.22),
+    inset 0 0 12px rgba(0, 237, 244, 0.12);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hairlines tipo circuito junto às laterais internas (14%–86% da altura,
+   rgba(0,237,244,0.75) com opacidade 0.55, degraus de 5–8px — sempre ciano). */
+.sys-window::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  left: 12px;
+  right: 12px;
+  pointer-events: none;
+  opacity: 0.55;
+  filter: drop-shadow(0 0 4px rgba(0, 237, 244, 0.65));
+  background:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 237, 244, 0.75) 18%, rgba(0, 237, 244, 0.75) 42%, transparent 42%, transparent 58%, rgba(0, 237, 244, 0.75) 58%, rgba(0, 237, 244, 0.75) 82%, transparent 100%) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to right, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 0 18% / 8px 1px no-repeat,
+    linear-gradient(to right, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 0 42% / 5px 1px no-repeat,
+    linear-gradient(to right, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 0 58% / 5px 1px no-repeat,
+    linear-gradient(to right, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 0 82% / 8px 1px no-repeat,
+    linear-gradient(to bottom, transparent 0%, rgba(0, 237, 244, 0.75) 18%, rgba(0, 237, 244, 0.75) 42%, transparent 42%, transparent 58%, rgba(0, 237, 244, 0.75) 58%, rgba(0, 237, 244, 0.75) 82%, transparent 100%) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 100% 18% / 8px 1px no-repeat,
+    linear-gradient(to left, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 100% 42% / 5px 1px no-repeat,
+    linear-gradient(to left, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 100% 58% / 5px 1px no-repeat,
+    linear-gradient(to left, rgba(0, 237, 244, 0.75), rgba(0, 237, 244, 0.2)) 100% 82% / 8px 1px no-repeat;
+  z-index: 0;
+}
+
+@keyframes hologram-materialize {
+  0% { opacity: 0; transform: scale(0.96); box-shadow: 0 0 48px rgba(0, 237, 244, 0.75), inset 0 0 32px rgba(0, 237, 244, 0.35); }
+  25% { opacity: 0.45; }
+  45% { opacity: 0.9; box-shadow: 0 0 42px rgba(0, 237, 244, 0.55), inset 0 0 28px rgba(0, 237, 244, 0.22); }
+  65% { opacity: 0.65; }
+  100% { opacity: 1; transform: scale(1); box-shadow: 0 0 32px rgba(0, 237, 244, 0.28), inset 0 0 22px rgba(0, 237, 244, 0.1); }
+}
+@keyframes hologram-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(0, 237, 244, 0.24), inset 0 0 20px rgba(0, 237, 244, 0.08); }
+  50% { transform: scale(1.006); box-shadow: 0 0 40px rgba(0, 237, 244, 0.4), inset 0 0 28px rgba(0, 237, 244, 0.14); }
+}
+
+/* --------------------------------------------------------------------------
+   .sys-rail — trilho superior/inferior estilizado: barra grossa em camadas,
+   14px, estendida 10px além da moldura de cada lado, degraus chanfrados
+   a 45° subindo para o segmento central elevado, núcleo brilhante com
+   pontos de luz. Segue a cor do Rank.
+   -------------------------------------------------------------------------- */
+.sys-rail {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  height: 14px;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 8px var(--sys-rank))
+    drop-shadow(0 0 22px color-mix(in srgb, var(--sys-rank) 70%, #008CFF));
+  z-index: 2;
+}
+.sys-rail-top { top: -8px; }
+.sys-rail-bottom { bottom: -8px; transform: scaleY(-1); }
+.sys-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    #FFFFFF 0%,
+    var(--sys-rank) 6%,
+    color-mix(in srgb, var(--sys-rank) 55%, #00A8FF) 22%,
+    var(--sys-rank) 32%,
+    #FFFFFF 50%,
+    var(--sys-rank) 68%,
+    color-mix(in srgb, var(--sys-rank) 55%, #00A8FF) 78%,
+    var(--sys-rank) 94%,
+    #FFFFFF 100%);
+  clip-path: polygon(
+    0% 3px, 3px 0%, 27% 0%, calc(27% + 8px) 6px, calc(73% - 8px) 6px, 73% 0%,
+    calc(100% - 3px) 0%, 100% 3px, calc(100% - 5px) 100%, calc(73% + 3px) 100%,
+    calc(73% - 5px) 11px, calc(27% + 5px) 11px, calc(27% - 3px) 100%, 5px 100%);
+}
+.sys-rail::after {
+  content: "";
+  position: absolute;
+  inset: 2px 4px;
+  background:
+    radial-gradient(circle at 2% 50%, rgba(255, 255, 255, 0.95) 0%, transparent 4%),
+    radial-gradient(circle at 98% 50%, rgba(255, 255, 255, 0.95) 0%, transparent 4%),
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--sys-rank) 90%, transparent) 0%,
+      rgba(8, 22, 56, 0.92) 8%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 26%,
+      rgba(255, 255, 255, 0.95) 50%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 74%,
+      rgba(8, 22, 56, 0.92) 92%,
+      color-mix(in srgb, var(--sys-rank) 90%, transparent) 100%);
+  clip-path: polygon(
+    0% 2px, 26.5% 2px, calc(26.5% + 7px) 7px, calc(73.5% - 7px) 7px, 73.5% 2px,
+    100% 2px, calc(100% - 3px) 8px, calc(73.5% + 2px) 8px, calc(73.5% - 6px) 9px,
+    calc(26.5% + 6px) 9px, calc(26.5% - 2px) 8px, 3px 8px);
+}
+
+/* --------------------------------------------------------------------------
+   .sys-side-line — linhas luminosas verticais nas bordas esquerda e direita
+   da janela, ligando o trilho de cima ao de baixo: 1,5px, com recortes em
+   26–28% e 72–74% e traços de luz de 5–6px em 26/50/74%. Seguem o Rank.
+   -------------------------------------------------------------------------- */
+.sys-side-line {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 8px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--sys-rank) 85%, transparent));
+  z-index: 2;
+}
+.sys-side-line-left {
+  left: -6px;
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--sys-rank) 95%, transparent) 0%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 26%,
+      transparent 26%, transparent 28%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 28%,
+      color-mix(in srgb, var(--sys-rank) 85%, transparent) 50%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 72%,
+      transparent 72%, transparent 74%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 74%,
+      color-mix(in srgb, var(--sys-rank) 95%, transparent) 100%) 2px 0 / 1.5px 100% no-repeat,
+    linear-gradient(to right, var(--sys-rank), color-mix(in srgb, var(--sys-rank) 30%, transparent)) 0 26% / 6px 1.5px no-repeat,
+    linear-gradient(to right, var(--sys-rank), color-mix(in srgb, var(--sys-rank) 30%, transparent)) 0 50% / 5px 1.5px no-repeat,
+    linear-gradient(to right, var(--sys-rank), color-mix(in srgb, var(--sys-rank) 30%, transparent)) 0 74% / 6px 1.5px no-repeat;
+}
+.sys-side-line-right {
+  right: -6px;
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--sys-rank) 95%, transparent) 0%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 26%,
+      transparent 26%, transparent 28%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 28%,
+      color-mix(in srgb, var(--sys-rank) 85%, transparent) 50%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 72%,
+      transparent 72%, transparent 74%,
+      color-mix(in srgb, var(--sys-rank) 65%, transparent) 74%,
+      color-mix(in srgb, var(--sys-rank) 95%, transparent) 100%) 4.5px 0 / 1.5px 100% no-repeat,
+    linear-gradient(to left, var(--sys-rank), color-mix(in srgb, var(--sys-rank) 30%, transparent)) 2px 26% / 6px 1.5px no-repeat,
+    linear-gradient(to left, var(--sys-rank), color-mix(in srgb, var(--sys-rank) 30%, transparent)) 3px 50% / 5px 1.5px no-repeat,
+    linear-gradient(to left, var(--sys-rank), color-mix(in srgb, var(--sys-rank) 30%, transparent)) 2px 74% / 6px 1.5px no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   .sys-panel — painel leve do Sistema para cards comuns (stats, planos,
+   FAQ, etc.): fundo translúcido + scanlines + cantoneiras. Sem trilhos.
+   -------------------------------------------------------------------------- */
+.sys-panel {
+  position: relative;
+  background-color: var(--sys-panel);
+  background-image: repeating-linear-gradient(to bottom, rgba(0, 237, 244, 0.03) 0px, rgba(0, 237, 244, 0.03) 1px, transparent 1px, transparent 4px);
+  border: 1px solid color-mix(in srgb, var(--sys-cyan) 35%, transparent);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 237, 244, 0.08),
+    inset 0 0 18px rgba(0, 237, 244, 0.06),
+    0 0 24px -10px rgba(0, 237, 244, 0.35);
+}
+.sys-panel::before,
+.sys-panel::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(0, 237, 244, 0.8));
+}
+.sys-panel::before { top: -1px; left: -1px; border-top: 2px solid var(--sys-cyan); border-left: 2px solid var(--sys-cyan); }
+.sys-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--sys-cyan); border-right: 2px solid var(--sys-cyan); }
+
+/* Scanlines (pitch 4px, 1px de luz em rgba(0,237,244,0.03) — sempre ciano). */
+.sys-scanlines {
+  background: repeating-linear-gradient(to bottom, rgba(0, 237, 244, 0.03) 0px, rgba(0, 237, 244, 0.03) 1px, transparent 1px, transparent 4px);
+}
+
+/* --------------------------------------------------------------------------
+   Letras do holograma: leve transparência + brilho, nunca branco chapado.
+   Títulos do pop-up em azul-claro luminoso (NOTIFICAÇÃO de qualificação).
+   -------------------------------------------------------------------------- */
+/* Letras do holograma: leve transparência + brilho, nunca branco chapado.
+   Regra "Holographic Lettering" (Stitch, 07/12 20:05): primária
+   rgba(218,246,255,0.90), secundária rgba(196,224,248,0.88), ciano
+   rgba(96,244,255,0.92); glow 0 0 8px rgba(0,237,244,0.55) +
+   0 0 18px rgba(0,168,255,0.32). Display em Chakra Petch 600–700,
+   letter-spacing 0.06em; corpo em Open Sans. */
+.sys-text-glow { text-shadow: 0 0 8px rgba(0, 237, 244, 0.55), 0 0 18px rgba(0, 168, 255, 0.32); }
+.sys-holo-text {
+  color: rgba(218, 246, 255, 0.90);
+  text-shadow: 0 0 8px rgba(0, 237, 244, 0.55), 0 0 18px rgba(0, 168, 255, 0.32);
+}
+.sys-holo-secondary {
+  color: rgba(196, 224, 248, 0.88);
+  text-shadow: 0 0 8px rgba(0, 237, 244, 0.55), 0 0 18px rgba(0, 168, 255, 0.32);
+}
+.sys-holo-cyan {
+  color: rgba(96, 244, 255, 0.92);
+  text-shadow: 0 0 8px rgba(0, 237, 244, 0.55), 0 0 18px rgba(0, 168, 255, 0.32);
+}
+.sys-popup-title {
+  color: #DFF9FF;
+  text-shadow:
+    0 0 10px rgba(0, 237, 244, 0.95),
+    0 0 22px rgba(0, 168, 255, 0.75),
+    0 0 38px rgba(0, 237, 244, 0.45);
+}
+.sys-popup-text {
+  color: #D2F6FF;
+  text-shadow:
+    0 0 8px rgba(0, 237, 244, 0.85),
+    0 0 18px rgba(0, 168, 255, 0.65),
+    0 0 32px rgba(0, 237, 244, 0.35);
+}
+
+/* Cabeçalho do pop-up: ícone quadrado + título em caixa alta espaçada. */
+.sys-popup-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sys-popup-head .sys-popup-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.sys-icon-box {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background-color: rgba(8, 12, 38, 0.9);
+  border: 1.5px solid var(--sys-cyan);
+  box-shadow: inset 0 0 8px rgba(0, 237, 244, 0.25), 0 0 10px rgba(0, 237, 244, 0.35);
+  color: #DFF9FF;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 237, 244, 0.95);
+}
+.sys-popup-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* Botões de canto cortado do Sistema. */
+.sys-btn-clip {
+  position: relative;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  background-color: var(--sys-cyan);
+  padding: 1.5px;
+  filter: drop-shadow(0 0 8px rgba(0, 237, 244, 0.45));
+}
+.sys-btn-clip:hover { filter: drop-shadow(0 0 14px rgba(0, 237, 244, 0.78)); }
+.sys-btn-clip > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.sys-btn-clip-inner { background-color: rgba(8, 16, 42, 0.94); color: var(--sys-ink); }
+.sys-btn-clip-primary { background-color: var(--sys-cyan); color: var(--sys-midnight); }
+
+/* Selo de Rank (emblema oficial) com borda na cor do Rank. */
+.rank-badge {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  border: 2px solid var(--sys-rank);
+  border-radius: 4px;
+  background: #05071A;
+  box-shadow: 0 0 16px -4px color-mix(in srgb, var(--sys-rank) 65%, transparent);
+  overflow: hidden;
+}
+.rank-badge img { width: 100%; height: auto; aspect-ratio: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-window { animation: none; }
+}

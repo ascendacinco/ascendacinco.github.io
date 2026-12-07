@@ -1,0 +1,65 @@
+/* ==========================================================================
+   ASCENDA 5 — Janela do Sistema · camada de ponte para o app instalado
+   (build gerado a partir do repositório privado ascendacinco/ascenda5).
+
+   O QUE ISTO FAZ: realinha os tokens do CSS gerado (Tailwind v4,
+   --color-*) com a paleta do Sistema, adiciona brilho holográfico às
+   letras e aos painéis do app e aplica scanlines — SEM tocar no bundle
+   gerado (app/assets/*). É uma ponte temporária: o restyle completo do
+   app em código-fonte é do Codex e, quando ele for publicado, esta camada
+   pode ser removida. Se o app for republicado antes disso, basta
+   re-adicionar o <link> em app/index.html — este arquivo não é tocado
+   pelo build.
+
+   REGRAS APLICADAS (suplemento do manual v1.2):
+   - Atributos sempre iguais em ciano; ouro #FFC747 só para QUEST
+     RECEBIDA / Rank S; letras do holograma com leve transparência +
+     brilho (nunca branco chapado).
+   ========================================================================== */
+
+:root {
+  /* Alinha os tokens do app com o site (meia-noite #080C26). */
+  --color-abyss: #080C26;
+  --color-void: #05071A;
+  --color-panel: #0A1030;
+  --color-line: #1E2A66;
+  --color-ink: #E8ECFF;
+  --color-muted: #A9B2D9;
+  --color-system: #00EDF4;
+  /* Verde de sucesso alinhado ao verde do Rank D. */
+  --color-ok: #00E676;
+  /* Ouro (Rank S / QUEST RECEBIDA) e violeta (Rank B) mantidos. */
+}
+
+body {
+  background-color: #080C26;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 237, 244, 0.08) 0%, transparent 55%),
+    linear-gradient(to right, rgba(0, 119, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 119, 129, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Painéis do app: scanlines + brilho interno do Sistema (sempre ciano). */
+.bg-panel {
+  background-image: repeating-linear-gradient(to bottom, rgba(0, 237, 244, 0.03) 0px, rgba(0, 237, 244, 0.03) 1px, transparent 1px, transparent 4px);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 237, 244, 0.08),
+    inset 0 0 18px rgba(0, 237, 244, 0.06),
+    0 0 24px -10px rgba(0, 237, 244, 0.35);
+}
+
+/* Letras do holograma: leve transparência + brilho (regra "Holographic
+   Lettering": primária rgba(218,246,255,0.90), glow ciano-azul). */
+.text-system {
+  color: rgba(96, 244, 255, 0.92);
+  text-shadow: 0 0 8px rgba(0, 237, 244, 0.55), 0 0 18px rgba(0, 168, 255, 0.32);
+}
+.text-ink {
+  text-shadow: 0 0 8px rgba(0, 237, 244, 0.25);
+}
+
+/* Botões primários do app: brilho do Sistema. */
+.bg-system {
+  box-shadow: 0 0 18px rgba(0, 237, 244, 0.45);
+}
