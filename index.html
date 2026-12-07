@@ -77,6 +77,9 @@
 
   /* topo */
   .hero { padding:28px 0 8px; }
+  /* REGRA DE LEITURA: o holograma nunca pode lavar o texto acima dele — o
+     grid do hero tem folga de 28px entre o texto e a janela (32px no desktop). */
+  .hero-grid { display:grid; gap:28px; }
   .fine { color:var(--muted); font-size:.88rem; margin:2px 0 0; }
   .hunters { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:28px -20px 0; padding:0 20px 4px; scrollbar-width:none; }
   .hunters::-webkit-scrollbar { display:none; }
@@ -129,13 +132,12 @@
   .aitem { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
   .aitem p { margin:0; color:var(--muted); font-size:.95rem; }
 
-  /* disciplina */
-  .trio { display:grid; gap:10px; }
+  /* disciplina — REGRA DE LEITURA: folga de 32px entre o título da seção e
+     os trilhos das janelas, para o brilho não lavar o texto acima. */
+  .trio { display:grid; gap:10px; margin-top:32px; }
   .card { border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--card); }
   .card p { color:var(--muted); margin:0; font-size:.95rem; }
-  .card.pen { border-color:#FF5C7A66; } .card.pen h3 { color:var(--red); }
-  .ranks { display:flex; gap:2px; margin:12px -6px 0; }
-  .ranks .rank-badge { flex:1; min-width:0; }
+  .ranks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 0; }
   .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
   .who div { border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.92rem; color:var(--muted); }
   .who b { display:block; color:var(--text); }
@@ -148,8 +150,15 @@
   .plan ul { list-style:none; padding:0; margin:12px 0 18px; flex:1; }
   .plan li { padding-left:22px; position:relative; margin:7px 0; color:var(--muted); font-size:.95rem; }
   .plan li::before { content:'▸'; position:absolute; left:4px; color:var(--accent); }
-  .plan.best { border-color:color-mix(in srgb, var(--accent) 70%, transparent); box-shadow:0 0 40px -12px rgba(0,237,244,.55); }
-  .plan.best .badge { position:absolute; top:-11px; right:14px; background:var(--accent); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
+  .plan.best { border-color:color-mix(in srgb, var(--gold) 75%, transparent); box-shadow:0 0 40px -12px rgba(255,199,71,.6); }
+  /* Cantoneiras douradas no plano topo (o painel base é ciano). */
+  .plan.best::before { border-top-color:var(--gold); border-left-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
+  .plan.best::after { border-bottom-color:var(--gold); border-right-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
+  .plan.best .badge { position:absolute; top:-11px; right:14px; background:var(--gold); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
+  /* Plano Mensal: detalhe em ciano. Plano Grátis: painel neutro do Sistema. */
+  .plan--cyan { border-color:color-mix(in srgb, var(--accent) 70%, transparent); box-shadow:0 0 32px -12px rgba(0,237,244,.55); }
+  .btn-gold { background:var(--gold); box-shadow:inset 0 0 0 1px #ffe1a180; filter:drop-shadow(0 8px 24px rgba(255,199,71,.35)); }
+  .btn-gold:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(255,199,71,.45)); }
   .plan .btn, .plan .ghost { width:100%; }
   .trust { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
   .trust div { font-size:.88rem; color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:12px; }
@@ -235,9 +244,10 @@
       <div>
         <span class="k">[ Calistenia em forma de jogo ]</span>
         <h1>Cinco atributos.<br><em>Um corpo inteiro.</em></h1>
+        <p class="sys-motto">Use o Sistema.</p>
         <p class="lead">Não é um gerador aleatório de exercícios nem um jogo de XP vazio. O Ascenda 5 mede o que o seu corpo já consegue fazer e monta missões guiadas para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa.</p>
       </div>
-      <div class="sys-window sys-popup" role="region" aria-label="Notificação do Sistema">
+      <div class="sys-window sys-popup sys-window--calm" role="region" aria-label="Notificação do Sistema">
         <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
         <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
         <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
@@ -343,7 +353,7 @@
     <span class="k">Disciplina</span>
     <h2>Força de vontade acaba. Sistema não.</h2>
     <div class="trio">
-      <div class="card sys-window">
+      <div class="card sys-window sys-window--calm">
         <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
         <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
         <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
@@ -352,8 +362,12 @@
         <p>Cada Rank pede uma média dos cinco atributos e um mínimo em cada um. Ficar forte só no peito não basta.</p>
         <div class="ranks"><span class="rank-badge sys-rank-e"><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-d"><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-c"><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-b"><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-a"><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-s"><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"></span></div>
       </div>
-      <div class="card pen sys-panel">
-        <h3>Zona de Penalidade</h3>
+      <div class="card pen sys-window sys-red">
+        <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
+        <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
+        <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
+        <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
+        <h3 class="sys-holo-red">Zona de Penalidade</h3>
         <p>Perdeu a missão? Um desafio leve de 2 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar. Grátis para sempre.</p>
       </div>
       <div class="card sys-panel">
@@ -381,9 +395,9 @@
         <div class="price">R$ 149,90 <small>/ano</small></div>
         <p>equivale a R$ 12,49/mês</p>
         <ul><li>Todas as missões, com progressão automática</li><li>Aquecimento, alongamento e recuperação com vídeo</li><li>Testes de Domínio para subir de Rank</li><li>7 dias grátis após cadastrar o cartão, ou Pix único</li></ul>
-        <a class="btn" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
+        <a class="btn btn-gold" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
       </div>
-      <div class="card plan sys-panel">
+      <div class="card plan plan--cyan sys-panel">
         <h3>Mensal</h3>
         <div class="price">R$ 19,90 <small>/mês</small></div>
         <p>sem fidelidade</p>
