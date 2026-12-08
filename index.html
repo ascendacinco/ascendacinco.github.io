@@ -45,7 +45,7 @@
   @font-face { font-family:'Open Sans'; font-weight:700; font-display:swap; src:url('fonts/open-sans-latin-700-normal.woff2') format('woff2'); }
   @font-face { font-family:'Chakra Petch'; font-weight:600; font-display:swap; src:url('fonts/chakra-petch-latin-600-normal.woff2') format('woff2'); }
   @font-face { font-family:'Chakra Petch'; font-weight:700; font-display:swap; src:url('fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); }
-  :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
+  :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --blue:#00A8FF; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
   * { box-sizing:border-box; min-width:0; }
   html { scroll-behavior:smooth; scroll-padding-top:108px; max-width:100%; overflow-x:clip; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; max-width:100%; overflow-x:clip; }
@@ -53,7 +53,7 @@
   a { color:var(--accent); }
   img { display:block; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
-  .band { padding:56px 0; }
+  .band { padding:72px 0; }
   .band.alt { background:var(--bg2); border-block:1px solid var(--line); }
   .k { display:block; font-weight:600; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; text-shadow:0 0 12px rgba(0,237,244,.45); }
   h1 { font-size:clamp(2.2rem,8.5vw,4rem); line-height:1.02; margin:0 0 14px; text-wrap:balance; }
@@ -81,7 +81,7 @@
      grid do hero tem folga de 28px entre o texto e a janela (32px no desktop). */
   .hero-grid { display:grid; gap:28px; }
   .fine { color:var(--muted); font-size:.88rem; margin:2px 0 0; }
-  .hunters { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:28px -20px 0; padding:0 20px 4px; scrollbar-width:none; }
+  .hunters { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:40px -20px 0; padding:0 20px 4px; scrollbar-width:none; }
   .hunters::-webkit-scrollbar { display:none; }
   .hunter { flex:0 0 84%; scroll-snap-align:center; position:relative; aspect-ratio:3/4; border-radius:18px; overflow:hidden; border:1px solid color-mix(in srgb, var(--c) 55%, transparent); background:var(--card); }
   .hunter img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
@@ -95,13 +95,13 @@
   .dots button i { width:8px; height:8px; border-radius:50%; background:#2a3878; transition:width .2s, background .2s; }
   .dots button[aria-current="true"] i { width:24px; border-radius:4px; background:var(--c, var(--accent)); }
 
-  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }
+  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:28px; }
   .stat { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
   .stat .num { display:block; font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1; text-shadow:0 0 14px rgba(0,237,244,.55); }
   .stat span:last-child { color:var(--muted); font-size:.88rem; }
 
   /* vídeo explicativo */
-  .video-wrap { width:100%; max-width:880px; margin:28px auto 0; min-width:0; }
+  .video-wrap { width:100%; max-width:880px; margin:40px auto 0; min-width:0; }
   .video-title { font-size:1.1rem; font-weight:700; color:var(--text); margin:0 0 10px; text-align:center; }
   .video-box { position:relative; width:100%; max-width:100%; height:0; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000, 0 0 32px -8px rgba(0,237,244,.35); }
   .video-trigger { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
@@ -128,22 +128,27 @@
   .seg button[aria-pressed="true"] { background:#00EDF41f; color:var(--accent); }
   .seg-note { color:var(--muted); font-size:.95rem; margin:0; min-height:3em; }
   .life { display:grid; gap:24px; }
-  .alist { display:grid; gap:10px; }
+  .alist { display:grid; gap:16px; }
   .aitem { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
   .aitem p { margin:0; color:var(--muted); font-size:.95rem; }
 
   /* disciplina — REGRA DE LEITURA: folga de 32px entre o título da seção e
      os trilhos das janelas, para o brilho não lavar o texto acima. */
-  .trio { display:grid; gap:10px; margin-top:32px; }
+  /* RITMO: 48px entre as janelas empilhadas; a Zona de Penalidade recua
+     28px à direita, quebrando a pilha de caixas (desktop zera o recuo). */
+  .trio { display:grid; gap:48px; margin-top:40px; }
+  .trio > .pen { margin-left:28px; }
   .card { border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--card); }
   .card p { color:var(--muted); margin:0; font-size:.95rem; }
-  .ranks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 0; }
-  .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+  .ranks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 0; }
+  .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:32px; }
   .who div { border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.92rem; color:var(--muted); }
   .who b { display:block; color:var(--text); }
 
-  /* planos */
-  .plans { display:grid; gap:14px; }
+  /* planos — RITMO: 32px entre os planos empilhados; o Mensal recua 28px à
+     direita no celular (desktop zera o recuo). */
+  .plans { display:grid; gap:32px; }
+  .plans > .plan--blue { margin-left:28px; }
   .plan { display:flex; flex-direction:column; position:relative; }
   .plan .price { font-size:2rem; font-weight:700; margin:4px 0 0; white-space:nowrap; }
   .plan .price small { font-size:.92rem; color:var(--muted); font-weight:600; }
@@ -155,16 +160,25 @@
   .plan.best::before { border-top-color:var(--gold); border-left-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
   .plan.best::after { border-bottom-color:var(--gold); border-right-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
   .plan.best .badge { position:absolute; top:-11px; right:14px; background:var(--gold); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
-  /* Plano Mensal: detalhe em ciano. Plano Grátis: painel neutro do Sistema. */
-  .plan--cyan { border-color:color-mix(in srgb, var(--accent) 70%, transparent); box-shadow:0 0 32px -12px rgba(0,237,244,.55); }
+  /* Plano Mensal: cor PRÓPRIA de tier — azul #00A8FF (azul do Rank C).
+     O ciano é a cor padrão do Sistema; o Mensal não pode parecer "sem cor".
+     Selo "SEM FIDELIDADE" (mesmo texto que ficava sob o preço) + botão azul.
+     Plano Grátis: painel neutro do Sistema. */
+  .plan--blue { border-color:color-mix(in srgb, var(--blue) 75%, transparent); box-shadow:0 0 36px -12px rgba(0,168,255,.6); }
+  .plan--blue::before { border-top-color:var(--blue); border-left-color:var(--blue); filter:drop-shadow(0 0 4px rgba(0,168,255,.8)); }
+  .plan--blue::after { border-bottom-color:var(--blue); border-right-color:var(--blue); filter:drop-shadow(0 0 4px rgba(0,168,255,.8)); }
+  .plan--blue .badge { position:absolute; top:-11px; right:14px; background:var(--blue); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
+  .plan--blue li::before { color:var(--blue); }
   .btn-gold { background:var(--gold); box-shadow:inset 0 0 0 1px #ffe1a180; filter:drop-shadow(0 8px 24px rgba(255,199,71,.35)); }
   .btn-gold:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(255,199,71,.45)); }
+  .btn-blue { background:var(--blue); box-shadow:inset 0 0 0 1px #9fd8ff80; filter:drop-shadow(0 8px 24px rgba(0,168,255,.35)); }
+  .btn-blue:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,168,255,.45)); }
   .plan .btn, .plan .ghost { width:100%; }
-  .trust { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+  .trust { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:32px; }
   .trust div { font-size:.88rem; color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:12px; }
   .trust b { display:block; color:var(--text); }
 
-  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin:8px 0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin:12px 0; }
   summary { cursor:pointer; font-weight:700; padding:14px 0; }
   details p { color:var(--muted); margin:0 0 14px; }
   .parents { margin-top:26px; }
@@ -202,23 +216,29 @@
     header.top img { height:26px; }
     header.top .sticky-cta { width:auto; padding:0 20px; font-size:.95rem; white-space:nowrap; }
     .wrap { padding:0 32px; }
-    .band { padding:84px 0; }
+    .band { padding:96px 0; }
     .hero { padding:56px 0 16px; }
     .hero-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px; align-items:end; }
-    .hunters { margin:36px 0 0; padding:0; overflow:visible; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .hunters { margin:48px 0 0; padding:0; overflow:visible; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
     .hunter { flex:none; }
     .hunter h3 { font-size:1.35rem; }
     .hunter p { font-size:.85rem; }
     .dots { display:none; }
-    .stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:24px; }
+    .stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:32px; }
     .inside { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
     .inside .tabs { flex-wrap:wrap; margin:0; padding:0; }
     .screen-cap { text-align:left; margin:14px 0 0; }
     .life { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:'t p' 'l p'; gap:20px 48px; align-items:start; }
     .life > div:first-child { grid-area:t; } .life .lp { grid-area:p; align-self:center; } .life .alist { grid-area:l; }
-    .trio { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    /* Desktop: o card de Rank é mais largo (selos maiores) e o recuo some. */
+    .trio { grid-template-columns:1.35fr 1fr 1fr; gap:24px; }
+    .trio > .pen { margin-left:0; }
+    .ranks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .who { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .plans { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
+    .plans { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:24px; }
+    .plans > .plan--blue { margin-left:0; }
+    /* O plano topo (Anual) sobe 8px: é o destaque da tabela de preços. */
+    .plan.best { transform:translateY(-8px); }
     .trust { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .faq-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:40px; align-items:start; }
     .parents { margin-top:0; }
@@ -360,14 +380,15 @@
         <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
         <h3 class="sys-holo-text">Rank se conquista</h3>
         <p>Cada Rank pede uma média dos cinco atributos e um mínimo em cada um. Ficar forte só no peito não basta.</p>
-        <div class="ranks"><span class="rank-badge sys-rank-e"><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-d"><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-c"><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-b"><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-a"><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"></span><span class="rank-badge sys-rank-s"><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"></span></div>
+        <div class="ranks"><span class="rank-badge sys-rank-e"><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"><span class="rank-label">RANK E</span></span><span class="rank-badge sys-rank-d"><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"><span class="rank-label">RANK D</span></span><span class="rank-badge sys-rank-c"><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"><span class="rank-label">RANK C</span></span><span class="rank-badge sys-rank-b"><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"><span class="rank-label">RANK B</span></span><span class="rank-badge sys-rank-a"><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"><span class="rank-label">RANK A</span></span><span class="rank-badge sys-rank-s"><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"><span class="rank-label">RANK S</span></span></div>
       </div>
       <div class="card pen sys-window sys-red">
+        <span class="sys-hazard" aria-hidden="true"></span>
         <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
         <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
         <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
         <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
-        <h3 class="sys-holo-red">Zona de Penalidade</h3>
+        <div class="sys-danger-head"><h3 class="sys-holo-red">Zona de Penalidade</h3><span class="sys-danger-tag">! AVISO</span></div>
         <p>Perdeu a missão? Um desafio leve de 2 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar. Grátis para sempre.</p>
       </div>
       <div class="card sys-panel">
@@ -397,12 +418,12 @@
         <ul><li>Todas as missões, com progressão automática</li><li>Aquecimento, alongamento e recuperação com vídeo</li><li>Testes de Domínio para subir de Rank</li><li>7 dias grátis após cadastrar o cartão, ou Pix único</li></ul>
         <a class="btn btn-gold" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
       </div>
-      <div class="card plan plan--cyan sys-panel">
+      <div class="card plan plan--blue sys-panel">
+        <span class="badge">SEM FIDELIDADE</span>
         <h3>Mensal</h3>
         <div class="price">R$ 19,90 <small>/mês</small></div>
-        <p>sem fidelidade</p>
         <ul><li>Tudo do anual</li><li>Sem teste grátis · cobra na hora (7 dias de garantia)</li></ul>
-        <a class="ghost" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
+        <a class="btn btn-blue" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
       </div>
       <div class="card plan sys-panel">
         <h3>Grátis</h3>

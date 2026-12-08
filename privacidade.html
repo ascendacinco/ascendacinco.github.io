@@ -26,6 +26,9 @@
   .meta { font-size: .9rem; }
   .card { background: var(--card); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
   .card h2:first-child { margin-top: 0; }
+  /* RITMO (revisão 07/12): respiro generoso abaixo da janela de topo. */
+  .sys-window + h2 { margin-top: 40px; }
+  .sys-window + .card { margin-top: 32px; }
   .cta { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none; filter: drop-shadow(0 0 12px rgba(0,237,244,.4)); clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
   nav { display:flex; gap:16px; flex-wrap:wrap; margin-top: 40px; font-size: .9rem; }
 </style>

@@ -20,6 +20,17 @@
      ("SEU DESPERTAR") é a referência de brilho e NÃO usa a variante.
    - Vermelho do Sistema: #FF4D5E (Zona de Penalidade; vermelho semântico oficial, unificado com o manual v1.4 e o app).
    - Motto da marca: "Use o Sistema." (tagline do hero, .sys-motto).
+   - RITMO (revisão 07/12, pedido do Dan): duas janelas nunca empilham sem
+     respiro — 48px entre janelas empilhadas no celular, 24px entre colunas no
+     desktop, e larguras alternadas para o olho ter um caminho (a Zona de
+     Penalidade recua à direita; o plano Mensal recua no mobile).
+   - Selos de Rank: a medalha é GRANDE e legível — grade 2 colunas no celular,
+     etiqueta "RANK X" sob cada selo; a cor do Rank segue só como detalhe fino.
+   - Plano Mensal: azul #00A8FF (cor própria de tier — azul do Rank C), não o
+     ciano padrão. Ouro continua só no Anual (tier lendário).
+   - Moldura DANGER (Zona de Penalidade): faixas de perigo diagonais, selo
+     "AVISO" e trilhos com pontas em listras de perigo, na linguagem dos HUDs
+     de alerta (referências do Dan — nunca imagens coladas, só CSS nativo).
    ========================================================================== */
 
 :root {
@@ -213,6 +224,70 @@
     linear-gradient(to left, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 100% 58% / 5px 1px no-repeat,
     linear-gradient(to left, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 100% 82% / 8px 1px no-repeat;
 }
+/* --------------------------------------------------------------------------
+   Moldura DANGER (Zona de Penalidade) — linguagem dos HUDs de alerta:
+   faixas diagonais de perigo junto às bordas superior/inferior da janela,
+   selo "AVISO" no cabeçalho e pontas dos trilhos em listras de perigo.
+   Tudo em CSS nativo (as referências do Dan são stock com marca d'água e
+   nunca são embutidas). Não toca a janela "SEU DESPERTAR".
+   -------------------------------------------------------------------------- */
+.sys-window.sys-red .sys-hazard {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.sys-window.sys-red .sys-hazard::before,
+.sys-window.sys-red .sys-hazard::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(45deg, rgba(255, 77, 94, 0.9) 0 6px, rgba(255, 77, 94, 0.12) 6px 12px);
+}
+.sys-window.sys-red .sys-hazard::before { top: 8px; }
+.sys-window.sys-red .sys-hazard::after { bottom: 8px; }
+.sys-window.sys-red .sys-rail::before {
+  background:
+    repeating-linear-gradient(45deg, rgba(8, 12, 38, 0.85) 0 4px, transparent 4px 8px) 0 0 / 24px 100% no-repeat,
+    repeating-linear-gradient(45deg, rgba(8, 12, 38, 0.85) 0 4px, transparent 4px 8px) 100% 0 / 24px 100% no-repeat,
+    linear-gradient(90deg,
+      #FFFFFF 0%,
+      var(--sys-rank) 6%,
+      color-mix(in srgb, var(--sys-rank) 55%, #00A8FF) 22%,
+      var(--sys-rank) 32%,
+      #FFFFFF 50%,
+      var(--sys-rank) 68%,
+      color-mix(in srgb, var(--sys-rank) 55%, #00A8FF) 78%,
+      var(--sys-rank) 94%,
+      #FFFFFF 100%);
+}
+.sys-danger-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.sys-danger-head h3 { margin: 0; }
+.sys-danger-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 214, 214, 0.95);
+  background: repeating-linear-gradient(45deg, rgba(255, 77, 94, 0.28) 0 6px, rgba(255, 77, 94, 0.08) 6px 12px);
+  border: 1px solid rgba(255, 77, 94, 0.75);
+  border-radius: 2px;
+  padding: 3px 8px;
+  text-shadow: 0 0 8px rgba(255, 77, 94, 0.55);
+}
+
 @keyframes hologram-materialize-red {
   0% { opacity: 0; transform: scale(0.96); box-shadow: 0 0 48px rgba(255, 77, 94, 0.75), inset 0 0 32px rgba(255, 77, 94, 0.35); }
   25% { opacity: 0.45; }
@@ -351,8 +426,8 @@
 .sys-panel::after {
   content: "";
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   pointer-events: none;
   filter: drop-shadow(0 0 4px rgba(0, 237, 244, 0.8));
 }
@@ -493,13 +568,26 @@
     inset 0 0 18px rgba(0, 0, 0, 0.65),
     0 0 14px -6px color-mix(in srgb, var(--sys-rank) 55%, transparent);
   overflow: hidden;
-  padding: 8px 8px 10px;
+  padding: 12px 12px 10px;
 }
 .rank-badge img {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--sys-rank) 45%, transparent)) brightness(1.06);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--sys-rank) 50%, transparent)) brightness(1.1);
+}
+/* Etiqueta "RANK X" sob o selo: a letra do Rank legível mesmo em tela
+   pequena — a arte do selo sozinha não pode ser o único lugar da letra. */
+.rank-label {
+  display: block;
+  text-align: center;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--sys-rank);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--sys-rank) 60%, transparent);
+  margin-top: 8px;
 }
 /* Filete fino na cor do Rank abaixo do selo — a cor é um detalhe. */
 .rank-badge::after {
