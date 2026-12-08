@@ -38,14 +38,14 @@
   /* VOICE: sistema de jogo sério e direto; foco, disciplina, prontidão.
      IDEA: cinco despertares; cada atributo tem o seu caçador e a sua cor, e o app aparece como ele é.
      PICTURE: carrossel de caçadores em tela cheia no celular; telas reais do app dentro de um celular.
-     COLOUR and TYPE: meia-noite #080C26, ciano #00EDF4, cor de cada atributo; Chakra Petch nos títulos, Open Sans no texto.
+     COLOUR and TYPE: meia-noite #080C26, ciano #00EDF4; os cinco atributos são iguais em ciano, sem hierarquia; só o Rank muda a cor da janela (E prata, D verde, C azul, B violeta, A laranja, S ouro). Chakra Petch nos títulos, Open Sans no texto.
      LAYOUT: pensado primeiro para 390 px; no computador, colunas lado a lado e conteúdo até 1120 px. */
   @font-face { font-family:'Open Sans'; font-weight:400; font-display:swap; src:url('fonts/open-sans-latin-400-normal.woff2') format('woff2'); }
   @font-face { font-family:'Open Sans'; font-weight:600; font-display:swap; src:url('fonts/open-sans-latin-600-normal.woff2') format('woff2'); }
   @font-face { font-family:'Open Sans'; font-weight:700; font-display:swap; src:url('fonts/open-sans-latin-700-normal.woff2') format('woff2'); }
   @font-face { font-family:'Chakra Petch'; font-weight:600; font-display:swap; src:url('fonts/chakra-petch-latin-600-normal.woff2') format('woff2'); }
   @font-face { font-family:'Chakra Petch'; font-weight:700; font-display:swap; src:url('fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); }
-  :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
+  :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --blue:#00A8FF; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
   * { box-sizing:border-box; min-width:0; }
   html { scroll-behavior:smooth; scroll-padding-top:108px; max-width:100%; overflow-x:clip; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; max-width:100%; overflow-x:clip; }
@@ -53,18 +53,18 @@
   a { color:var(--accent); }
   img { display:block; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
-  .band { padding:56px 0; }
+  .band { padding:72px 0; }
   .band.alt { background:var(--bg2); border-block:1px solid var(--line); }
-  .k { display:block; font-weight:600; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .k { display:block; font-weight:600; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; text-shadow:0 0 12px rgba(0,237,244,.45); }
   h1 { font-size:clamp(2.2rem,8.5vw,4rem); line-height:1.02; margin:0 0 14px; text-wrap:balance; }
   h1 em { font-style:normal; color:var(--accent); }
   h2 { font-size:clamp(1.6rem,6vw,2.4rem); line-height:1.1; margin:0 0 12px; text-wrap:balance; }
   h3 { font-size:1.08rem; line-height:1.25; margin:0 0 4px; }
   .lead { color:var(--muted); font-size:1.05rem; margin:0; max-width:36em; }
   .sub { color:var(--muted); margin:0 0 24px; max-width:40em; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 26px; border-radius:12px; background:var(--accent); color:var(--bg); font-weight:700; text-decoration:none; font-size:1.05rem; box-shadow:0 0 0 1px #7ff6fa55, 0 10px 30px #00EDF433; }
-  .btn:hover { filter:brightness(1.08); }
-  .ghost { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:12px; border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 26px; border-radius:12px; background:var(--accent); background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 4px); color:var(--bg); font-weight:700; text-decoration:none; font-size:1.05rem; box-shadow:inset 0 0 0 1px #7ff6fa88, inset 0 0 16px rgba(255,255,255,.18), 0 0 22px rgba(0,237,244,.30); filter:drop-shadow(0 8px 24px rgba(0,237,244,.35)); clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
+  .btn:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,237,244,.45)); }
+  .ghost { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:12px; border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
   .ghost:hover { border-color:var(--accent); color:var(--accent); }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 
@@ -72,14 +72,16 @@
   header.top .wrap { display:flex; flex-direction:column; align-items:stretch; padding-block:8px 10px; gap:8px; }
   header.top .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   header.top img { height:22px; width:auto; }
-  header.top .sticky-cta { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 14px; border-radius:10px; background:#00EDF4; color:#080C26; font:700 .92rem/1.15 'Chakra Petch',sans-serif; text-decoration:none; text-align:center; box-shadow:0 0 0 1px #7ff6fa55, 0 8px 24px #00EDF433; }
-  header.top .sticky-cta:hover { filter:brightness(1.08); }
+  header.top .sticky-cta { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 14px; border-radius:10px; background:#00EDF4; background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 4px); color:#080C26; font:700 .92rem/1.15 'Chakra Petch',sans-serif; text-decoration:none; text-align:center; box-shadow:inset 0 0 0 1px #7ff6fa88, inset 0 0 14px rgba(255,255,255,.18), 0 0 20px rgba(0,237,244,.30); filter:drop-shadow(0 8px 24px rgba(0,237,244,.35)); clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
+  header.top .sticky-cta:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,237,244,.45)); }
 
   /* topo */
   .hero { padding:28px 0 8px; }
-  .hero .actions { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+  /* REGRA DE LEITURA: o holograma nunca pode lavar o texto acima dele — o
+     grid do hero tem folga de 28px entre o texto e a janela (32px no desktop). */
+  .hero-grid { display:grid; gap:28px; }
   .fine { color:var(--muted); font-size:.88rem; margin:2px 0 0; }
-  .hunters { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:28px -20px 0; padding:0 20px 4px; scrollbar-width:none; }
+  .hunters { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:40px -20px 0; padding:0 20px 4px; scrollbar-width:none; }
   .hunters::-webkit-scrollbar { display:none; }
   .hunter { flex:0 0 84%; scroll-snap-align:center; position:relative; aspect-ratio:3/4; border-radius:18px; overflow:hidden; border:1px solid color-mix(in srgb, var(--c) 55%, transparent); background:var(--card); }
   .hunter img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
@@ -93,15 +95,15 @@
   .dots button i { width:8px; height:8px; border-radius:50%; background:#2a3878; transition:width .2s, background .2s; }
   .dots button[aria-current="true"] i { width:24px; border-radius:4px; background:var(--c, var(--accent)); }
 
-  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }
+  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:28px; }
   .stat { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
-  .stat .num { display:block; font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1; }
+  .stat .num { display:block; font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1; text-shadow:0 0 14px rgba(0,237,244,.55); }
   .stat span:last-child { color:var(--muted); font-size:.88rem; }
 
   /* vídeo explicativo */
-  .video-wrap { width:100%; max-width:880px; margin:28px auto 0; min-width:0; }
+  .video-wrap { width:100%; max-width:880px; margin:40px auto 0; min-width:0; }
   .video-title { font-size:1.1rem; font-weight:700; color:var(--text); margin:0 0 10px; text-align:center; }
-  .video-box { position:relative; width:100%; max-width:100%; height:0; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000; }
+  .video-box { position:relative; width:100%; max-width:100%; height:0; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000, 0 0 32px -8px rgba(0,237,244,.35); }
   .video-trigger { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
   .video-trigger img { width:100%; height:100%; object-fit:cover; display:block; }
   .video-play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(180deg, #080C2622, #080C2666); transition:background .15s; }
@@ -111,7 +113,7 @@
   .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
   /* app por dentro */
-  .phone { width:min(300px, 78vw); margin:0 auto; border-radius:34px; padding:10px; background:#05071a; border:1px solid #2a3878; box-shadow:0 30px 60px -20px #000, 0 0 0 6px #0b1236; }
+  .phone { width:min(300px, 78vw); margin:0 auto; border-radius:34px; padding:10px; background:#05071a; border:1px solid #2a3878; box-shadow:0 30px 60px -20px #000, 0 0 0 6px #0b1236, 0 0 36px -6px rgba(0,237,244,.4); }
   .phone img { width:100%; height:auto; border-radius:26px; }
   .tabs { display:flex; gap:8px; overflow-x:auto; margin:0 -20px 4px; padding:0 20px 4px; scrollbar-width:none; }
   .tabs::-webkit-scrollbar { display:none; }
@@ -126,37 +128,62 @@
   .seg button[aria-pressed="true"] { background:#00EDF41f; color:var(--accent); }
   .seg-note { color:var(--muted); font-size:.95rem; margin:0; min-height:3em; }
   .life { display:grid; gap:24px; }
-  .alist { display:grid; gap:10px; }
+  .alist { display:grid; gap:16px; }
   .aitem { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
   .aitem p { margin:0; color:var(--muted); font-size:.95rem; }
 
-  /* disciplina */
-  .trio { display:grid; gap:10px; }
+  /* disciplina — REGRA DE LEITURA: folga de 32px entre o título da seção e
+     os trilhos das janelas, para o brilho não lavar o texto acima. */
+  /* RITMO: 48px entre as janelas empilhadas; a Zona de Penalidade recua
+     28px à direita, quebrando a pilha de caixas (desktop zera o recuo). */
+  .trio { display:grid; gap:48px; margin-top:40px; }
+  .trio > .pen { margin-left:28px; }
   .card { border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--card); }
   .card p { color:var(--muted); margin:0; font-size:.95rem; }
-  .card.pen { border-color:#FF5C7A66; } .card.pen h3 { color:var(--red); }
-  .ranks { display:flex; gap:2px; margin:12px -6px 0; }
-  .ranks img { flex:1; width:0; height:auto; aspect-ratio:1; }
-  .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+  /* Selos de Rank: fileira única E→S com tamanhos crescentes e base comum
+     (a largura de cada selo está em system.css, por Rank). No celular a
+     fileira rola na horizontal com snap — nada de grade 2 colunas nem de
+     6 selos espremidos em 390px. */
+  .ranks { display:flex; align-items:flex-end; gap:12px; margin:18px 0 0; padding:0 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .ranks::-webkit-scrollbar { display:none; }
+  .ranks .rank-badge { scroll-snap-align:start; }
+  .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:32px; }
   .who div { border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.92rem; color:var(--muted); }
   .who b { display:block; color:var(--text); }
 
-  /* planos */
-  .plans { display:grid; gap:14px; }
+  /* planos — RITMO: 32px entre os planos empilhados; os três cards ficam
+     alinhados nas mesmas bordas — o ritmo vem do vão, nunca de recuo. */
+  .plans { display:grid; gap:32px; }
   .plan { display:flex; flex-direction:column; position:relative; }
   .plan .price { font-size:2rem; font-weight:700; margin:4px 0 0; white-space:nowrap; }
   .plan .price small { font-size:.92rem; color:var(--muted); font-weight:600; }
   .plan ul { list-style:none; padding:0; margin:12px 0 18px; flex:1; }
   .plan li { padding-left:22px; position:relative; margin:7px 0; color:var(--muted); font-size:.95rem; }
   .plan li::before { content:'▸'; position:absolute; left:4px; color:var(--accent); }
-  .plan.best { border-color:#FFC747aa; box-shadow:0 0 40px -12px #FFC74777; }
+  .plan.best { border-color:color-mix(in srgb, var(--gold) 75%, transparent); box-shadow:0 0 40px -12px rgba(255,199,71,.6); }
+  /* Cantoneiras douradas no plano topo (o painel base é ciano). */
+  .plan.best::before { border-top-color:var(--gold); border-left-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
+  .plan.best::after { border-bottom-color:var(--gold); border-right-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
   .plan.best .badge { position:absolute; top:-11px; right:14px; background:var(--gold); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
+  /* Plano Mensal: cor PRÓPRIA de tier — azul #00A8FF (azul do Rank C).
+     O ciano é a cor padrão do Sistema; o Mensal não pode parecer "sem cor".
+     Selo "cancele quando quiser" + botão azul.
+     Plano Grátis: painel neutro do Sistema. */
+  .plan--blue { border-color:color-mix(in srgb, var(--blue) 75%, transparent); box-shadow:0 0 36px -12px rgba(0,168,255,.6); }
+  .plan--blue::before { border-top-color:var(--blue); border-left-color:var(--blue); filter:drop-shadow(0 0 4px rgba(0,168,255,.8)); }
+  .plan--blue::after { border-bottom-color:var(--blue); border-right-color:var(--blue); filter:drop-shadow(0 0 4px rgba(0,168,255,.8)); }
+  .plan--blue .badge { position:absolute; top:-11px; right:14px; background:var(--blue); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
+  .plan--blue li::before { color:var(--blue); }
+  .btn-gold { background:var(--gold); background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.14) 0 1px, transparent 1px 4px); box-shadow:inset 0 0 0 1px #ffe1a180, inset 0 0 16px rgba(255,255,255,.20), 0 0 22px rgba(255,199,71,.30); filter:drop-shadow(0 8px 24px rgba(255,199,71,.35)); }
+  .btn-gold:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(255,199,71,.45)); }
+  .btn-blue { background:var(--blue); background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.14) 0 1px, transparent 1px 4px); box-shadow:inset 0 0 0 1px #9fd8ff80, inset 0 0 16px rgba(255,255,255,.20), 0 0 22px rgba(0,168,255,.30); filter:drop-shadow(0 8px 24px rgba(0,168,255,.35)); }
+  .btn-blue:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,168,255,.45)); }
   .plan .btn, .plan .ghost { width:100%; }
-  .trust { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+  .trust { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:32px; }
   .trust div { font-size:.88rem; color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:12px; }
   .trust b { display:block; color:var(--text); }
 
-  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin:8px 0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin:12px 0; }
   summary { cursor:pointer; font-weight:700; padding:14px 0; }
   details p { color:var(--muted); margin:0 0 14px; }
   .parents { margin-top:26px; }
@@ -178,6 +205,7 @@
   .final img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; opacity:.4; }
   .final::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, #080C26cc, #080C26 85%); }
   .final .wrap { position:relative; z-index:1; padding-block:72px; text-align:center; }
+  .final .sys-window { padding-block:36px; }
   .final p { color:var(--muted); margin:0 auto 22px; max-width:28em; }
   footer { padding:28px 0 44px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); }
   .footer-top { display:flex; align-items:center; justify-content:space-between; gap:14px 20px; flex-wrap:wrap; margin-bottom:12px; }
@@ -193,30 +221,39 @@
     header.top img { height:26px; }
     header.top .sticky-cta { width:auto; padding:0 20px; font-size:.95rem; white-space:nowrap; }
     .wrap { padding:0 32px; }
-    .band { padding:84px 0; }
+    .band { padding:96px 0; }
     .hero { padding:56px 0 16px; }
     .hero-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px; align-items:end; }
-    .hero .actions { flex-direction:row; align-items:center; flex-wrap:wrap; }
-    .hunters { margin:36px 0 0; padding:0; overflow:visible; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .hunters { margin:48px 0 0; padding:0; overflow:visible; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
     .hunter { flex:none; }
     .hunter h3 { font-size:1.35rem; }
     .hunter p { font-size:.85rem; }
     .dots { display:none; }
-    .stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:24px; }
+    .stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:32px; }
     .inside { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
     .inside .tabs { flex-wrap:wrap; margin:0; padding:0; }
     .screen-cap { text-align:left; margin:14px 0 0; }
     .life { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:'t p' 'l p'; gap:20px 48px; align-items:start; }
     .life > div:first-child { grid-area:t; } .life .lp { grid-area:p; align-self:center; } .life .alist { grid-area:l; }
-    .trio { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    /* Desktop: o card de Rank ocupa a largura total — a fileira única de
+       selos E→S precisa de ~900px (E 110px → S 190px) e não caberia no card
+       de 1.35fr. Os dois painéis ficam lado a lado abaixo; o recuo some. */
+    .trio { grid-template-columns:1fr 1fr; gap:24px; }
+    .trio > :first-child { grid-column:1 / -1; }
+    .trio > :first-child p { max-width:62ch; }
+    .trio > .pen { margin-left:0; }
+    .ranks { overflow-x:visible; justify-content:space-between; padding:0 4px 2px; }
     .who { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .plans { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
+    .plans { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:24px; }
+    /* Os três planos ficam alinhados nas mesmas bordas; o Anual se destaca
+       pela borda/selo/botão dourados, não pela posição. */
     .trust { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .faq-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:40px; align-items:start; }
     .parents { margin-top:0; }
   }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } html { scroll-behavior:auto; } }
 </style>
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
 <header class="top">
@@ -235,10 +272,20 @@
       <div>
         <span class="k">[ Calistenia em forma de jogo ]</span>
         <h1>Cinco atributos.<br><em>Um corpo inteiro.</em></h1>
+        <p class="sys-motto">Use o Sistema.</p>
         <p class="lead">Não é um gerador aleatório de exercícios nem um jogo de XP vazio. O Ascenda 5 mede o que o seu corpo já consegue fazer e monta missões guiadas para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa.</p>
       </div>
-      <div class="actions">
-        <a class="btn" href="app/?utm_source=site&amp;utm_content=hero">Descobrir meu Rank grátis</a>
+      <div class="sys-window sys-popup sys-window--calm" role="region" aria-label="Notificação do Sistema">
+        <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
+        <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
+        <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
+        <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
+        <div class="sys-popup-head"><span class="sys-icon-box" aria-hidden="true">!</span><span class="sys-popup-title">Notificação</span></div>
+        <p class="sys-popup-text">Você adquiriu as qualificações para se tornar um Jogador. Você aceita?</p>
+        <div class="sys-popup-actions">
+          <span class="sys-btn-clip"><a class="sys-btn-clip-primary" href="app/?utm_source=site&amp;utm_content=hero">SIM — ACEITAR</a></span>
+          <span class="sys-btn-clip"><a class="sys-btn-clip-inner" href="#app">NÃO — VER O APP</a></span>
+        </div>
         <p class="fine">Avaliação de 3 minutos · sem cartão · a partir de 13 anos</p>
       </div>
     </div>
@@ -258,15 +305,15 @@
     </div>
 
     <div class="hunters" id="hunters" aria-label="Os cinco atributos">
-      <article class="hunter" style="--c:#FFC747" aria-label="Empurrar">
+      <article class="hunter" style="--c:#00EDF4" aria-label="Empurrar">
         <img src="landing/emp.webp" alt="" width="840" height="1120">
         <div class="cap"><span class="tag">EMP</span><h3>Empurrar</h3><p>Peito, ombros e tríceps. Da flexão na parede à flexão de um braço.</p></div>
       </article>
-      <article class="hunter" style="--c:#AD78FF" aria-label="Puxar">
+      <article class="hunter" style="--c:#00EDF4" aria-label="Puxar">
         <img src="landing/pux.webp" alt="" width="840" height="1120" loading="lazy">
         <div class="cap"><span class="tag">PUX</span><h3>Puxar</h3><p>Costas e bíceps. Com barra ou só com toalha e mesa, em casa.</p></div>
       </article>
-      <article class="hunter" style="--c:#8FE3D6" aria-label="Pernas">
+      <article class="hunter" style="--c:#00EDF4" aria-label="Pernas">
         <img src="landing/per.webp" alt="" width="840" height="1120" loading="lazy">
         <div class="cap"><span class="tag">PER</span><h3>Pernas</h3><p>Metade dos músculos do corpo. Da cadeira ao pistol squat.</p></div>
       </article>
@@ -274,20 +321,20 @@
         <img src="landing/cor.webp" alt="" width="840" height="1120" loading="lazy">
         <div class="cap"><span class="tag">COR</span><h3>Core</h3><p>O centro que protege a coluna. Da prancha ao L-sit.</p></div>
       </article>
-      <article class="hunter" style="--c:#7FB2FF" aria-label="Cardio">
+      <article class="hunter" style="--c:#00EDF4" aria-label="Cardio">
         <img src="landing/car.webp" alt="" width="840" height="1120" loading="lazy">
         <div class="cap"><span class="tag">CAR</span><h3>Cardio</h3><p>Fôlego para o treino e para o dia. Contínuo ou intervalado.</p></div>
       </article>
     </div>
     <div class="dots" role="group" aria-label="Escolher atributo">
-      <button type="button" style="--c:#FFC747" aria-label="Empurrar" aria-current="true"><i></i></button><button type="button" style="--c:#AD78FF" aria-label="Puxar" aria-current="false"><i></i></button><button type="button" style="--c:#8FE3D6" aria-label="Pernas" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Core" aria-current="false"><i></i></button><button type="button" style="--c:#7FB2FF" aria-label="Cardio" aria-current="false"><i></i></button>
+      <button type="button" style="--c:#00EDF4" aria-label="Empurrar" aria-current="true"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Puxar" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Pernas" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Core" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Cardio" aria-current="false"><i></i></button>
     </div>
 
     <div class="stats">
-      <div class="stat"><span class="num">100+</span><span>exercícios em 14 trilhas</span></div>
-      <div class="stat"><span class="num">130</span><span>vídeos de demonstração</span></div>
-      <div class="stat"><span class="num">10–75</span><span>minutos por sessão</span></div>
-      <div class="stat"><span class="num">E → S</span><span>Ranks que se conquistam</span></div>
+      <div class="stat sys-panel"><span class="num">100+</span><span>exercícios em 14 trilhas</span></div>
+      <div class="stat sys-panel"><span class="num">130</span><span>vídeos de demonstração</span></div>
+      <div class="stat sys-panel"><span class="num">10–75</span><span>minutos por sessão</span></div>
+      <div class="stat sys-panel"><span class="num">E → S</span><span>Ranks que se conquistam</span></div>
     </div>
   </div>
 </section>
@@ -321,10 +368,10 @@
     </div>
     <div class="lp"><div class="phone" id="mission"><img src="landing/app-missao.webp" alt="Missão do dia no app Ascenda 5" loading="lazy" width="600" height="1298"></div></div>
     <div class="alist">
-      <div class="aitem"><h3>Seu equipamento</h3><p>Só o chão já basta. Parede, cadeira, mesa, toalha na porta ou barra entram se você tiver.</p></div>
-      <div class="aitem"><h3>Suas dores</h3><p>Punho, ombro, joelho ou lombar: os exercícios que costumam piorar saem do treino.</p></div>
-      <div class="aitem"><h3>Seu tempo</h3><p>De 10 a 75 minutos por sessão, nos dias que você escolher.</p></div>
-      <div class="aitem"><h3>Seu ritmo</h3><p>Treinos fáceis? Entra mais uma série. Domina o exercício? O próximo passo entra sozinho.</p></div>
+      <div class="aitem sys-panel"><h3>Seu equipamento</h3><p>Só o chão já basta. Parede, cadeira, mesa, toalha na porta ou barra entram se você tiver.</p></div>
+      <div class="aitem sys-panel"><h3>Suas dores</h3><p>Punho, ombro, joelho ou lombar: os exercícios que costumam piorar saem do treino.</p></div>
+      <div class="aitem sys-panel"><h3>Seu tempo</h3><p>De 10 a 75 minutos por sessão, nos dias que você escolher.</p></div>
+      <div class="aitem sys-panel"><h3>Seu ritmo</h3><p>Treinos fáceis? Entra mais uma série. Domina o exercício? O próximo passo entra sozinho.</p></div>
     </div>
   </div>
 </section>
@@ -334,16 +381,20 @@
     <span class="k">Disciplina</span>
     <h2>Força de vontade acaba. Sistema não.</h2>
     <div class="trio">
-      <div class="card">
-        <h3>Rank se conquista</h3>
+      <div class="card sys-window sys-window--calm">
+        <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
+        <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
+        <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
+        <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
+        <h3 class="sys-holo-text">Rank se conquista</h3>
         <p>Cada Rank pede uma média dos cinco atributos e um mínimo em cada um. Ficar forte só no peito não basta.</p>
-        <div class="ranks"><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"></div>
+        <div class="ranks"><span class="rank-badge sys-rank-e"><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"><span class="rank-label">RANK E</span></span><span class="rank-badge sys-rank-d"><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"><span class="rank-label">RANK D</span></span><span class="rank-badge sys-rank-c"><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"><span class="rank-label">RANK C</span></span><span class="rank-badge sys-rank-b"><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"><span class="rank-label">RANK B</span></span><span class="rank-badge sys-rank-a"><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"><span class="rank-label">RANK A</span></span><span class="rank-badge sys-rank-s"><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"><span class="rank-label">RANK S</span></span></div>
       </div>
-      <div class="card pen">
-        <h3>Zona de Penalidade</h3>
+      <div class="card pen sys-panel sys-panel-red">
+        <h3 class="sys-holo-red">Zona de Penalidade</h3>
         <p>Perdeu a missão? Um desafio leve de 2 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar. Grátis para sempre.</p>
       </div>
-      <div class="card">
+      <div class="card sys-panel">
         <h3>Descanso no plano</h3>
         <p>O app mostra quando cada grupo está pronto, propõe recuperação ativa leve e, a cada 4 semanas, uma semana mais leve.</p>
       </div>
@@ -362,22 +413,22 @@
     <span class="k">Planos</span>
     <h2>Comece grátis. Assine quando quiser tudo.</h2>
     <div class="plans">
-      <div class="card plan best">
+      <div class="card plan best sys-panel">
         <span class="badge">MAIS ESCOLHIDO</span>
         <h3>Anual</h3>
         <div class="price">R$ 149,90 <small>/ano</small></div>
         <p>equivale a R$ 12,49/mês</p>
         <ul><li>Todas as missões, com progressão automática</li><li>Aquecimento, alongamento e recuperação com vídeo</li><li>Testes de Domínio para subir de Rank</li><li>7 dias grátis após cadastrar o cartão, ou Pix único</li></ul>
-        <a class="btn" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
+        <a class="btn btn-gold" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
       </div>
-      <div class="card plan">
+      <div class="card plan plan--blue sys-panel">
+        <span class="badge">cancele quando quiser</span>
         <h3>Mensal</h3>
         <div class="price">R$ 19,90 <small>/mês</small></div>
-        <p>sem fidelidade</p>
         <ul><li>Tudo do anual</li><li>Sem teste grátis · cobra na hora (7 dias de garantia)</li></ul>
-        <a class="ghost" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
+        <a class="btn btn-blue" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
       </div>
-      <div class="card plan">
+      <div class="card plan sys-panel">
         <h3>Grátis</h3>
         <div class="price">R$ 0</div>
         <p>para conhecer o sistema</p>
@@ -399,15 +450,15 @@
     <div>
       <span class="k">Perguntas frequentes</span>
       <h2>Antes de começar</h2>
-      <details><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme, mesa, toalha ou barra, o app usa a seu favor.</p></details>
-      <details><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí, do primeiro passo de cada trilha se for preciso.</p></details>
-      <details><summary>Tenho dor no joelho, punho, ombro ou lombar. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
-      <details><summary>O que é de graça?</summary><p>A avaliação, o seu Rank, o painel de atributos, o histórico, 2 missões por semana e a Zona de Penalidade. A assinatura libera todas as missões, aquecimento e recuperação com vídeo e os Testes de Domínio.</p></details>
-      <details><summary>Funciona sem internet?</summary><p>Sim. O treino e o progresso ficam no aparelho e sincronizam quando houver conexão. Só os vídeos precisam de internet.</p></details>
-      <details><summary>Preciso de conta no Mercado Pago? Como cancelo?</summary><p>Não precisa. Você paga com cartão de crédito dentro do app ou, no anual, com Pix. Para cancelar: Configurações → Assinatura → Cancelar renovação. Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta.</p></details>
-      <details><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador e pode ser instalado na tela inicial. A versão da Google Play está a caminho.</p></details>
+      <details class="sys-panel"><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme, mesa, toalha ou barra, o app usa a seu favor.</p></details>
+      <details class="sys-panel"><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí, do primeiro passo de cada trilha se for preciso.</p></details>
+      <details class="sys-panel"><summary>Tenho dor no joelho, punho, ombro ou lombar. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
+      <details class="sys-panel"><summary>O que é de graça?</summary><p>A avaliação, o seu Rank, o painel de atributos, o histórico, 2 missões por semana e a Zona de Penalidade. A assinatura libera todas as missões, aquecimento e recuperação com vídeo e os Testes de Domínio.</p></details>
+      <details class="sys-panel"><summary>Funciona sem internet?</summary><p>Sim. O treino e o progresso ficam no aparelho e sincronizam quando houver conexão. Só os vídeos precisam de internet.</p></details>
+      <details class="sys-panel"><summary>Preciso de conta no Mercado Pago? Como cancelo?</summary><p>Não precisa. Você paga com cartão de crédito dentro do app ou, no anual, com Pix. Para cancelar: Configurações → Assinatura → Cancelar renovação. Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta.</p></details>
+      <details class="sys-panel"><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador e pode ser instalado na tela inicial. A versão da Google Play está a caminho.</p></details>
     </div>
-    <div class="card parents">
+    <div class="card parents sys-panel">
       <span class="k">Para pais e responsáveis</span>
       <h3>Movimento que tira da tela e põe no corpo.</h3>
       <ul>
@@ -438,7 +489,11 @@
 
 <section class="final">
   <img src="landing/final.webp" alt="" loading="lazy" width="840" height="1120">
-  <div class="wrap">
+  <div class="wrap sys-window">
+    <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
+    <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
+    <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
+    <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
     <span class="k">Seu despertar</span>
     <h2>O primeiro passo leva 3 minutos.</h2>
     <p>Descubra seu Rank e o seu elo fraco agora. Se não fizer sentido para você, não custou nada.</p>
