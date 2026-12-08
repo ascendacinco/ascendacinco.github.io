@@ -140,7 +140,13 @@
   .trio > .pen { margin-left:28px; }
   .card { border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--card); }
   .card p { color:var(--muted); margin:0; font-size:.95rem; }
-  .ranks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 0; }
+  /* Selos de Rank: fileira única E→S com tamanhos crescentes e base comum
+     (a largura de cada selo está em system.css, por Rank). No celular a
+     fileira rola na horizontal com snap — nada de grade 2 colunas nem de
+     6 selos espremidos em 390px. */
+  .ranks { display:flex; align-items:flex-end; gap:12px; margin:18px 0 0; padding:0 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .ranks::-webkit-scrollbar { display:none; }
+  .ranks .rank-badge { scroll-snap-align:start; }
   .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:32px; }
   .who div { border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.92rem; color:var(--muted); }
   .who b { display:block; color:var(--text); }
@@ -229,10 +235,14 @@
     .screen-cap { text-align:left; margin:14px 0 0; }
     .life { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:'t p' 'l p'; gap:20px 48px; align-items:start; }
     .life > div:first-child { grid-area:t; } .life .lp { grid-area:p; align-self:center; } .life .alist { grid-area:l; }
-    /* Desktop: o card de Rank é mais largo (selos maiores) e o recuo some. */
-    .trio { grid-template-columns:1.35fr 1fr 1fr; gap:24px; }
+    /* Desktop: o card de Rank ocupa a largura total — a fileira única de
+       selos E→S precisa de ~900px (E 110px → S 190px) e não caberia no card
+       de 1.35fr. Os dois painéis ficam lado a lado abaixo; o recuo some. */
+    .trio { grid-template-columns:1fr 1fr; gap:24px; }
+    .trio > :first-child { grid-column:1 / -1; }
+    .trio > :first-child p { max-width:62ch; }
     .trio > .pen { margin-left:0; }
-    .ranks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .ranks { overflow-x:visible; justify-content:space-between; padding:0 4px 2px; }
     .who { grid-template-columns:repeat(4,minmax(0,1fr)); }
     .plans { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:24px; }
     /* Os três planos ficam alinhados nas mesmas bordas; o Anual se destaca

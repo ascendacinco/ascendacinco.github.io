@@ -468,9 +468,12 @@
 /* Selo de Rank (emblema oficial): a MEDALHA é a estrela — grande, brilhante
    e centralizada sobre interior escuro. A cor do Rank é só um detalhe fino
    (borda fina de 1px + filete luminoso abaixo do selo), nunca uma caixa
-   colorida cheia que esconde a arte. Grade 3×2 para os selos respirarem. */
+   colorida cheia que esconde a arte. Fileira única E→S com tamanhos
+   crescentes e base comum: o S é o maior prêmio. */
 .rank-badge {
   display: block;
+  flex: none;
+  width: var(--rank-w, 120px);
   min-width: 0;
   border: 1px solid color-mix(in srgb, var(--sys-rank) 55%, transparent);
   border-radius: 6px;
@@ -481,6 +484,15 @@
   overflow: hidden;
   padding: 12px 12px 10px;
 }
+/* Tamanhos crescentes E→S (mobile ~90–140px; desktop ~110–190px, no
+   @media abaixo). Largura fixa por Rank + align-items:flex-end na fileira
+   alinha todos os selos pela base comum, como na referência. */
+.rank-badge.sys-rank-e { --rank-w: 90px; }
+.rank-badge.sys-rank-d { --rank-w: 100px; }
+.rank-badge.sys-rank-c { --rank-w: 110px; }
+.rank-badge.sys-rank-b { --rank-w: 120px; }
+.rank-badge.sys-rank-a { --rank-w: 130px; }
+.rank-badge.sys-rank-s { --rank-w: 140px; }
 .rank-badge img {
   width: 100%;
   height: auto;
@@ -509,6 +521,16 @@
   background: var(--sys-rank);
   box-shadow: 0 0 8px var(--sys-rank);
   border-radius: 2px;
+}
+
+@media (min-width: 760px) {
+  /* Desktop: selos maiores, E 110px → S 190px, mesma base comum. */
+  .rank-badge.sys-rank-e { --rank-w: 110px; }
+  .rank-badge.sys-rank-d { --rank-w: 126px; }
+  .rank-badge.sys-rank-c { --rank-w: 142px; }
+  .rank-badge.sys-rank-b { --rank-w: 158px; }
+  .rank-badge.sys-rank-a { --rank-w: 174px; }
+  .rank-badge.sys-rank-s { --rank-w: 190px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
