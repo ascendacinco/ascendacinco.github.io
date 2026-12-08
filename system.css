@@ -63,10 +63,6 @@
 .sys-rank-a { --sys-rank: var(--sys-rank-a); }
 .sys-rank-s { --sys-rank: var(--sys-rank-s); }
 
-/* Vermelho do Sistema (Zona de Penalidade): a janela usa o vermelho como
-   cor ativa (borda, trilhos, linhas laterais). */
-.sys-red { --sys-rank: var(--sys-red); }
-
 /* --------------------------------------------------------------------------
    .sys-window — a peça oficial. Fundo translúcido meia-noite, borda de 2px
    na cor ativa, brilho externo duplo, brilho interno, scanlines e
@@ -185,58 +181,34 @@
 }
 
 /* --------------------------------------------------------------------------
-   .sys-window.sys-red — holograma colorido em vermelho (Zona de Penalidade):
-   CAIXA SIMPLES do Sistema em vermelho (sem gráficos de perigo — decisão
-   do Dan, 07/12, rodada 3): borda, trilhos, linhas laterais, linhas leves
-   internas, letras e pulso todos em vermelho #FF4D5E. As linhas leves aqui
-   são vermelhas porque a janela é um holograma de ALERTA, não uma janela
-   de Rank (a regra "linhas leves sempre ciano" vale para as janelas de Rank).
+   .sys-panel-red — Zona de Penalidade na MESMA caixa simples do painel
+   comum (como "Descanso no plano"), só que em vermelho (decisão do Dan,
+   07/12, rodada 4): o modelo é a caixa simples; o alerta lê pela cor +
+   brilho. Mantidas: as linhas vermelhas leves no interior do painel
+   (scanlines) e as letras avermelhadas com brilho (.sys-holo-red).
+   Sem trilhos, sem linhas laterais, sem cantoneiras extras, sem pulso.
    -------------------------------------------------------------------------- */
-.sys-window.sys-red {
+.sys-panel.sys-panel-red {
   background-image:
-    radial-gradient(circle at 50% 20%, rgba(255, 77, 94, 0.14) 0%, transparent 60%),
-    linear-gradient(90deg, transparent 0%, rgba(255, 77, 94, 0.06) 14%, transparent 14.3%, transparent 85.7%, rgba(255, 77, 94, 0.06) 86%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, rgba(255, 77, 94, 0.05) 24%, transparent 24.4%, transparent 75.6%, rgba(255, 77, 94, 0.05) 76%, transparent 100%),
+    radial-gradient(circle at 50% 20%, rgba(255, 77, 94, 0.12) 0%, transparent 60%),
     repeating-linear-gradient(to bottom, rgba(255, 77, 94, 0.04) 0px, rgba(255, 77, 94, 0.04) 1px, transparent 1px, transparent 4px);
+  border: 1px solid color-mix(in srgb, var(--sys-red) 55%, transparent);
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.72),
-    0 0 36px color-mix(in srgb, var(--sys-red) 72%, transparent),
-    0 0 76px rgba(255, 77, 94, 0.42),
-    inset 0 0 28px color-mix(in srgb, var(--sys-red) 24%, transparent);
-  animation:
-    hologram-materialize-red 550ms cubic-bezier(0.2, 0, 1) forwards,
-    hologram-pulse-red 3.6s ease-in-out 550ms infinite;
+    inset 0 0 0 1px rgba(255, 77, 94, 0.10),
+    inset 0 0 18px rgba(255, 77, 94, 0.08),
+    0 0 24px -10px rgba(255, 77, 94, 0.45);
 }
-.sys-window.sys-red::before {
-  border: 1px solid rgba(255, 77, 94, 0.52);
-  box-shadow:
-    0 0 8px rgba(255, 77, 94, 0.22),
-    inset 0 0 12px rgba(255, 77, 94, 0.12);
+.sys-panel.sys-panel-red::before,
+.sys-panel.sys-panel-red::after {
+  filter: drop-shadow(0 0 4px rgba(255, 77, 94, 0.8));
 }
-.sys-window.sys-red::after {
-  filter: drop-shadow(0 0 4px rgba(255, 77, 94, 0.65));
-  background:
-    linear-gradient(to bottom, transparent 0%, rgba(255, 77, 94, 0.75) 18%, rgba(255, 77, 94, 0.75) 42%, transparent 42%, transparent 58%, rgba(255, 77, 94, 0.75) 58%, rgba(255, 77, 94, 0.75) 82%, transparent 100%) 0 0 / 1px 100% no-repeat,
-    linear-gradient(to right, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 0 18% / 8px 1px no-repeat,
-    linear-gradient(to right, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 0 42% / 5px 1px no-repeat,
-    linear-gradient(to right, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 0 58% / 5px 1px no-repeat,
-    linear-gradient(to right, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 0 82% / 8px 1px no-repeat,
-    linear-gradient(to bottom, transparent 0%, rgba(255, 77, 94, 0.75) 18%, rgba(255, 77, 94, 0.75) 42%, transparent 42%, transparent 58%, rgba(255, 77, 94, 0.75) 58%, rgba(255, 77, 94, 0.75) 82%, transparent 100%) 100% 0 / 1px 100% no-repeat,
-    linear-gradient(to left, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 100% 18% / 8px 1px no-repeat,
-    linear-gradient(to left, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 100% 42% / 5px 1px no-repeat,
-    linear-gradient(to left, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 100% 58% / 5px 1px no-repeat,
-    linear-gradient(to left, rgba(255, 77, 94, 0.75), rgba(255, 77, 94, 0.2)) 100% 82% / 8px 1px no-repeat;
-}
-@keyframes hologram-materialize-red {
-  0% { opacity: 0; transform: scale(0.96); box-shadow: 0 0 48px rgba(255, 77, 94, 0.75), inset 0 0 32px rgba(255, 77, 94, 0.35); }
-  25% { opacity: 0.45; }
-  45% { opacity: 0.9; box-shadow: 0 0 42px rgba(255, 77, 94, 0.55), inset 0 0 28px rgba(255, 77, 94, 0.22); }
-  65% { opacity: 0.65; }
-  100% { opacity: 1; transform: scale(1); box-shadow: 0 0 32px rgba(255, 77, 94, 0.28), inset 0 0 22px rgba(255, 77, 94, 0.1); }
-}
-@keyframes hologram-pulse-red {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(255, 77, 94, 0.24), inset 0 0 20px rgba(255, 77, 94, 0.08); }
-  50% { transform: scale(1.006); box-shadow: 0 0 40px rgba(255, 77, 94, 0.4), inset 0 0 28px rgba(255, 77, 94, 0.14); }
+.sys-panel.sys-panel-red::before { border-top: 2px solid var(--sys-red); border-left: 2px solid var(--sys-red); }
+.sys-panel.sys-panel-red::after { border-bottom: 2px solid var(--sys-red); border-right: 2px solid var(--sys-red); }
+/* Corpo da Zona de Penalidade: letras avermelhadas claras com leve
+   transparência + brilho vermelho suave (mesma família do .sys-holo-red). */
+.sys-panel.sys-panel-red p {
+  color: rgba(255, 226, 226, 0.88);
+  text-shadow: 0 0 8px rgba(255, 77, 94, 0.35);
 }
 
 /* --------------------------------------------------------------------------
