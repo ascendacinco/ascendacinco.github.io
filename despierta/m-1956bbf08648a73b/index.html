@@ -73,14 +73,24 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 .timeline i{flex:1;min-width:8px;background:linear-gradient(180deg,var(--cyan),#007781);border-radius:5px 5px 0 0}
 .evo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.88rem}.evo-grid div{background:#070c28;border:1px solid var(--border);border-radius:10px;padding:9px}
 .evo-grid b{display:block;color:var(--cyan);font-size:1.05rem}
+
+.appbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 4px;background:rgba(5,8,29,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);margin:-16px -14px 14px;padding-left:16px;padding-right:16px}
+.appbar b{letter-spacing:.18em;color:var(--cyan);font-size:.82rem}.appbar span{color:var(--gold);font-weight:800;font-size:.82rem}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:rgba(7,12,40,.97);border-top:1px solid var(--border);z-index:30;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav a{color:var(--muted);text-decoration:none;text-align:center;font-size:.78rem;font-weight:700;padding:8px 2px;border-radius:12px}
+.bottomnav a:active,.bottomnav a:focus{background:rgba(0,237,244,.14);color:var(--cyan)}
+.card{border-radius:22px}.ex{border-radius:18px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.media{border-radius:16px}.progress{height:12px}.chip,.day,.toggle button{min-height:44px}
+html{scroll-behavior:smooth}section{scroll-margin-top:70px}
 </style>
 </head>
 <body>
+<div class="appbar"><b>DESPIERTA TU RANK</b><span>SISTEMA ACTIVO</span></div>
 <h1>Mi misión de hoy</h1>
 <p class="sub">DESPIERTA TU <span style="color:var(--cyan);font-weight:700">RANK</span> · Primera semana · Secuencia completa en casa, según tu tiempo, equipo, Rank y objetivo. Tu borrador se guarda automáticamente en este navegador.</p>
 
 <section class="card" id="setup">
-<h2>1 · Tu semana</h2>
+<h2>Tu semana</h2>
 <label>¿Cuántos días puedes entrenar esta semana?</label>
 <div class="chips" id="daysPerWeek">
 <button class="chip" data-v="3">3 días</button><button class="chip" data-v="4">4 días</button>
@@ -110,8 +120,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 <div class="warn-note" id="furnitureWarn"></div>
 </section>
 
-<section class="card">
-<h2>2 · Misión del día</h2>
+<section class="card" id="mision">
+<h2>Misión de hoy</h2>
 <div class="days" id="dayTabs"></div>
 <div class="progress"><div id="progBar"></div></div>
 <p class="note" id="progText"></p>
@@ -151,8 +161,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 </div>
 </section>
 
-<section class="card">
-<h2>3 · Tu evolución de Rank</h2>
+<section class="card" id="rank">
+<h2>Tu Rank</h2>
 <p class="note" style="margin-top:0">No tienes que llenar una planilla de evolución. Haz tu <b>evaluación inicial</b> una vez; después, cada misión que registres alimenta esta pantalla automáticamente: sesiones, mejor resultado, tendencia y próximo paso por atributo.</p>
 <div id="evolution"></div>
 <button class="btn ghost" id="initialBtn">Evaluación inicial / punto de partida</button>
@@ -167,8 +177,8 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 </div>
 </section>
 
-<section class="card">
-<h2>4 · Copia de seguridad</h2>
+<section class="card" id="copia">
+<h2>Tu copia</h2>
 <p class="note" style="margin-top:0">Tu registro vive en este navegador. Exporta una copia para no perderlo si cambias de celular o borras los datos del navegador.</p>
 <button class="btn ghost" id="exportBtn">Exportar copia de seguridad</button>
 <label for="backupText">Copia exportada / pega aquí una copia para importar</label>
@@ -325,24 +335,24 @@ function normalizeState(s){
    de terceros en producto pago (politica de YouTube). */
 const VIDEO_SOURCE='youtube-prototype';
 const LIBRARY=[
- {id:'marcha',block:'calentamiento',attr:'cardio',name:'Marcha moderada',level:0,own:'videos/cardio-marcha.mp4',youtube:'m3S3xBkhTHI',ytStart:0,cue:'Ritmo cómodo, pie entero en el suelo, sin deslizar.'},
- {id:'movilidad',block:'calentamiento',attr:'core',name:'Movilidad de hombros y cadera',level:0,own:null,youtube:'a6fZnDhuvwE',ytStart:0,cue:'Círculos lentos de hombros y cadera, amplitud cómoda, sin dolor.'},
- {id:'flex-pared',block:'empuje',attr:'empuje',name:'Flexión en pared',level:0,gear:'pared',own:'videos/flexion-pared.mp4',youtube:'zfaE7izfCFg',cue:'Cuerpo en línea, pecho hacia la pared, empuja el suelo.'},
- {id:'flex-rodillas',block:'empuje',attr:'empuje',name:'Flexión de rodillas',level:1,own:null,youtube:'ux8WKQOFiOY',cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
- {id:'flex-completa',block:'empuje',attr:'empuje',name:'Flexión completa',level:3,own:'videos/flexion-completa.mp4',youtube:'EFTexhD3Euw',cue:'Cuerpo en línea, pecho baja, empuja el suelo.'},
- {id:'remo-mochila',block:'tiron',attr:'tiron',name:'Remo con mochila',level:1,gear:'mochila',own:'videos/remo-mochila.mp4',youtube:'UODLxDXRt_c',ytStart:51,cue:'Espalda neutra, lleva la mochila a la barriga, pausa arriba.'},
- {id:'remo-mesa',block:'tiron',attr:'tiron',name:'Remo en mesa firme',level:2,gear:'mesa',own:null,youtube:'JUzWqsBm2ZE',cue:'Mesa que no se mueva ni se vuelque; pecho al borde, cuerpo en línea.'},
- {id:'sent-asistida',block:'piernas',attr:'piernas',name:'Sentadilla asistida',level:0,gear:'silla',own:null,youtube:'4Ntle88WdKU',cue:'Cadera hacia atrás, pies enteros, toca apenas la silla y sube.'},
- {id:'sentadilla',block:'piernas',attr:'piernas',name:'Sentadilla',level:2,own:null,youtube:'4Ntle88WdKU',cue:'Cadera hacia atrás, rodillas siguen los pies, sube empujando el suelo.'},
+ {id:'marcha',block:'calentamiento',attr:'cardio',name:'Marcha moderada',level:0,own:'videos/cardio-marcha.mp4',youtube:'4KkkSlogOhs',ytStart:0,cue:'Ritmo cómodo, pie entero en el suelo, sin deslizar.'},
+ {id:'movilidad',block:'calentamiento',attr:'core',name:'Movilidad de hombros y cadera',level:0,own:null,youtube:'f63H6HO8uIg',ytStart:19,cue:'Círculos lentos de hombros y cadera, amplitud cómoda, sin dolor.'},
+ {id:'flex-pared',block:'empuje',attr:'empuje',name:'Flexión en pared',level:0,gear:'pared',own:'videos/flexion-pared.mp4',youtube:'wIPJvBQs7RA',ytStart:0,cue:'Cuerpo en línea, pecho hacia la pared, empuja el suelo.'},
+ {id:'flex-rodillas',block:'empuje',attr:'empuje',name:'Flexión de rodillas',level:1,own:null,youtube:'cZMXABKHG0A',ytStart:0,cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
+ {id:'flex-completa',block:'empuje',attr:'empuje',name:'Flexión completa',level:3,own:'videos/flexion-completa.mp4',youtube:'mLOhkrduYas',ytStart:0,cue:'Cuerpo en línea, pecho baja, empuja el suelo.'},
+ {id:'remo-mochila',block:'tiron',attr:'tiron',name:'Remo con mochila',level:1,gear:'mochila',own:'videos/remo-mochila.mp4',youtube:'D4eruYL5_Fc',ytStart:0,cue:'Espalda neutra, lleva la mochila a la barriga, pausa arriba.'},
+ {id:'remo-mesa',block:'tiron',attr:'tiron',name:'Remo en mesa firme',level:2,gear:'mesa',own:null,youtube:'Eh5FY4dpC3c',ytStart:0,cue:'Mesa que no se mueva ni se vuelque; pecho al borde, cuerpo en línea.'},
+ {id:'sent-asistida',block:'piernas',attr:'piernas',name:'Sentadilla asistida',level:0,gear:'silla',own:null,youtube:'HFnSsLIB7a4',ytStart:0,cue:'Cadera hacia atrás, pies enteros, toca apenas la silla y sube.'},
+ {id:'sentadilla',block:'piernas',attr:'piernas',name:'Sentadilla',level:2,own:null,youtube:'HFnSsLIB7a4',ytStart:0,cue:'Cadera hacia atrás, rodillas siguen los pies, sube empujando el suelo.'},
  {id:'split',block:'piernas',attr:'piernas',name:'Sentadilla dividida asistida',level:3,gear:'silla',own:null,youtube:'-79QHgHYfPo',ytStart:0,cue:'Un pie adelante, baja controlado apoyándote, cambia de lado.'},
- {id:'puente',block:'piernas',attr:'piernas',name:'Puente de glúteos',level:1,own:null,youtube:'MwpWdZTRuHI',ytStart:0,cue:'Empuja con los talones, aprieta glúteos arriba 1 s.'},
- {id:'plancha-rodillas',block:'core',attr:'core',name:'Plancha de rodillas',level:0,own:null,youtube:'_zbs-1fjaog',cue:'Antebrazos en el suelo, línea de rodillas a hombros.'},
- {id:'plancha',block:'core',attr:'core',name:'Plancha en antebrazos',level:2,own:'videos/plancha-antebrazos.mp4',youtube:'_zbs-1fjaog',cue:'Aprieta glúteos y abdomen. Respira.'},
+ {id:'puente',block:'piernas',attr:'piernas',name:'Puente de glúteos',level:1,own:null,youtube:'MwNP1Ure28Q',ytStart:3,cue:'Empuja con los talones, aprieta glúteos arriba 1 s.'},
+ {id:'plancha-rodillas',block:'core',attr:'core',name:'Plancha de rodillas',level:0,own:null,youtube:'W5fYocntawU',ytStart:0,cue:'Antebrazos en el suelo, línea de rodillas a hombros.'},
+ {id:'plancha',block:'core',attr:'core',name:'Plancha en antebrazos',level:2,own:'videos/plancha-antebrazos.mp4',youtube:'W5fYocntawU',ytStart:0,cue:'Aprieta glúteos y abdomen. Respira.'},
  {id:'deadbug',block:'core',attr:'core',name:'Dead bug',level:2,own:null,youtube:'1I_e0t-nXzg',ytStart:0,cue:'Espalda baja pegada al suelo, brazo y pierna contrarios.'},
- {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,own:null,youtube:'K2VljzCC16g',ytStart:0,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
- {id:'marcha-fuerte',block:'cardio',attr:'cardio',name:'Intervalos de marcha',level:2,own:'videos/cardio-marcha.mp4',youtube:'m3S3xBkhTHI',ytStart:0,cue:'Alterna tramo moderado y cómodo; puedes decir una frase corta.'},
- {id:'rodillas-altas',block:'cardio',attr:'cardio',name:'Rodillas altas controlado',level:4,own:null,youtube:'tx5rgpDAJRI',ytStart:0,cue:'Rodillas hacia la cadera sin saltar, postura firme.'},
- {id:'calma',block:'calma',attr:'core',name:'Respiración y estiramiento',level:0,own:null,youtube:'aNXKjGFUlMs',ytStart:0,cue:'Respira lento, estira pecho y cadera sin forzar.'}
+ {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,own:null,youtube:'zdWi9tWWRyE',ytStart:25,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
+ {id:'marcha-fuerte',block:'cardio',attr:'cardio',name:'Intervalos de marcha',level:2,own:'videos/cardio-marcha.mp4',youtube:'4KkkSlogOhs',ytStart:0,cue:'Alterna tramo moderado y cómodo; puedes decir una frase corta.'},
+ {id:'rodillas-altas',block:'cardio',attr:'cardio',name:'Rodillas altas controlado',level:4,own:null,youtube:'tiCs_3AhbTM',ytStart:0,cue:'Rodillas hacia la cadera sin saltar, postura firme.'},
+ {id:'calma',block:'calma',attr:'core',name:'Respiración y estiramiento',level:0,own:null,youtube:'DoutDPxprtA',ytStart:3,cue:'Respira lento, estira pecho y cadera sin forzar.'}
 ].map(e=>({...e,animeTodo:true}));
 
 const HOW={
@@ -470,9 +480,7 @@ function renderMission(){
    const yt=e.youtube?`https://www.youtube.com/watch?v=${e.youtube}`:null;
    if(VIDEO_SOURCE==='youtube-prototype'&&e.youtube){
     const st=e.ytStart||0;
-    media=`<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${e.youtube}?start=${st}&end=${st+10}&autoplay=1&mute=1&loop=1&playlist=${e.youtube}&playsinline=1&rel=0&controls=1" title="Video de ${e.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="media-link" href="${yt}" target="_blank" rel="noopener">Abrir en YouTube ↗</a>${e.own?`<a class="media-link" href="${e.own}" target="_blank" rel="noopener">Ver versión anime actual ↗</a>`:''}</div>`;
-   }else if(e.own){
-    media=`<div class="media"><video src="${e.own}" autoplay muted loop playsinline controls preload="metadata" aria-label="${e.name}"></video></div>`;
+    media=`<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${e.youtube}?start=${st}&end=${st+10}&autoplay=1&mute=1&loop=1&playlist=${e.youtube}&playsinline=1&rel=0&controls=1" title="Video de ${e.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="media-link" href="${yt}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>`;
    }else{
     media=`<div class="video-pending">Video en preparación. Sigue la explicación de abajo.</div>`;
    }
@@ -655,5 +663,6 @@ window.addEventListener('beforeunload',()=>{try{collectDraft();}catch(e){}});
 persist();render();
 }
 </script>
+<nav class="bottomnav"><a href="#mision">Misión</a><a href="#setup">Semana</a><a href="#rank">Rank</a><a href="#copia">Copia</a></nav>
 </body>
 </html>
