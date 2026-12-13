@@ -480,7 +480,7 @@ function renderMission(){
    const yt=e.youtube?`https://www.youtube.com/watch?v=${e.youtube}`:null;
    if(VIDEO_SOURCE==='youtube-prototype'&&e.youtube){
     const st=e.ytStart||0;
-    media=`<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${e.youtube}?start=${st}&end=${st+10}&autoplay=1&mute=1&loop=1&playlist=${e.youtube}&playsinline=1&rel=0&controls=1" title="Video de ${e.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="media-link" href="${yt}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>`;
+    media=`<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${e.youtube}?start=${st}&end=${st+15}&autoplay=1&mute=1&loop=1&playlist=${e.youtube}&playsinline=1&rel=0&controls=1" title="Video de ${e.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="media-link" href="${yt}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>`;
    }else{
     media=`<div class="video-pending">Video en preparación. Sigue la explicación de abajo.</div>`;
    }
