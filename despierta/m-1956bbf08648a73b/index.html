@@ -335,24 +335,23 @@ function normalizeState(s){
    de terceros en producto pago (politica de YouTube). */
 const VIDEO_SOURCE='youtube-prototype';
 const LIBRARY=[
- {id:'marcha',block:'calentamiento',attr:'cardio',name:'Marcha moderada',level:0,own:'videos/cardio-marcha.mp4',youtube:'4KkkSlogOhs',ytStart:0,cue:'Ritmo cómodo, pie entero en el suelo, sin deslizar.'},
- {id:'movilidad',block:'calentamiento',attr:'core',name:'Movilidad de hombros y cadera',level:0,own:null,youtube:'f63H6HO8uIg',ytStart:19,cue:'Círculos lentos de hombros y cadera, amplitud cómoda, sin dolor.'},
- {id:'flex-pared',block:'empuje',attr:'empuje',name:'Flexión en pared',level:0,gear:'pared',own:'videos/flexion-pared.mp4',youtube:'wIPJvBQs7RA',ytStart:0,cue:'Cuerpo en línea, pecho hacia la pared, empuja el suelo.'},
- {id:'flex-rodillas',block:'empuje',attr:'empuje',name:'Flexión de rodillas',level:1,own:null,youtube:'cZMXABKHG0A',ytStart:0,cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
- {id:'flex-completa',block:'empuje',attr:'empuje',name:'Flexión completa',level:3,own:'videos/flexion-completa.mp4',youtube:'mLOhkrduYas',ytStart:0,cue:'Cuerpo en línea, pecho baja, empuja el suelo.'},
- {id:'remo-mochila',block:'tiron',attr:'tiron',name:'Remo con mochila',level:1,gear:'mochila',own:'videos/remo-mochila.mp4',youtube:'D4eruYL5_Fc',ytStart:0,cue:'Espalda neutra, lleva la mochila a la barriga, pausa arriba.'},
- {id:'remo-mesa',block:'tiron',attr:'tiron',name:'Remo en mesa firme',level:2,gear:'mesa',own:null,youtube:'Eh5FY4dpC3c',ytStart:0,cue:'Mesa que no se mueva ni se vuelque; pecho al borde, cuerpo en línea.'},
- {id:'sent-asistida',block:'piernas',attr:'piernas',name:'Sentadilla asistida',level:0,gear:'silla',own:null,youtube:'HFnSsLIB7a4',ytStart:0,cue:'Cadera hacia atrás, pies enteros, toca apenas la silla y sube.'},
- {id:'sentadilla',block:'piernas',attr:'piernas',name:'Sentadilla',level:2,own:null,youtube:'HFnSsLIB7a4',ytStart:0,cue:'Cadera hacia atrás, rodillas siguen los pies, sube empujando el suelo.'},
- {id:'split',block:'piernas',attr:'piernas',name:'Sentadilla dividida asistida',level:3,gear:'silla',own:null,youtube:'-79QHgHYfPo',ytStart:0,cue:'Un pie adelante, baja controlado apoyándote, cambia de lado.'},
- {id:'puente',block:'piernas',attr:'piernas',name:'Puente de glúteos',level:1,own:null,youtube:'MwNP1Ure28Q',ytStart:3,cue:'Empuja con los talones, aprieta glúteos arriba 1 s.'},
- {id:'plancha-rodillas',block:'core',attr:'core',name:'Plancha de rodillas',level:0,own:null,youtube:'W5fYocntawU',ytStart:0,cue:'Antebrazos en el suelo, línea de rodillas a hombros.'},
- {id:'plancha',block:'core',attr:'core',name:'Plancha en antebrazos',level:2,own:'videos/plancha-antebrazos.mp4',youtube:'W5fYocntawU',ytStart:0,cue:'Aprieta glúteos y abdomen. Respira.'},
- {id:'deadbug',block:'core',attr:'core',name:'Dead bug',level:2,own:null,youtube:'1I_e0t-nXzg',ytStart:0,cue:'Espalda baja pegada al suelo, brazo y pierna contrarios.'},
- {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,own:null,youtube:'zdWi9tWWRyE',ytStart:25,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
- {id:'marcha-fuerte',block:'cardio',attr:'cardio',name:'Intervalos de marcha',level:2,own:'videos/cardio-marcha.mp4',youtube:'4KkkSlogOhs',ytStart:0,cue:'Alterna tramo moderado y cómodo; puedes decir una frase corta.'},
- {id:'rodillas-altas',block:'cardio',attr:'cardio',name:'Rodillas altas controlado',level:4,own:null,youtube:'tiCs_3AhbTM',ytStart:0,cue:'Rodillas hacia la cadera sin saltar, postura firme.'},
- {id:'calma',block:'calma',attr:'core',name:'Respiración y estiramiento',level:0,own:null,youtube:'DoutDPxprtA',ytStart:3,cue:'Respira lento, estira pecho y cadera sin forzar.'}
+ {id:'marcha',block:'calentamiento',attr:'cardio',name:'Marcha moderada',level:0,own:'videos/cardio-marcha.mp4',youtube:'Ac8M_Osjy6s',ytDur:11,cue:'Ritmo cómodo, pie entero en el suelo, sin deslizar.'},
+ {id:'movilidad',block:'calentamiento',attr:'core',name:'Círculos de brazos y movilidad',level:0,own:null,youtube:'hne3nHGXPRM',ytDur:14,cue:'Círculos lentos de hombros y cadera, amplitud cómoda, sin dolor.'},
+ {id:'flex-pared',block:'empuje',attr:'empuje',name:'Flexión inclinada en superficie firme',level:0,gear:'pared',own:'videos/flexion-pared.mp4',youtube:'NnfAYkBRDPY',ytDur:9,cue:'Cuerpo en línea, pecho hacia la pared, empuja el suelo.'},
+ {id:'flex-rodillas',block:'empuje',attr:'empuje',name:'Flexión de rodillas',level:1,own:null,youtube:'kqK74UFNKsY',ytDur:12,cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
+ {id:'flex-completa',block:'empuje',attr:'empuje',name:'Flexión completa',level:3,own:'videos/flexion-completa.mp4',youtube:'WDIpL0pjun0',ytDur:14,cue:'Cuerpo en línea, pecho baja, empuja el suelo.'},
+ {id:'remo-mochila',block:'tiron',attr:'tiron',name:'Remo con mochila',level:1,gear:'mochila',own:'videos/remo-mochila.mp4',youtube:'7J2o1OqNf5c',ytDur:14,cue:'Espalda neutra, lleva la mochila a la barriga, pausa arriba.'},
+ {id:'remo-mesa',block:'tiron',attr:'tiron',name:'Remo en mesa firme',level:2,gear:'mesa',own:null,youtube:'EIFEKZe4Wm8',ytDur:9,cue:'Mesa que no se mueva ni se vuelque; pecho al borde, cuerpo en línea.'},
+ {id:'sent-asistida',block:'piernas',attr:'piernas',name:'Sentadilla asistida',level:0,gear:'silla',own:null,youtube:'7Ke7_DkDCS8',ytDur:13,cue:'Cadera hacia atrás, pies enteros, toca apenas la silla y sube.'},
+ {id:'sentadilla',block:'piernas',attr:'piernas',name:'Sentadilla',level:2,own:null,youtube:'0EpP3pYUYTk',ytDur:11,cue:'Cadera hacia atrás, rodillas siguen los pies, sube empujando el suelo.'},
+ {id:'split',block:'piernas',attr:'piernas',name:'Sentadilla dividida asistida',level:3,gear:'silla',own:null,youtube:'0jjr1o_yexQ',ytDur:11,cue:'Un pie adelante, baja controlado apoyándote, cambia de lado.'},
+ {id:'puente',block:'piernas',attr:'piernas',name:'Puente de glúteos',level:1,own:null,youtube:'3nQeWv5Tx1A',ytDur:12,cue:'Empuja con los talones, aprieta glúteos arriba 1 s.'},
+ {id:'plancha',block:'core',attr:'core',name:'Plancha en antebrazos',level:2,own:'videos/plancha-antebrazos.mp4',youtube:'EPiXN2bkLoQ',ytDur:15,cue:'Aprieta glúteos y abdomen. Respira.'},
+ {id:'deadbug',block:'core',attr:'core',name:'Dead bug',level:2,own:null,youtube:'jbWmbhElf3Q',ytDur:15,cue:'Espalda baja pegada al suelo, brazo y pierna contrarios.'},
+ {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,own:null,youtube:'_R389Jk0tIo',ytDur:15,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
+ {id:'marcha-fuerte',block:'cardio',attr:'cardio',name:'Intervalos de marcha',level:2,own:'videos/cardio-marcha.mp4',youtube:'Ac8M_Osjy6s',ytDur:11,cue:'Alterna tramo moderado y cómodo; puedes decir una frase corta.'},
+ {id:'rodillas-altas',block:'cardio',attr:'cardio',name:'Rodillas altas controlado',level:4,own:null,youtube:'-aQbL65YHR0',ytDur:8,cue:'Rodillas hacia la cadera sin saltar, postura firme.'},
+ {id:'calma',block:'calma',attr:'core',name:'Respiración y gato-vaca',level:0,own:null,youtube:'FLQDiUccsko',ytDur:11,cue:'Respira lento, estira pecho y cadera sin forzar.'}
 ].map(e=>({...e,animeTodo:true}));
 
 const HOW={
@@ -405,7 +404,7 @@ function sequenceFor(mission,setup,attrRanks,pain,short){
   const d=rankDose(letter);const goal=setup.goal||'consistencia';
   let dose,rest=d.rest;
   if(block==='calentamiento')dose=(time<=10?'2':'3')+' min · marcha moderada, pie entero en el suelo';
-  else if(block==='calma')dose='2 min · respiración lenta 4-7-8 y estiramiento suave';
+  else if(block==='calma')dose='2 min · respiración lenta y gato-vaca suave';
   else if(block==='cardio'){const base=goal==='cardio'?8:goal==='consistencia'?5:4;dose='Intervalos '+(time<=20?Math.max(3,base-2):base)+' min: '+d.intervalo;}
   else if(ex&&ex.attr==='core'){const n=short?1:Math.max(1,2+d.seriesDelta);dose=n+(n===1?' serie':' series')+' · '+(ex.id==='deadbug'?'6–10 por lado, '+d.reserve:d.plancha);}
   else{const n=short?1:Math.max(1,(goal==='fuerza'?3:2)+d.seriesDelta);dose=n+(n===1?' serie':' series')+' · '+d.reserve+(ex&&ex.id==='remo-mochila'?' · '+d.remo:'');}
@@ -479,8 +478,7 @@ function renderMission(){
    const e=item.exercise;let media='';
    const yt=e.youtube?`https://www.youtube.com/watch?v=${e.youtube}`:null;
    if(VIDEO_SOURCE==='youtube-prototype'&&e.youtube){
-    const st=e.ytStart||0;
-    media=`<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${e.youtube}?start=${st}&end=${st+15}&autoplay=1&mute=1&loop=1&playlist=${e.youtube}&playsinline=1&rel=0&controls=1" title="Video de ${e.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="media-link" href="${yt}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>`;
+    media=`<div class="media"><iframe src="https://www.youtube-nocookie.com/embed/${e.youtube}?autoplay=1&mute=1&loop=1&playlist=${e.youtube}&playsinline=1&rel=0&controls=1" title="Video de ${e.name}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="media-link" href="${yt}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>`;
    }else{
     media=`<div class="video-pending">Video en preparación. Sigue la explicación de abajo.</div>`;
    }
