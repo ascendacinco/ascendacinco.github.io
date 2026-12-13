@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESPIERTA TU RANK — Calistenia en casa sin equipo</title>
+<meta name="description" content="Descubre tu nivel real, cumple misiones semanales y sube de Rank paso a paso con un sistema simple de calistenia en casa, sin equipo. Pago único US$9,90. Garantía de 7 días.">
+
+<style>
+  :root{
+    --bg:#080C26;
+    --bg-2:#0B1133;
+    --bg-3:#101845;
+    --panel:rgba(16,24,69,.72);
+    --panel-solid:#0E153D;
+    --cyan:#00EDF4;
+    --cyan-dim:rgba(0,237,244,.55);
+    --cyan-soft:rgba(0,237,244,.12);
+    --text:#F2F6FF;
+    --muted:#B9C4E6;
+    --muted-2:#8E9BC7;
+    --border:rgba(0,237,244,.28);
+    --gold:#F5C542;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -80px, rgba(0,237,244,.14), transparent 60%),
+      radial-gradient(760px 520px at -10% 22%, rgba(64,80,220,.20), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 46%,var(--bg) 100%);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+  /* ---------- Barra superior ---------- */
+  .topbar{
+    background:rgba(5,8,30,.92);
+    border-bottom:1px solid var(--border);
+    text-align:center;
+    padding:10px 16px;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+  .topbar span{color:var(--muted);font-weight:600}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:52px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--border);border-radius:999px;
+    padding:7px 16px;font-size:.78rem;font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);
+    background:var(--cyan-soft);margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  h1{
+    font-size:clamp(2.15rem,5.6vw,3.7rem);
+    line-height:1.08;font-weight:900;letter-spacing:-.01em;
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  h1 .hl{color:var(--cyan);text-shadow:0 0 26px rgba(0,237,244,.45)}
+  .sub{font-size:clamp(1.02rem,2.2vw,1.18rem);color:var(--muted);max-width:34em;margin-bottom:30px}
+  .cta-row{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .btn{
+    display:inline-block;text-decoration:none;text-align:center;
+    background:linear-gradient(180deg,#3FF6FC,var(--cyan));
+    color:#04122B;font-weight:900;font-size:1.08rem;letter-spacing:.02em;
+    padding:18px 34px;border-radius:14px;
+    box-shadow:0 0 0 1px rgba(0,237,244,.6),0 12px 34px rgba(0,237,244,.28);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(0,237,244,.8),0 16px 42px rgba(0,237,244,.4)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .cta-note{font-size:.9rem;color:var(--muted);font-weight:600}
+  .cta-note b{color:var(--text)}
+    font-size:.8rem;color:var(--muted-2);
+    border:1px dashed rgba(185,196,230,.4);border-radius:10px;
+    padding:8px 12px;max-width:34em;
+  }
+
+  /* Capa + janela do Sistema (holograma) */
+  .cover-box{position:relative;justify-self:center;width:min(360px,88vw)}
+  .cover-box::before{
+    content:"";position:absolute;inset:-26px -18px;
+    background:radial-gradient(closest-side,rgba(0,237,244,.26),transparent 72%);
+    filter:blur(6px);z-index:0;
+  }
+  .cover-box img{
+    position:relative;z-index:1;border-radius:16px;
+    border:1px solid var(--border);
+    box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 44px rgba(0,237,244,.18);
+  }
+  .system-window{
+    position:relative;z-index:2;
+    margin:-46px 14px 0;
+    background:rgba(8,12,38,.88);
+    border:1px solid var(--cyan-dim);border-radius:12px;
+    box-shadow:0 0 0 1px rgba(0,237,244,.12),0 14px 40px rgba(0,0,0,.55),inset 0 0 34px rgba(0,237,244,.07);
+    padding:14px 18px 16px;
+    backdrop-filter:blur(4px);
+  }
+  .system-window .sw-head{
+    font-size:.72rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--cyan);border-bottom:1px solid rgba(0,237,244,.25);
+    padding-bottom:8px;margin-bottom:10px;
+    display:flex;justify-content:space-between;gap:12px;
+  }
+  .attrs{display:flex;flex-wrap:wrap;gap:8px}
+  .attr{
+    font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--cyan);border:1px solid var(--border);border-radius:999px;
+    padding:5px 12px;background:var(--cyan-soft);
+  }
+  .ranks{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .ranks .rlabel{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .rank{
+    width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    font-weight:900;font-size:.95rem;
+    background:radial-gradient(circle at 35% 30%,#2A3468,#0B1133 72%);
+    border:1px solid rgba(185,196,230,.35);color:#E8EDFF;
+  }
+  .rank.e{box-shadow:inset 0 0 0 2px rgba(200,205,220,.55)}
+  .rank.d{box-shadow:inset 0 0 0 2px rgba(74,222,128,.65)}
+  .rank.c{box-shadow:inset 0 0 0 2px rgba(96,165,250,.7)}
+  .rank.b{box-shadow:inset 0 0 0 2px rgba(167,139,250,.75)}
+  .rank.a{box-shadow:inset 0 0 0 2px rgba(251,146,60,.8)}
+  .rank.s{box-shadow:inset 0 0 0 2px rgba(245,197,66,.9);color:var(--gold)}
+  .ranks .arrow{color:var(--cyan);font-weight:900}
+
+  /* ---------- Seções ---------- */
+  section{padding:56px 0}
+  section.alt{background:rgba(11,17,51,.55);border-block:1px solid rgba(0,237,244,.12)}
+  .kicker{
+    font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:12px;
+  }
+  h2{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;font-weight:900;text-transform:uppercase;margin-bottom:18px}
+  h2 .hl{color:var(--cyan)}
+  .lead{color:var(--muted);font-size:1.06rem;max-width:46em}
+  .lead + .lead{margin-top:14px}
+  .lead strong{color:var(--text)}
+  .center{text-align:center}
+  .center .lead{margin-inline:auto}
+
+  /* Passos */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+  .step{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 22px;position:relative;
+  }
+  .step .num{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    font-size:1.3rem;font-weight:900;color:#04122B;
+    background:linear-gradient(180deg,#3FF6FC,var(--cyan));
+    box-shadow:0 8px 22px rgba(0,237,244,.3);margin-bottom:16px;
+  }
+  .step h3{font-size:1.08rem;font-weight:800;margin-bottom:8px;line-height:1.3}
+  .step p{color:var(--muted);font-size:.96rem}
+  .step p strong{color:var(--cyan)}
+
+  /* Benefícios */
+  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:32px;list-style:none}
+  .benefits li{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--panel);border:1px solid rgba(0,237,244,.16);
+    border-radius:14px;padding:18px 20px;font-size:1rem;color:var(--text);
+  }
+  .check{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;margin-top:2px;
+    display:grid;place-items:center;background:var(--cyan-soft);
+    border:1px solid var(--cyan-dim);color:var(--cyan);
+    font-size:.85rem;font-weight:900;
+  }
+
+  /* O que recebe + amostras */
+  .receive-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+  .card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 24px;
+  }
+  .card .tag{
+    display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--cyan);border:1px solid var(--border);border-radius:999px;
+    padding:4px 12px;background:var(--cyan-soft);margin-bottom:14px;
+  }
+  .card h3{font-size:1.14rem;font-weight:800;margin-bottom:8px;line-height:1.3}
+  .card p{color:var(--muted);font-size:.98rem}
+  .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .sample{text-align:center}
+  .sample img{
+    border-radius:12px;border:1px solid var(--border);
+    box-shadow:0 18px 44px rgba(0,0,0,.5);
+    width:100%;height:auto;
+  }
+  .sample figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);font-weight:600}
+  .samples-note{margin-top:16px;text-align:center;font-size:.85rem;color:var(--muted-2)}
+
+  /* Preço */
+  .price-box{
+    max-width:640px;margin:36px auto 0;text-align:center;
+    background:linear-gradient(180deg,rgba(16,24,69,.9),rgba(8,12,38,.94));
+    border:1px solid var(--cyan-dim);border-radius:22px;
+    padding:40px 34px;
+    box-shadow:0 0 0 1px rgba(0,237,244,.1),0 26px 64px rgba(0,0,0,.55),0 0 54px rgba(0,237,244,.12);
+  }
+  .price-box .plan{
+    font-size:.8rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);
+  }
+  .price{font-size:clamp(3rem,9vw,4.4rem);font-weight:900;line-height:1.05;margin:14px 0 4px}
+  .price small{font-size:.38em;font-weight:800;color:var(--muted);letter-spacing:.06em}
+  .price-sub{color:var(--muted);font-weight:700;margin-bottom:24px}
+  .includes{list-style:none;text-align:left;margin:0 auto 30px;max-width:460px;display:grid;gap:10px}
+  .includes li{display:flex;gap:12px;align-items:flex-start;color:var(--text);font-size:.99rem}
+  .price-box .btn{width:100%;max-width:460px}
+
+  /* Para quem é / não é */
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .who .card.yes{border-color:var(--cyan-dim)}
+  .who .card.no{border-color:rgba(185,196,230,.3)}
+  .who h3{display:flex;align-items:center;gap:12px}
+  .who .icon{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    font-weight:900;font-size:1rem;
+  }
+  .who .yes .icon{background:var(--cyan-soft);border:1px solid var(--cyan-dim);color:var(--cyan)}
+  .who .no .icon{background:rgba(185,196,230,.1);border:1px solid rgba(185,196,230,.4);color:var(--muted)}
+
+  /* Garantia */
+  .guarantee{
+    display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+    max-width:820px;margin:34px auto 0;
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:32px;
+  }
+  .seal{
+    width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;
+    background:radial-gradient(circle at 35% 30%,#2A3468,#0B1133 74%);
+    border:2px solid var(--cyan-dim);
+    box-shadow:0 0 34px rgba(0,237,244,.22),inset 0 0 24px rgba(0,237,244,.1);
+    color:var(--cyan);font-weight:900;line-height:1.15;padding:12px;
+  }
+  .seal .big{font-size:2rem;display:block}
+  .seal .small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .guarantee .g-text{text-align:left}
+  .guarantee h3{font-size:1.3rem;font-weight:900;margin-bottom:8px}
+  .guarantee p{color:var(--muted)}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:34px auto 0;display:grid;gap:12px}
+  details{
+    background:var(--panel);border:1px solid rgba(0,237,244,.2);
+    border-radius:14px;padding:0 22px;
+  }
+  details[open]{border-color:var(--cyan-dim)}
+  summary{
+    cursor:pointer;list-style:none;font-weight:800;font-size:1.02rem;
+    padding:18px 34px 18px 0;position:relative;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+    color:var(--cyan);font-size:1.5rem;font-weight:900;line-height:1;
+  }
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);padding:0 0 20px;max-width:62em}
+
+  /* CTA final */
+  .final{text-align:center;padding:72px 0}
+  .final .big-line{
+    font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:900;line-height:1.25;
+    max-width:22em;margin:0 auto 34px;text-transform:uppercase;
+  }
+  .final .big-line .hl{color:var(--cyan)}
+  .final .cta-note{margin-top:14px}
+
+  footer{
+    border-top:1px solid rgba(0,237,244,.14);
+    padding:34px 0 110px;text-align:center;
+    color:var(--muted-2);font-size:.86rem;
+  }
+  footer .brand{font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  footer p{max-width:62em;margin-inline:auto}
+
+  /* CTA fixo no celular */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(5,8,30,.92);border-top:1px solid var(--border);
+    backdrop-filter:blur(8px);display:none;
+  }
+  .sticky-cta .btn{display:block;width:100%;padding:16px 20px;font-size:1.02rem}
+
+  @media (max-width:900px){
+    .steps{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .hero{padding:38px 0 48px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .cta-row{align-items:stretch}
+    .cta-row .btn{width:100%}
+    .cta-note{text-align:center}
+    section{padding:46px 0}
+    .benefits,.receive-grid,.who{grid-template-columns:1fr}
+    .samples{grid-template-columns:1fr;max-width:340px;margin-inline:auto}
+    .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 24px}
+    .guarantee .g-text{text-align:center}
+    .price-box{padding:34px 22px}
+    .sticky-cta{display:block}
+  }
+  @media (max-width:480px){
+    .steps{grid-template-columns:1fr}
+    .topbar{font-size:.74rem;letter-spacing:.1em}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Acceso inmediato <span>·</span> Sin equipo <span>·</span> Entrena en casa</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Sistema · Misiones · Rank</span>
+      <h1>Despierta tu <span class="hl">Rank</span> y entrena en casa sin equipo</h1>
+      <p class="sub">Descubre tu nivel real, cumple misiones semanales y sube de Rank paso a paso con un sistema simple de calistenia para principiantes e intermedios. Sin gimnasio, sin rutinas al azar y sin necesitar horas al día.</p>
+      <div class="cta-row">
+        
+        <a class="btn" href="https://pay.hotmart.com/J108943328Y">Quiero descubrir mi Rank</a>
+        <p class="cta-note"><b>Pago único</b> · Acceso inmediato · Garantía de 7 días</p>
+      </div>
+    </div>
+    <div class="cover-box">
+      <img src="capa-nova-9x16.jpg" alt="Portada de la guía DESPIERTA TU RANK: calistenia en casa sin equipo" width="1152" height="2048">
+      <div class="system-window" aria-label="Los 5 atributos y los Ranks del sistema">
+        <div class="sw-head"><span>Notificación del Sistema</span><span>5 atributos</span></div>
+        <div class="attrs">
+          <span class="attr">Empuje</span>
+          <span class="attr">Tirón</span>
+          <span class="attr">Piernas</span>
+          <span class="attr">Core</span>
+          <span class="attr">Cardio</span>
+        </div>
+        <div class="ranks">
+          <span class="rlabel">Rank</span>
+          <span class="rank e">E</span><span class="arrow">→</span>
+          <span class="rank d">D</span><span class="arrow">→</span>
+          <span class="rank c">C</span><span class="arrow">→</span>
+          <span class="rank b">B</span><span class="arrow">→</span>
+          <span class="rank a">A</span><span class="arrow">→</span>
+          <span class="rank s">S</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PROBLEMA ================= -->
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">El problema</p>
+    <h2>¿Qué hago hoy… y cómo sé si estoy <span class="hl">avanzando?</span></h2>
+    <p class="lead">Entrenar en casa parece fácil hasta que llega la pregunta de siempre: <strong>¿qué hago hoy y cómo sé si estoy avanzando?</strong></p>
+    <p class="lead">Guardar videos sueltos no crea constancia. Un día haces flexiones, otro día no sabes qué toca, y a la semana abandonas porque no ves progreso.</p>
+    <p class="lead">DESPIERTA TU RANK ordena eso como un juego: primero descubres tu nivel, después recibes misiones claras y registras tu avance hasta subir de Rank.</p>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Cómo funciona</p>
+    <h2>Cuatro pasos, <span class="hl">un solo sistema</span></h2>
+    <div class="steps">
+      <article class="step">
+        <div class="num">1</div>
+        <h3>Haz tu evaluación inicial</h3>
+        <p>Pruebas simples y seguras para medir tus 5 atributos: <strong>Empuje, Tirón, Piernas, Core y Cardio</strong>.</p>
+      </article>
+      <article class="step">
+        <div class="num">2</div>
+        <h3>Descubre tu Rank</h3>
+        <p>Tu resultado te ubica de <strong>Rank E a Rank S</strong>. Sin compararte con atletas avanzados: tu punto de partida es tuyo.</p>
+      </article>
+      <article class="step">
+        <div class="num">3</div>
+        <h3>Cumple misiones semanales</h3>
+        <p>Cada semana sabes qué entrenar, qué repetir y cuándo subir una progresión.</p>
+      </article>
+      <article class="step">
+        <div class="num">4</div>
+        <h3>Registra y sube de nivel</h3>
+        <p>Con el tracker marcas misiones cumplidas y ves tu constancia crecer. Cuando tu cuerpo responde, el sistema te muestra el siguiente paso.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFÍCIOS ================= -->
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">Beneficios</p>
+    <h2>Entrenar con <span class="hl">dirección</span>, no al azar</h2>
+    <ul class="benefits">
+      <li><span class="check">✓</span>Sabes exactamente qué entrenar cada día.</li>
+      <li><span class="check">✓</span>Entrenas en casa, sin equipo y sin pagar gimnasio.</li>
+      <li><span class="check">✓</span>Progresas por niveles, sin saltar etapas ni copiar rutinas de atletas avanzados.</li>
+      <li><span class="check">✓</span>Ves tu avance en 5 atributos, no solo en un ejercicio.</li>
+      <li><span class="check">✓</span>Tienes un plan de rescate para retomar cuando la semana se complica.</li>
+      <li><span class="check">✓</span>El formato de misiones hace el entrenamiento más claro y más divertido de seguir.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= O QUE RECEBE ================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Lo que recibes</p>
+    <h2>Todo el sistema, <span class="hl">en un solo pago</span></h2>
+    <div class="receive-grid">
+      <article class="card">
+        <span class="tag">Guía principal</span>
+        <h3>DESPIERTA TU RANK</h3>
+        <p>PDF ilustrado de 40 a 60 páginas con evaluación inicial, explicación de los Ranks E–S, los 5 atributos, progresiones sin equipo y plan de misiones de 30 días.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Imprimible</span>
+        <h3>Tracker de misiones imprimible</h3>
+        <p>Para marcar cada misión cumplida y ver tu secuencia de constancia.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Técnica</span>
+        <h3>Guía rápida de técnica</h3>
+        <p>Errores comunes en flexión, sentadilla, plancha y remo en mesa, con correcciones simples.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Rescate</span>
+        <h3>Plan de rescate de 7 días</h3>
+        <p>Qué hacer cuando fallas varios días para retomar sin abandonar.</p>
+      </article>
+    </div>
+
+    <div class="samples">
+      <figure class="sample">
+        <img src="amostra-avaliacao.png" alt="Página real de la guía: evaluación inicial" width="1654" height="2339" loading="lazy">
+        <figcaption>Evaluación inicial — página real de la guía</figcaption>
+      </figure>
+      <figure class="sample">
+        <img src="amostra-tabela-rank.png" alt="Página real de la guía: tabla de Ranks" width="1654" height="2339" loading="lazy">
+        <figcaption>Tabla de Ranks E–S — página real de la guía</figcaption>
+      </figure>
+      <figure class="sample">
+        <img src="amostra-semana1.png" alt="Página real de la guía: misiones de la semana 1" width="1654" height="2339" loading="lazy">
+        <figcaption>Misiones de la semana 1 — página real de la guía</figcaption>
+      </figure>
+    </div>
+    <p class="samples-note">Muestra real de páginas del PDF. Sin antes/después, sin promesas inventadas: esto es lo que recibes.</p>
+  </div>
+</section>
+
+<!-- ================= PREÇO ================= -->
+<section class="alt" id="precio">
+  <div class="wrap center">
+    <p class="kicker">Precio</p>
+    <h2>Un solo plan. <span class="hl">Pago único.</span></h2>
+    <div class="price-box">
+      <p class="plan">DESPIERTA TU RANK</p>
+      <p class="price"><small>US$</small>9,90</p>
+      <p class="price-sub">Pago único · Sin suscripción · Acceso inmediato</p>
+      <ul class="includes">
+        <li><span class="check">✓</span>Guía principal completa</li>
+        <li><span class="check">✓</span>Evaluación de Rank y los 5 atributos</li>
+        <li><span class="check">✓</span>Misiones de 30 días</li>
+        <li><span class="check">✓</span>Tracker de 90 días</li>
+        <li><span class="check">✓</span>Mapa de progresión y progresiones extendidas</li>
+        <li><span class="check">✓</span>Guía rápida de técnica</li>
+        <li><span class="check">✓</span>Plan de rescate de 7 días</li>
+        <li><span class="check">✓</span>Checklist de constancia</li>
+        <li><span class="check">✓</span>Lista simple de compras para quien entrena</li>
+      </ul>
+      
+      <a class="btn" href="https://pay.hotmart.com/J108943328Y">Quiero despertar mi Rank</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARA QUEM É ================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Para quién es</p>
+    <h2>¿Es para ti?</h2>
+    <div class="who">
+      <article class="card yes">
+        <h3><span class="icon">✓</span>Es para ti si…</h3>
+        <p>Eres principiante o intermedio, entrenas en casa y quieres estructura sin equipo. También si te motiva ver niveles, misiones y progreso registrado.</p>
+      </article>
+      <article class="card no">
+        <h3><span class="icon">✕</span>No es para ti si…</h3>
+        <p>Eres un atleta avanzado de calistenia. Este material tampoco reemplaza atención médica, fisioterapia o nutrición clínica. Si tienes dolor, lesión o una condición de salud, consulta a un profesional antes de entrenar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GARANTIA ================= -->
+<section class="alt">
+  <div class="wrap center">
+    <p class="kicker">Garantía</p>
+    <h2>Prueba el sistema <span class="hl">sin riesgo</span></h2>
+    <div class="guarantee">
+      <div class="seal"><span><span class="big">7</span><span class="small">días de garantía</span></span></div>
+      <div class="g-text">
+        <h3>Garantía de 7 días</h3>
+        <p>Abre la guía, haz tu evaluación inicial y revisa el sistema. Si sientes que no es para ti, pide el reembolso dentro de 7 días por la plataforma de pago, según sus reglas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section>
+  <div class="wrap center">
+    <p class="kicker">Preguntas frecuentes</p>
+    <h2>Antes de <span class="hl">empezar</span></h2>
+    <div class="faq" style="text-align:left">
+      <details>
+        <summary>¿Necesito equipo?</summary>
+        <p>No. El sistema fue pensado para entrenar en casa sin equipo. Algunos ejercicios usan una mesa firme, una silla o una mochila, siempre con indicaciones de seguridad.</p>
+      </details>
+      <details>
+        <summary>Soy principiante total. ¿Puedo empezar?</summary>
+        <p>Sí. La evaluación ubica tu Rank inicial y las primeras misiones parten de progresiones simples. No necesitas hacer una flexión completa para empezar.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo toma cada misión?</summary>
+        <p>Las misiones están pensadas para sesiones cortas y sostenibles. La idea es constancia semanal, no entrenar hasta caer el primer día.</p>
+      </details>
+      <details>
+        <summary>¿En cuánto tiempo subo de Rank?</summary>
+        <p>Depende de tu punto de partida y de cumplir las misiones. El plan de 30 días te da estructura y una nueva prueba al final del ciclo. Nadie honesto puede garantizarte un Rank específico en una fecha exacta.</p>
+      </details>
+      <details>
+        <summary>¿Es una suscripción?</summary>
+        <p>No. Es un pago único de US$9,90 por todo el material. Sin mensualidades.</p>
+      </details>
+      <details>
+        <summary>¿Cómo recibo el material?</summary>
+        <p>Después de confirmar el pago, recibes acceso digital inmediato al PDF y a los materiales imprimibles.</p>
+      </details>
+      <details>
+        <summary>¿Puedo leerlo en el celular?</summary>
+        <p>Sí. La guía fue pensada para lectura en celular. El tracker también puedes imprimirlo si prefieres marcar a mano.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="alt final">
+  <div class="wrap">
+    <p class="big-line">Tu próximo nivel no empieza cuando tengas equipo. Empieza cuando sabes tu <span class="hl">Rank</span> y cumples la primera misión.</p>
+    
+    <a class="btn" href="https://pay.hotmart.com/J108943328Y">Quiero descubrir mi Rank</a>
+    <p class="cta-note"><b>Pago único</b> · Acceso inmediato · Garantía de 7 días</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="brand">DESPIERTA TU RANK</p>
+    <p>Este material es educativo y de entrenamiento general. No promete resultados físicos específicos ni reemplaza orientación médica, fisioterapéutica o nutricional profesional. Entrena con técnica, respeta tus límites y detente si sientes dolor.</p>
+  </div>
+</footer>
+
+
+<div class="sticky-cta">
+  <a class="btn" href="https://pay.hotmart.com/J108943328Y">Quiero descubrir mi Rank — US$9,90</a>
+</div>
+
+<script>
+// Repassa a origem do anúncio (UTMs) da URL da página para o checkout da
+// Hotmart, que registra utm_*/sck na venda. Sem isso, a venda chega sem
+// dizer qual criativo a trouxe. Sem UTM na URL, marca a origem da página.
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck'];
+  var carried = new URLSearchParams();
+  keep.forEach(function (key) {
+    var value = params.get(key);
+    if (value) carried.set(key, value);
+  });
+  if (!carried.has('sck')) {
+    carried.set('sck', carried.get('utm_content') || 'despierta_pagina');
+  }
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (link) {
+    var url = new URL(link.href);
+    carried.forEach(function (value, key) { url.searchParams.set(key, value); });
+    link.href = url.toString();
+  });
+})();
+</script>
+</body>
+</html>
