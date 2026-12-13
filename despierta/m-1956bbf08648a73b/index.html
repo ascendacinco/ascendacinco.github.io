@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi misión de hoy — DESPIERTA TU RANK</title>
+<style>
+:root{--bg:#05081d;--panel:#0a0f2e;--panel2:#0d1440;--cyan:#00edf4;--cyan-dim:rgba(0,237,244,.35);--text:#f2f6ff;--muted:#a9b6d8;--gold:#ffd34d;--red:#ff4d6d;--green:#3ddc97;--border:rgba(0,237,244,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 60% at 50% 0%,#101a52 0%,var(--bg) 60%);color:var(--text);font-family:"Open Sans",system-ui,-apple-system,sans-serif;padding:16px 14px 90px;max-width:560px;margin:0 auto;line-height:1.5}
+h1{font-family:"Chakra Petch",system-ui,sans-serif;font-size:1.55rem;letter-spacing:.04em;text-transform:uppercase}
+.sub{color:var(--muted);font-size:.92rem;margin:4px 0 16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 0 24px rgba(0,237,244,.07)}
+.card h2{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:12px}
+label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 6px}
+select,input[type=text],input[type=number],textarea{width:100%;background:#070c28;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px;font-size:1rem}
+textarea{min-height:56px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--border);background:#070c28;color:var(--muted);border-radius:999px;padding:9px 14px;font-size:.92rem;cursor:pointer}
+.chip.on{background:var(--cyan);color:#03222b;font-weight:700;border-color:var(--cyan)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+.day{border:1px solid var(--border);background:#070c28;color:var(--muted);border-radius:10px;padding:9px 4px;text-align:center;font-size:.8rem;cursor:pointer}
+.day.on{border-color:var(--cyan);color:var(--text);box-shadow:0 0 12px var(--cyan-dim)}
+.day.done{background:rgba(61,220,151,.15);color:var(--green);border-color:rgba(61,220,151,.5)}
+.mission-title{font-size:1.2rem;font-weight:800;margin-bottom:2px}
+.mission-meta{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.ex{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+.ex b{font-size:1rem}.ex .dose{color:var(--cyan);font-weight:700;font-size:.92rem}
+.ex .rest{color:var(--muted);font-size:.85rem}.ex select,.ex input{margin-top:8px;padding:9px}
+.suggested{color:var(--gold);font-size:.82rem;margin-top:6px}
+.btn{display:block;width:100%;background:var(--cyan);color:#03222b;font-weight:800;font-size:1.02rem;border:none;border-radius:12px;padding:15px;cursor:pointer;margin-top:12px}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+.btn.warn{background:rgba(255,211,77,.12);color:var(--gold);border:2px solid var(--gold);font-size:1.08rem}
+.toggle{display:flex;gap:8px;margin:12px 0}
+.toggle button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#070c28;color:var(--muted);cursor:pointer;font-size:.92rem}
+.toggle button.on{background:var(--cyan);color:#03222b;font-weight:700}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+.warn-note{border:1px solid rgba(255,211,77,.5);background:rgba(255,211,77,.08);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:10px}
+.saved{color:var(--green);font-size:.88rem;margin-top:8px;min-height:1.2em}
+.error{color:var(--red);font-size:.9rem;margin-top:8px;min-height:1.2em}
+.badge{display:inline-block;background:rgba(255,211,77,.15);color:var(--gold);border:1px solid rgba(255,211,77,.5);border-radius:6px;padding:2px 8px;font-size:.75rem;font-weight:700}
+.rescue li{margin:0 0 10px 18px;font-size:.93rem}.rescue b{color:var(--cyan)}
+.hidden{display:none}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
+.progress{height:8px;background:#070c28;border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress div{height:100%;background:var(--cyan);width:0;transition:width .3s}
+.attr-card{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.02)}
+.attr-card h3{font-size:1.05rem}.attr-card .test{color:var(--muted);font-size:.86rem;margin-bottom:8px}
+.side{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}
+.side b{color:var(--cyan);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+.side .pts{margin-top:6px;font-weight:700}
+.next{color:var(--muted);font-size:.88rem;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.confirm{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--text);margin-top:14px}
+.confirm input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.ex video{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#000;border-radius:10px;margin-top:10px;display:block}
+</style>
+</head>
+<body>
+<h1>Mi misión de hoy</h1>
+<p class="sub">DESPIERTA TU <span style="color:var(--cyan);font-weight:700">RANK</span> · Primera semana · En casa, con pared libre y mochila. Tu borrador se guarda automáticamente en este navegador.</p>
+
+<section class="card" id="setup">
+<h2>1 · Tu semana</h2>
+<label>¿Cuántos días puedes entrenar esta semana?</label>
+<div class="chips" id="daysPerWeek">
+<button class="chip" data-v="3">3 días</button><button class="chip" data-v="4">4 días</button>
+<button class="chip" data-v="5">5 días</button><button class="chip" data-v="6">6 días</button>
+</div>
+<label>Tu Rank actual (orienta la variante sugerida)</label>
+<div class="chips" id="rankPick">
+<button class="chip" data-v="E">E</button><button class="chip" data-v="D">D</button><button class="chip" data-v="C">C</button>
+<button class="chip" data-v="B">B</button><button class="chip" data-v="A">A</button><button class="chip" data-v="S">S</button>
+</div>
+<label>¿Qué tienes en casa? Esta semana usa solo pared libre y mochila.</label>
+<div class="chips" id="gear">
+<button class="chip" data-v="pared">Pared libre</button>
+<button class="chip" data-v="mochila">Mochila</button>
+</div>
+<p class="note" id="setupNote"></p>
+<div class="warn-note" id="furnitureWarn"></div>
+</section>
+
+<section class="card">
+<h2>2 · Misión del día</h2>
+<div class="days" id="dayTabs"></div>
+<div class="progress"><div id="progBar"></div></div>
+<p class="note" id="progText"></p>
+<div class="toggle">
+<button id="modeFull">Misión completa</button>
+<button id="modeShort">Versión corta</button>
+</div>
+<div id="mission"></div>
+<label>¿Cómo se sintió? (sensación, técnica, molestias)</label>
+<textarea id="feeling" placeholder="Ej.: técnica limpia, última serie justa"></textarea>
+<label>Decisión para la próxima vez</label>
+<div class="chips" id="decision">
+<button class="chip" data-v="S">S · Subir</button><button class="chip" data-v="R">R · Repetir</button><button class="chip" data-v="B">B · Bajar</button>
+</div>
+<label class="confirm"><input type="checkbox" id="confirmDone"><span>Hice la misión aunque no registré números.</span></label>
+<button class="btn" id="saveMission">Guardar y marcar misión cumplida</button>
+<p class="error" id="saveError"></p>
+<p class="saved" id="savedMsg"></p>
+<div class="ex" style="margin-top:16px">
+<b>Descanso</b>
+<div class="rest">El descanso es parte del plan, pero no cuenta como misión de entrenamiento en tu marcador.</div>
+<button class="btn ghost" id="restBtn">Registrar descanso de hoy</button>
+<p class="saved" id="restMsg"></p>
+</div>
+<button class="btn warn" id="skippedBtn">Me salté un día</button>
+<div id="skippedBox" class="hidden">
+<label>¿Cuánto tiempo pasó?</label>
+<div class="chips" id="skipKind">
+<button class="chip" data-v="1">1 día</button><button class="chip" data-v="23">2 o 3 días</button><button class="chip" data-v="7">Una semana o más</button>
+</div>
+<div id="skipResult" class="note"></div>
+<div id="rescueBox" class="hidden">
+<p style="margin:12px 0 8px"><b style="color:var(--gold)">Plan de rescate de 7 días</b> · 10 a 20 min por día. Sin duplicar sesiones, sin castigo: volver a moverte.</p>
+<ol class="rescue" id="rescueList"></ol>
+<p class="note">Al terminar: retoma tu plan donde lo dejaste, con flexión en pared o mochila más ligera en la primera sesión. Si la pausa fue por enfermedad, espera a estar recuperado y, ante cualquier duda, consulta a un profesional de salud.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>3 · Ficha de Rank: antes / después</h2>
+<p class="note" style="margin-top:0">Registra tu evaluación inicial y repítela al final del ciclo con la <b>misma variante</b>. La diferencia de puntos solo se calcula cuando ambos lados están completos y son comparables.</p>
+<div id="rankCards"></div>
+<p class="note" id="rankTotals"></p>
+<button class="btn ghost" id="exampleBtn">Ver ejemplo de ficha llenada</button>
+<div id="exampleBox" class="hidden" style="margin-top:12px">
+<span class="badge">EJEMPLO FICTICIO — no es un resultado real ni una promesa</span>
+<div id="exampleCards" style="margin-top:12px"></div>
+<p class="note">Lectura del ejemplo: el Rank general sigue en C, pero subió de 40 a 51 puntos y el atributo más flojo (Tirón) pasó de D a C. Eso es avance visible sin cambiar de letra.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>4 · Copia de seguridad</h2>
+<p class="note" style="margin-top:0">Tu registro vive en este navegador. Exporta una copia para no perderlo si cambias de celular o borras los datos del navegador.</p>
+<button class="btn ghost" id="exportBtn">Exportar copia de seguridad</button>
+<label for="backupText">Copia exportada / pega aquí una copia para importar</label>
+<textarea id="backupText" placeholder="Aquí aparecerá tu copia de seguridad"></textarea>
+<button class="btn ghost" id="importBtn">Importar copia pegada</button>
+<label for="importFile">O importa desde un archivo</label>
+<input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" style="width:100%;color:var(--muted)">
+<p class="saved" id="backupMsg"></p>
+</section>
+
+<footer>Detente de inmediato si sientes dolor agudo, dolor en el pecho, falta de aire desproporcionada, mareo, náuseas o dolor articular que empeora con cada repetición. La fatiga muscular normal se siente como esfuerzo y ardor leve en el músculo; un pinchazo o un dolor que cambia tu forma de moverte es una señal de parar. Este panel no promete resultados: organiza tu entrenamiento y tu registro.</footer>
+
+<script>
+'use strict';
+/* ===== Lógica pura (testeable) ===== */
+const EX={
+ flex:{name:'Flexión',attr:'empuje',variants:[
+  {n:'En pared',gear:'pared',level:0},{n:'Completa',level:3}]},
+ remo:{name:'Remo con mochila (Tirón)',attr:'tiron',variants:[
+  {n:'Con mochila inclinado',gear:'mochila',level:2}]},
+ plancha:{name:'Plancha en antebrazos (Core)',attr:'core',variants:[
+  {n:'En antebrazos',level:2}]},
+ marcha:{name:'Marcha moderada (Piernas + Cardio)',attr:'cardio',variants:[
+  {n:'Moderada',level:2}]}
+};
+const MISSIONS={
+ entrada:{id:'entrada',type:'training',label:'Entrada',t:'Misión de entrada',meta:'15–20 min · Conoce los movimientos y termina con ganas de volver',warm:'Calienta 2 min con marcha moderada a ritmo cómodo y 6 flexiones en pared lentas. Si no marcaste pared, empieza solo con la marcha.',
+  ex:[['flex','2 series · deja 3 repeticiones en reserva','60–90 s entre series'],['remo','2 series · mochila ligera, deja 3 en reserva','60–90 s entre series'],['plancha','2 series · 10–25 segundos','60 s entre series'],['marcha','2 minutos a ritmo moderado','ritmo en que puedes decir una frase corta']],
+  short:'5 min: 1 serie suave de flexión, 20–30 s de plancha en antebrazos y 2 min de marcha moderada + registro.'},
+ cardio:{id:'cardio',type:'training',label:'Cardio',t:'Cardio moderado',meta:'10–15 min · Piernas y motor sin saltos',warm:'Empieza 1 min a ritmo cómodo y sube de a poco.',
+  ex:[['marcha','Intervalos 8–12 min: 1 min moderado + 1 min cómodo','puedes decir una frase corta en el minuto moderado'],['plancha','2 series · 10–25 segundos','60 s entre series']],
+  short:'5 min de marcha moderada, con el último minuto cómodo + registro.'},
+ fuerzaA:{id:'fuerzaA',type:'training',label:'Fuerza A',t:'Fuerza A — Empuje + Core',meta:'15–25 min · Técnica limpia, 3 repeticiones en reserva',warm:'Calienta 2 min con marcha moderada y una serie suave de flexión en pared. Si no marcaste pared, calienta solo con marcha.',
+  ex:[['flex','3 series · deja 3 en reserva','60–90 s entre series'],['plancha','3 series · 15–40 segundos','60 s entre series']],
+  short:'1 serie de flexión y 1 de plancha en antebrazos, con técnica limpia + registro.'},
+ ligera:{id:'ligera',type:'training',label:'Ligera',t:'Sesión ligera',meta:'12–18 min · Movimiento moderado para sostener el ritmo',warm:'Empieza a ritmo cómodo y sube solo si te sientes bien.',
+  ex:[['marcha','10–15 min a ritmo moderado','puedes decir una frase corta'],['plancha','2 series · 10–25 segundos','60 s entre series']],
+  short:'5 min de marcha moderada. Eso mantiene viva la cadena.'},
+ fuerzaB:{id:'fuerzaB',type:'training',label:'Fuerza B',t:'Fuerza B — Tirón + Piernas/Cardio',meta:'18–28 min · Mochila ligera al empezar, 3 repeticiones en reserva',warm:'Calienta 2 min con marcha moderada. Revisa que la mochila cierre bien y que la carga no se mueva.',
+  ex:[['remo','3 series · deja 3 en reserva','60–90 s entre series'],['marcha','Intervalos 6–10 min: 1 min moderado + 1 min cómodo','puedes decir una frase corta en el minuto moderado'],['plancha','2 series · 15–30 segundos','60 s entre series']],
+  short:'1 serie de remo con mochila ligera y 3 min de marcha moderada + registro.'},
+ circuito:{id:'circuito',type:'training',label:'Circuito',t:'Circuito corto',meta:'15–25 min · Dos rondas con técnica limpia',warm:'Calienta 2 min con marcha moderada a ritmo cómodo.',
+  ex:[['flex','2 rondas · deja 3 repeticiones en reserva','descansa lo que necesites'],['remo','2 rondas · mochila ligera, deja 3 en reserva','descansa lo que necesites'],['plancha','2 rondas · 15–30 segundos','descansa lo que necesites'],['marcha','1 minuto moderado por ronda','60–90 s entre rondas']],
+  short:'1 ronda suave de flexión, remo con mochila, plancha y 1 min de marcha + registro.'}
+};
+const PLANS={3:['fuerzaA','fuerzaB','circuito'],4:['fuerzaA','cardio','fuerzaB','circuito'],
+ 5:['entrada','fuerzaA','cardio','fuerzaB','circuito'],6:['entrada','cardio','fuerzaA','ligera','fuerzaB','circuito']};
+const RESCUE=[
+ ['Volver a aparecer','Marcha moderada 5 min + 1 serie de 6–10 flexiones en pared y 10–20 s de plancha en antebrazos. Mínima: marcha 5 min.'],
+ ['Empuje y Core','2–3 series: flexión en tu variante dejando 3 en reserva y plancha en antebrazos 15–30 s. Mínima: 1 serie de cada uno.'],
+ ['Marcha moderada','8–12 min alternando 1 min moderado y 1 min cómodo. Mínima: 5 min cómodos.'],
+ ['Tirón suave','2–3 series de remo con mochila ligera dejando 3 en reserva + 5 min de marcha moderada. Mínima: 1 serie corta y marcha 3 min.'],
+ ['Empuje y Core','2–3 series de flexión en tu variante y plancha en antebrazos 15–40 s. Mínima: versión corta de Fuerza A.'],
+ ['Circuito corto','1–2 rondas suaves: flexión, remo con mochila ligera, plancha en antebrazos y 1 min de marcha moderada. Mínima: 1 ronda fácil.'],
+ ['Cierre y próxima misión','Marcha moderada 10 min, revisa tu registro y deja escrita tu próxima misión con día y horario.']
+];
+const ATTRS=[
+ {k:'empuje',n:'Empuje',test:'Flexiones con técnica limpia',unit:'rep.',variants:['En pared','Completa'],pts:(v,x)=>x==='En pared'?(v<=5?2:v<=12?4:6):v===0?0:v<=3?7:v<=7?9:v<=11?11:v<=15?12:v<=20?14:v<=27?16:v<=35?18:20,next:'Suma repeticiones con técnica limpia; cuando la pared sea fácil dos sesiones seguidas, prueba la completa en series cortas.'},
+ {k:'tiron',n:'Tirón',test:'Remo con mochila, misma carga',unit:'rep.',variants:['Mochila ligera','Mochila cargada'],pts:(v,x)=>Math.max(0,(v<=2?3:v<=5?6:v<=8?9:v<=12?12:v<=16?14:v<=21?16:v<=27?18:20)-(x==='Mochila ligera'?2:0)),next:'Pausa 1 s arriba en las últimas repeticiones; sube la carga solo cuando completes las series con 3 en reserva.'},
+ {k:'piernas',n:'Piernas',test:'Marcha moderada en 2 min',unit:'pasos',variants:['Moderada'],pts:v=>v<120?3:v<=149?5:v<=169?7:v<=189?9:v<=209?11:v<=229?13:v<=249?15:v<=269?17:20,next:'Suma pasos sin perder el ritmo ni la postura; primero constancia, después cadencia.'},
+ {k:'core',n:'Core',test:'Plancha en antebrazos',unit:'seg.',variants:['En antebrazos'],pts:v=>v<=14?3:v<=29?6:v<=44?9:v<=59?12:v<=79?14:v<=99?16:v<=119?18:20,next:'Respiración controlada todo el tiempo; suma 5 s por semana si la cadera no cae.'},
+ {k:'cardio',n:'Cardio',test:'Marcha moderada sostenida',unit:'min',variants:['Moderada'],pts:v=>v<3?3:v<=5?6:v<=7?9:v<=9?11:v<=10?12:v<=12?13:v<=15?15:v<=18?17:v<=22?19:20,next:'Suma minutos manteniendo un ritmo en el que puedas decir una frase corta.'}
+];
+const rankLetter=p=>p<=3?'E':p<=7?'D':p<=11?'C':p<=14?'B':p<=17?'A':'S';
+const generalLetter=t=>t<=19?'E':t<=39?'D':t<=59?'C':t<=74?'B':t<=89?'A':'S';
+const RANK_LEVEL={E:0,D:0,C:3,B:3,A:3,S:3};
+function planFor(days){return (PLANS[days]||PLANS[4]).map(id=>MISSIONS[id]);}
+function availableVariants(key,gear){
+ const g=gear||[];
+ const vs=EX[key].variants.filter(v=>!v.gear||g.includes(v.gear));
+ return vs.length?vs:[EX[key].variants[EX[key].variants.length-1]];
+}
+function missionExercises(mission,gear,rank){
+ const g=gear||[];
+ return mission.ex.map(([k,dose,rest])=>{
+  if(k==='remo'&&!g.includes('mochila'))return['marcha','Intervalos 6–10 min: 1 min moderado + 1 min cómodo','puedes decir una frase corta en el minuto moderado'];
+  if(k==='flex'&&!g.includes('pared')&&['E','D'].includes(rank||'D'))return['marcha','2 minutos a ritmo moderado','puedes decir una frase corta'];
+  return[k,dose,rest];
+ });
+}
+function suggestedVariant(key,gear,rank,attrRanks){
+ const vs=availableVariants(key,gear);
+ const letter=(attrRanks&&attrRanks[EX[key].attr])||rank||'D';
+ const target=RANK_LEVEL[letter]??1;
+ return vs.reduce((best,v)=>Math.abs(v.level-target)<Math.abs(best.level-target)?v:best,vs[0]).n;
+}
+function emptyLog(){return{variants:{},results:{},shortResult:'',feeling:'',decision:'',confirm:false,done:false,date:''};}
+function hasRecord(log){
+ if(!log)return false;
+ return Boolean(Object.values(log.results||{}).some(v=>String(v).trim())
+  ||String(log.shortResult||'').trim()||String(log.feeling||'').trim()||log.decision||log.confirm);
+}
+function progress(state){
+ const plan=planFor(state.setup.days);
+ const done=plan.filter(m=>state.logs[m.id]&&(state.logs[m.id].full.done||state.logs[m.id].short.done)).length;
+ return{done,total:plan.length};
+}
+function sideComplete(data,side){return ATTRS.every(a=>{const d=data[a.k]&&data[a.k][side];return d&&d.val!==''&&d.val!=null&&!isNaN(+d.val);});}
+function totals(data){
+ let tb=0,ta=0;const mismatched=[];
+ ATTRS.forEach(a=>{const d=data[a.k]||{};
+  if(d.before&&d.before.val!==''&&d.before.val!=null)tb+=a.pts(+d.before.val,d.before.variant||a.variants[1]);
+  if(d.after&&d.after.val!==''&&d.after.val!=null)ta+=a.pts(+d.after.val,d.after.variant||a.variants[1]);
+  if(d.before&&d.after&&(d.before.variant||a.variants[1])!==(d.after.variant||a.variants[1]))mismatched.push(a.n);});
+ const beforeComplete=sideComplete(data,'before'),afterComplete=sideComplete(data,'after');
+ const comparable=beforeComplete&&afterComplete&&mismatched.length===0;
+ return{tb,ta,beforeComplete,afterComplete,mismatched,comparable,diff:comparable?ta-tb:null};
+}
+function attrRanksFrom(data){
+ if(!sideComplete(data,'before'))return null;const out={};
+ ATTRS.forEach(a=>{const d=data[a.k].before;out[a.k]=rankLetter(a.pts(+d.val,d.variant||a.variants[1]));});
+ return out;
+}
+function defaultState(){return{version:2,setup:{days:4,gear:['pared','mochila'],rank:'D'},currentId:'fuerzaA',mode:'full',logs:{},rest:{},rank:{}};}
+function normalizeState(s){
+ const d=defaultState();if(!s||typeof s!=='object')return d;
+ const out={...d,...s,setup:{...d.setup,...(s.setup||{})},logs:s.logs||{},rest:s.rest||{},rank:s.rank||{}};
+ if(!PLANS[out.setup.days])out.setup.days=4;
+ out.setup.gear=(out.setup.gear||[]).filter(g=>['pared','mochila'].includes(g));
+ ATTRS.forEach(a=>{const d=out.rank[a.k];if(!d)return;['before','after'].forEach(side=>{if(d[side]&&!a.variants.includes(d[side].variant))d[side].variant=a.variants[0];});});
+ Object.keys(out.logs).forEach(id=>{const l=out.logs[id]||{};
+  out.logs[id]={full:{...emptyLog(),...(l.full||{})},short:{...emptyLog(),...(l.short||{})}};});
+ return out;
+}
+const VIDEOS={'flex|En pared':'videos/flexion-pared.mp4','flex|Completa':'videos/flexion-completa.mp4','remo|Con mochila inclinado':'videos/remo-mochila.mp4','plancha|En antebrazos':'videos/plancha-antebrazos.mp4','marcha|Moderada':'videos/cardio-marcha.mp4'};
+const Core={EX,MISSIONS,PLANS,ATTRS,RESCUE,VIDEOS,planFor,availableVariants,missionExercises,suggestedVariant,emptyLog,hasRecord,progress,totals,attrRanksFrom,defaultState,normalizeState,generalLetter,rankLetter};
+if(typeof module!=='undefined'&&module.exports)module.exports=Core;
+
+/* ===== Interfaz ===== */
+if(typeof document!=='undefined'&&document.getElementById('setup')){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='dtr_panel_v2';
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(raw)return normalizeState(JSON.parse(raw));}catch(e){}
+ const s=defaultState();
+ try{
+  const oldSetup=JSON.parse(localStorage.getItem('dtr_setup')||'null');
+  if(oldSetup){s.setup.days=oldSetup.days||4;s.setup.gear=oldSetup.gear||[];}
+  const oldRank=JSON.parse(localStorage.getItem('dtr_rank')||'null');if(oldRank)s.rank=oldRank;
+ }catch(e){}
+ return normalizeState(s);
+}
+let state=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function missionLog(id){if(!state.logs[id])state.logs[id]={full:emptyLog(),short:emptyLog()};return state.logs[id];}
+function currentMission(){const plan=planFor(state.setup.days);
+ if(!plan.some(m=>m.id===state.currentId))state.currentId=plan[0].id;
+ return MISSIONS[state.currentId];}
+function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+
+function collectDraft(){
+ const m=currentMission(),log=missionLog(m.id)[state.mode];
+ if(state.mode==='full'){
+  $$('#mission select[data-ex]').forEach(s=>log.variants[s.dataset.ex]=s.value);
+  $$('#mission input[data-res]').forEach(s=>log.results[s.dataset.ex]=s.value);
+ }else{
+  const inp=$('#shortResult');if(inp)log.shortResult=inp.value;
+ }
+ log.feeling=$('#feeling').value;log.confirm=$('#confirmDone').checked;
+ const dec=$('#decision .chip.on');log.decision=dec?dec.dataset.v:'';
+ persist();return log;
+}
+function setupNote(){
+ const g=state.setup.gear,notes=[];
+ notes.push('Tu plan muestra '+state.setup.days+' misiones de entrenamiento. El descanso va aparte y no entra en el marcador.');
+ if(!g.includes('pared'))notes.push('Sin pared libre: si tu Rank es E o D, la flexión se cambia por marcha moderada esta semana; desde Rank C verás la flexión completa.');
+ if(!g.includes('mochila'))notes.push('Sin mochila: el remo se cambia por intervalos de marcha moderada esta semana.');
+ $('#setupNote').textContent=notes.join(' ');
+ $('#furnitureWarn').innerHTML='<b>Seguridad:</b> usa una pared libre, sin objetos cerca. Empieza con una mochila ligera, bien cerrada y con la carga sin moverse; mantén la espalda neutra y detente si aparece dolor articular.';
+}
+function renderTabs(){
+ const plan=planFor(state.setup.days),cur=currentMission();
+ $('#dayTabs').innerHTML=plan.map((m,i)=>{const l=state.logs[m.id];const done=l&&(l.full.done||l.short.done);
+  return `<button class="day ${m.id===cur.id?'on':''} ${done?'done':''}" data-id="${m.id}">${done?'✓ ':''}${i+1} · ${m.label}</button>`;}).join('');
+ $$('#dayTabs .day').forEach(b=>b.onclick=()=>{collectDraft();state.currentId=b.dataset.id;persist();render();});
+ const p=progress(state);
+ $('#progBar').style.width=(p.total?p.done/p.total*100:0)+'%';
+ $('#progText').textContent=p.done+' de '+p.total+' misiones de entrenamiento cumplidas. Descanso registrado aparte: '+Object.keys(state.rest).length+'.';
+}
+function renderMission(){
+ const m=currentMission(),log=missionLog(m.id)[state.mode];
+ const attrRanks=attrRanksFrom(state.rank);
+ let html=`<div class="mission-title">${m.t}</div><div class="mission-meta">${m.meta}</div>`;
+ if(state.mode==='short'){
+  html+=`<div class="ex"><b>Versión corta</b><div class="dose">${m.short}</div>
+   <div class="rest">Se guarda por separado: no borra tu misión completa.</div>
+   <input type="text" id="shortResult" placeholder="Tu registro corto: qué hiciste, series o minutos" value="${esc(log.shortResult)}"></div>`;
+ }else{
+  html+=`<p class="note" style="margin:0 0 12px">${m.warm}</p>`;
+  html+=missionExercises(m,state.setup.gear,state.setup.rank).map(([k,dose,rest],i)=>{
+   const vs=availableVariants(k,state.setup.gear);
+   const sugg=suggestedVariant(k,state.setup.gear,state.setup.rank,attrRanks);
+   let sel=log.variants[i];
+   if(!sel||!vs.some(v=>v.n===sel))sel=sugg;
+   const letter=(attrRanks&&attrRanks[EX[k].attr])||state.setup.rank;
+   const vid=VIDEOS[k+'|'+sel];
+   const media=`<video src="${vid}" autoplay muted loop playsinline preload="metadata" aria-label="${EX[k].name} ${sel}"></video>`;
+   return `<div class="ex"><b>${EX[k].name}</b> <span class="dose">· ${dose}</span><div class="rest">Descanso: ${rest}</div>${media}
+    <div class="suggested">Sugerida para tu Rank ${letter}: ${sugg}</div>
+    <select data-ex="${i}">${vs.map(v=>`<option ${v.n===sel?'selected':''}>${v.n}</option>`).join('')}</select>
+    <input type="text" data-res="${i}" placeholder="Tu registro: series × repeticiones o segundos" value="${esc(log.results[i]||'')}"></div>`;
+  }).join('');
+ }
+ $('#mission').innerHTML=html;
+ $('#feeling').value=log.feeling||'';
+ $('#confirmDone').checked=!!log.confirm;
+ $$('#decision .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===log.decision));
+ $('#saveError').textContent='';
+ const other=missionLog(m.id)[state.mode==='full'?'short':'full'];
+ $('#savedMsg').textContent=(log.done?'✓ '+(state.mode==='full'?'Misión completa':'Versión corta')+' registrada'+(log.date?' el '+log.date:'')+'. Puedes editarla sin borrar la otra. ':'')
+  +(other.done?'La otra versión también está registrada y se conserva.':'');
+ $$('#mission select,#mission input').forEach(el=>el.addEventListener('input',collectDraft));
+ $$('#mission select').forEach(el=>el.addEventListener('change',()=>{collectDraft();renderMission();}));
+}
+function rankCard(a,data,editable){
+ const side=(name,label)=>{
+  const d=(data&&data[name])||{};
+  const has=d.val!==''&&d.val!=null&&!isNaN(+d.val);
+  const p=has?a.pts(+d.val,d.variant||a.variants[1]):null;
+  if(!editable)return `<div class="side"><b>${label}</b><div>${esc(d.variant)} · ${esc(d.val)} ${a.unit}</div><div class="pts">${p} pts · Rank ${rankLetter(p)}</div></div>`;
+  return `<div class="side"><b>${label}</b>
+   <label>Variante</label><select data-r="${a.k}-${name}-variant">${a.variants.map(v=>`<option ${v===(d.variant||a.variants[1])?'selected':''}>${v}</option>`).join('')}</select>
+   <label>Resultado (${a.unit})</label><input type="number" min="0" data-r="${a.k}-${name}-val" placeholder="${a.unit}" value="${esc(d.val??'')}">
+   <div class="pts">${p==null?'Sin registrar':p+' pts · Rank '+rankLetter(p)}</div></div>`;
+ };
+ return `<div class="attr-card"><h3>${a.n}</h3><div class="test">${a.test}</div>${side('before','Antes')}${side('after','Después')}
+  <div class="next"><b>Próximo paso:</b> ${a.next}</div></div>`;
+}
+function renderRank(){
+ $('#rankCards').innerHTML=ATTRS.map(a=>rankCard(a,state.rank[a.k]||{},true)).join('');
+ $$('#rankCards [data-r]').forEach(el=>el.onchange=()=>{
+  const[k,side,field]=el.dataset.r.split('-');
+  state.rank[k]=state.rank[k]||{};state.rank[k][side]=state.rank[k][side]||{};
+  state.rank[k][side][field]=el.value;persist();renderRank();renderMission();});
+ const t=totals(state.rank);let msg='';
+ if(t.beforeComplete)msg+='Antes: <b>'+t.tb+'/100 · Rank '+generalLetter(t.tb)+'</b>. ';
+ else msg+='Completa los 5 atributos de «antes» para ver tu Rank general y orientar las variantes sugeridas. ';
+ if(t.afterComplete)msg+='Después: <b>'+t.ta+'/100 · Rank '+generalLetter(t.ta)+'</b>. ';
+ if(t.comparable)msg+='Diferencia comparable: <b>'+(t.diff>=0?'+':'')+t.diff+' puntos</b>.';
+ else if(t.afterComplete||t.mismatched.length)msg+='<b>No calculo la diferencia todavía:</b> '+(t.mismatched.length?'cambiaste la variante en '+t.mismatched.join(', ')+'; repite con la misma variante para comparar.':'falta completar ambos lados con la misma variante.');
+ $('#rankTotals').innerHTML=msg;
+}
+function render(){
+ $$('#daysPerWeek .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v===state.setup.days));
+ $$('#rankPick .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===state.setup.rank));
+ $$('#gear .chip').forEach(c=>c.classList.toggle('on',state.setup.gear.includes(c.dataset.v)));
+ $('#modeFull').classList.toggle('on',state.mode==='full');
+ $('#modeShort').classList.toggle('on',state.mode==='short');
+ setupNote();renderTabs();renderMission();renderRank();
+ const today=new Date().toLocaleDateString('es');
+ $('#restMsg').textContent=state.rest[today]?'✓ Descanso registrado hoy. No suma al marcador de entrenamiento.':'';
+}
+$$('#daysPerWeek .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.days=+c.dataset.v;currentMission();persist();render();});
+$$('#rankPick .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.rank=c.dataset.v;persist();render();});
+$$('#gear .chip').forEach(c=>c.onclick=()=>{collectDraft();const v=c.dataset.v;
+ state.setup.gear=state.setup.gear.includes(v)?state.setup.gear.filter(x=>x!==v):[...state.setup.gear,v];persist();render();});
+$('#modeFull').onclick=()=>{collectDraft();state.mode='full';persist();render();};
+$('#modeShort').onclick=()=>{collectDraft();state.mode='short';persist();render();};
+$$('#decision .chip').forEach(c=>c.onclick=()=>{$$('#decision .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');collectDraft();});
+$('#feeling').addEventListener('input',collectDraft);
+$('#confirmDone').addEventListener('change',collectDraft);
+$('#saveMission').onclick=()=>{
+ const log=collectDraft();
+ if(!hasRecord(log)){
+  $('#saveError').textContent='Todavía no hay registro: escribe al menos un resultado, cómo se sintió, una decisión, o marca «Hice la misión aunque no registré números». No marqué nada como cumplido.';
+  return;
+ }
+ log.done=true;log.date=new Date().toLocaleDateString('es');persist();
+ const plan=planFor(state.setup.days),idx=plan.findIndex(m=>m.id===state.currentId);
+ const next=plan.slice(idx+1).find(m=>{const l=state.logs[m.id];return !(l&&(l.full.done||l.short.done));});
+ if(next)state.currentId=next.id;
+ persist();render();
+ $('#savedMsg').textContent='✓ Guardado. '+(next?'Tu próxima misión ya está en pantalla.':'Completaste las misiones de tu plan.');
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+$('#restBtn').onclick=()=>{const today=new Date().toLocaleDateString('es');state.rest[today]=true;persist();render();};
+$('#skippedBtn').onclick=()=>$('#skippedBox').classList.toggle('hidden');
+$$('#skipKind .chip').forEach(c=>c.onclick=()=>{
+ $$('#skipKind .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ const v=c.dataset.v;$('#rescueBox').classList.add('hidden');
+ if(v==='1')$('#skipResult').innerHTML='Sin drama y sin duplicar: <b>la misión que tocaba se hace hoy</b> y tu plan se desplaza un día.';
+ if(v==='23')$('#skipResult').innerHTML='Retoma con la misión que tocaba, pero al <b>70 %</b>: usa la flexión en pared si te toca empuje, baja la carga de la mochila o quita una serie. Usa la <b>versión corta</b> si hoy cuesta.';
+ if(v==='7'){$('#skipResult').innerHTML='Una semana o más pide reentrada suave, no castigo. Sigue el plan de rescate:';$('#rescueBox').classList.remove('hidden');}
+});
+$('#rescueList').innerHTML=RESCUE.map((r,i)=>`<li><b>Día ${i+1} — ${r[0]}.</b> ${r[1]}</li>`).join('');
+const EXAMPLE={empuje:{before:{variant:'Completa',val:7},after:{variant:'Completa',val:11}},
+ tiron:{before:{variant:'Mochila cargada',val:5},after:{variant:'Mochila cargada',val:8}},
+ piernas:{before:{variant:'Moderada',val:150},after:{variant:'Moderada',val:175}},
+ core:{before:{variant:'En antebrazos',val:25},after:{variant:'En antebrazos',val:40}},
+ cardio:{before:{variant:'Moderada',val:10},after:{variant:'Moderada',val:12}}};
+$('#exampleCards').innerHTML=ATTRS.map(a=>rankCard(a,EXAMPLE[a.k],false)).join('');
+$('#exampleBtn').onclick=()=>$('#exampleBox').classList.toggle('hidden');
+$('#exportBtn').onclick=()=>{
+ collectDraft();const text=JSON.stringify(state,null,2);$('#backupText').value=text;
+ const blob=new Blob([text],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='despierta-tu-rank-copia.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ $('#backupMsg').textContent='✓ Copia exportada. Guárdala donde puedas recuperarla.';
+};
+function importText(text){
+ try{state=normalizeState(JSON.parse(text));persist();render();
+  $('#backupMsg').textContent='✓ Copia importada. Tu registro quedó restaurado.';
+ }catch(e){$('#backupMsg').textContent='No pude importar esa copia: revisa que sea el texto o archivo exportado por este panel.';}
+}
+$('#importBtn').onclick=()=>importText($('#backupText').value);
+$('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>importText(String(r.result));r.readAsText(f);});
+window.addEventListener('beforeunload',()=>{try{collectDraft();}catch(e){}});
+persist();render();
+}
+</script>
+</body>
+</html>
