@@ -56,11 +56,27 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 .confirm{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--text);margin-top:14px}
 .confirm input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
 .ex video{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#000;border-radius:10px;margin-top:10px;display:block}
+.ex iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px;background:#000;display:block}
+.block-title{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:18px 0 8px}
+.pain-btn{margin-top:8px;background:transparent;border:1px solid rgba(255,77,109,.6);color:var(--red);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.85rem}
+.video-pending{margin-top:10px;border:1px dashed var(--border);border-radius:10px;padding:18px 12px;color:var(--muted);font-size:.88rem;text-align:center}
+.media{position:relative;margin-top:10px;border-radius:10px;overflow:hidden;background:#000}
+.media video,.media iframe,.media img{width:100%;display:block;border:0}
+.media iframe{aspect-ratio:16/9}.media img{aspect-ratio:16/9;object-fit:cover}
+.play-facade{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
+.play-facade span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:3rem;text-shadow:0 2px 14px #000}
+.media-link{display:block;padding:9px 12px;color:var(--cyan);font-size:.86rem;background:#070c28}
+.how{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;font-size:.9rem}
+.how div{margin:3px 0}.how b{color:var(--cyan);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.timeline{display:flex;gap:6px;align-items:flex-end;height:64px;margin:10px 0 4px}
+.timeline i{flex:1;min-width:8px;background:linear-gradient(180deg,var(--cyan),#007781);border-radius:5px 5px 0 0}
+.evo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.88rem}.evo-grid div{background:#070c28;border:1px solid var(--border);border-radius:10px;padding:9px}
+.evo-grid b{display:block;color:var(--cyan);font-size:1.05rem}
 </style>
 </head>
 <body>
 <h1>Mi misión de hoy</h1>
-<p class="sub">DESPIERTA TU <span style="color:var(--cyan);font-weight:700">RANK</span> · Primera semana · En casa, con pared libre y mochila. Tu borrador se guarda automáticamente en este navegador.</p>
+<p class="sub">DESPIERTA TU <span style="color:var(--cyan);font-weight:700">RANK</span> · Primera semana · Secuencia completa en casa, según tu tiempo, equipo, Rank y objetivo. Tu borrador se guarda automáticamente en este navegador.</p>
 
 <section class="card" id="setup">
 <h2>1 · Tu semana</h2>
@@ -74,10 +90,20 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 <button class="chip" data-v="E">E</button><button class="chip" data-v="D">D</button><button class="chip" data-v="C">C</button>
 <button class="chip" data-v="B">B</button><button class="chip" data-v="A">A</button><button class="chip" data-v="S">S</button>
 </div>
-<label>¿Qué tienes en casa? Esta semana usa solo pared libre y mochila.</label>
+<label>¿Qué tienes en casa? El equipo cambia las variantes equivalentes.</label>
 <div class="chips" id="gear">
 <button class="chip" data-v="pared">Pared libre</button>
+<button class="chip" data-v="mesa">Mesa firme</button>
 <button class="chip" data-v="mochila">Mochila</button>
+<button class="chip" data-v="silla">Silla firme</button>
+</div>
+<label>¿Cuánto tiempo tienes hoy?</label>
+<div class="chips" id="timePick">
+<button class="chip" data-v="10">10 min</button><button class="chip" data-v="20">20 min</button><button class="chip" data-v="30">30+ min</button>
+</div>
+<label>Tu objetivo principal</label>
+<div class="chips" id="goalPick">
+<button class="chip" data-v="fuerza">Fuerza</button><button class="chip" data-v="consistencia">Consistencia</button><button class="chip" data-v="cardio">Cardio</button><button class="chip" data-v="movilidad">Movilidad / sin dolor</button>
 </div>
 <p class="note" id="setupNote"></p>
 <div class="warn-note" id="furnitureWarn"></div>
@@ -125,15 +151,18 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 </section>
 
 <section class="card">
-<h2>3 · Ficha de Rank: antes / después</h2>
-<p class="note" style="margin-top:0">Registra tu evaluación inicial y repítela al final del ciclo con la <b>misma variante</b>. La diferencia de puntos solo se calcula cuando ambos lados están completos y son comparables.</p>
-<div id="rankCards"></div>
-<p class="note" id="rankTotals"></p>
-<button class="btn ghost" id="exampleBtn">Ver ejemplo de ficha llenada</button>
+<h2>3 · Tu evolución de Rank</h2>
+<p class="note" style="margin-top:0">No tienes que llenar una planilla de evolución. Haz tu <b>evaluación inicial</b> una vez; después, cada misión que registres alimenta esta pantalla automáticamente: sesiones, mejor resultado, tendencia y próximo paso por atributo.</p>
+<div id="evolution"></div>
+<button class="btn ghost" id="initialBtn">Evaluación inicial / punto de partida</button>
+<div id="initialBox" class="hidden" style="margin-top:12px"><div id="rankCards"></div><p class="note" id="rankTotals"></p></div>
+<button class="btn ghost" id="retestBtn">Reteste guiado opcional (día 7 o 30)</button>
+<div id="retestBox" class="hidden" style="margin-top:12px"><p class="note" id="retestNote"></p><div id="retestCards"></div></div>
+<button class="btn ghost" id="exampleBtn">Ver ejemplo ficticio de evolución</button>
 <div id="exampleBox" class="hidden" style="margin-top:12px">
 <span class="badge">EJEMPLO FICTICIO — no es un resultado real ni una promesa</span>
 <div id="exampleCards" style="margin-top:12px"></div>
-<p class="note">Lectura del ejemplo: el Rank general sigue en C, pero subió de 40 a 51 puntos y el atributo más flojo (Tirón) pasó de D a C. Eso es avance visible sin cambiar de letra.</p>
+<p class="note">Lectura del ejemplo: en 30 días el total estimado sube de 40 a 51 puntos y el Rank general sigue en C. Avance visible sin cambiar de letra.</p>
 </div>
 </section>
 
@@ -275,19 +304,108 @@ function attrRanksFrom(data){
  ATTRS.forEach(a=>{const d=data[a.k].before;out[a.k]=rankLetter(a.pts(+d.val,d.variant||a.variants[1]));});
  return out;
 }
-function defaultState(){return{version:2,setup:{days:4,gear:['pared','mochila'],rank:'D'},currentId:'fuerzaA',mode:'full',logs:{},rest:{},rank:{}};}
+function defaultState(){return{version:2,setup:{days:4,gear:['pared','mesa','mochila','silla'],rank:'D',time:20,goal:'consistencia'},pain:{},currentId:'fuerzaA',mode:'full',logs:{},rest:{},rank:{}};}
 function normalizeState(s){
  const d=defaultState();if(!s||typeof s!=='object')return d;
- const out={...d,...s,setup:{...d.setup,...(s.setup||{})},logs:s.logs||{},rest:s.rest||{},rank:s.rank||{}};
+ const out={...d,...s,setup:{...d.setup,...(s.setup||{})},logs:s.logs||{},rest:s.rest||{},rank:s.rank||{},pain:s.pain||{}};
  if(!PLANS[out.setup.days])out.setup.days=4;
- out.setup.gear=(out.setup.gear||[]).filter(g=>['pared','mochila'].includes(g));
+ out.setup.gear=(out.setup.gear||[]).filter(g=>['pared','mesa','mochila','silla'].includes(g));if(![10,20,30].includes(+out.setup.time))out.setup.time=20;if(!['fuerza','consistencia','cardio','movilidad'].includes(out.setup.goal))out.setup.goal='consistencia';
  ATTRS.forEach(a=>{const d=out.rank[a.k];if(!d)return;['before','after'].forEach(side=>{if(d[side]&&!a.variants.includes(d[side].variant))d[side].variant=a.variants[0];});});
  Object.keys(out.logs).forEach(id=>{const l=out.logs[id]||{};
   out.logs[id]={full:{...emptyLog(),...(l.full||{})},short:{...emptyLog(),...(l.short||{})}};});
  return out;
 }
+
+/* ===== Secuencia completa (prototipo) =====
+   VIDEO_SOURCE: 'youtube-prototype' usa embeds cortos de referencia;
+   cambiar a 'own' cuando cada movimiento exista en anime propio.
+   Cada ejercicio lleva animeTodo:true = transformar despues en anime
+   copiando exactamente el movimiento de referencia. No publicar embeds
+   de terceros en producto pago (politica de YouTube). */
+const VIDEO_SOURCE='youtube-prototype';
+const LIBRARY=[
+ {id:'marcha',block:'calentamiento',attr:'cardio',name:'Marcha moderada',level:0,own:'videos/cardio-marcha.mp4',youtube:null,cue:'Ritmo cómodo, pie entero en el suelo, sin deslizar.'},
+ {id:'movilidad',block:'calentamiento',attr:'core',name:'Movilidad de hombros y cadera',level:0,own:null,youtube:null,cue:'Círculos lentos de hombros y cadera, amplitud cómoda, sin dolor.'},
+ {id:'flex-pared',block:'empuje',attr:'empuje',name:'Flexión en pared',level:0,gear:'pared',own:'videos/flexion-pared.mp4',youtube:'zfaE7izfCFg',cue:'Cuerpo en línea, pecho hacia la pared, empuja el suelo.'},
+ {id:'flex-rodillas',block:'empuje',attr:'empuje',name:'Flexión de rodillas',level:1,own:null,youtube:'ux8WKQOFiOY',cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
+ {id:'flex-completa',block:'empuje',attr:'empuje',name:'Flexión completa',level:3,own:'videos/flexion-completa.mp4',youtube:'EFTexhD3Euw',cue:'Cuerpo en línea, pecho baja, empuja el suelo.'},
+ {id:'remo-mochila',block:'tiron',attr:'tiron',name:'Remo con mochila',level:1,gear:'mochila',own:'videos/remo-mochila.mp4',youtube:null,cue:'Espalda neutra, lleva la mochila a la barriga, pausa arriba.'},
+ {id:'remo-mesa',block:'tiron',attr:'tiron',name:'Remo en mesa firme',level:2,gear:'mesa',own:null,youtube:'JUzWqsBm2ZE',cue:'Mesa que no se mueva ni se vuelque; pecho al borde, cuerpo en línea.'},
+ {id:'sent-asistida',block:'piernas',attr:'piernas',name:'Sentadilla asistida',level:0,gear:'silla',own:null,youtube:'4Ntle88WdKU',cue:'Cadera hacia atrás, pies enteros, toca apenas la silla y sube.'},
+ {id:'sentadilla',block:'piernas',attr:'piernas',name:'Sentadilla',level:2,own:null,youtube:'4Ntle88WdKU',cue:'Cadera hacia atrás, rodillas siguen los pies, sube empujando el suelo.'},
+ {id:'split',block:'piernas',attr:'piernas',name:'Sentadilla dividida asistida',level:3,gear:'silla',own:null,youtube:null,cue:'Un pie adelante, baja controlado apoyándote, cambia de lado.'},
+ {id:'puente',block:'piernas',attr:'piernas',name:'Puente de glúteos',level:1,own:null,youtube:null,cue:'Empuja con los talones, aprieta glúteos arriba 1 s.'},
+ {id:'plancha-rodillas',block:'core',attr:'core',name:'Plancha de rodillas',level:0,own:null,youtube:'_zbs-1fjaog',cue:'Antebrazos en el suelo, línea de rodillas a hombros.'},
+ {id:'plancha',block:'core',attr:'core',name:'Plancha en antebrazos',level:2,own:'videos/plancha-antebrazos.mp4',youtube:'_zbs-1fjaog',cue:'Aprieta glúteos y abdomen. Respira.'},
+ {id:'deadbug',block:'core',attr:'core',name:'Dead bug',level:2,own:null,youtube:null,cue:'Espalda baja pegada al suelo, brazo y pierna contrarios.'},
+ {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,own:null,youtube:null,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
+ {id:'marcha-fuerte',block:'cardio',attr:'cardio',name:'Intervalos de marcha',level:2,own:'videos/cardio-marcha.mp4',youtube:null,cue:'Alterna tramo moderado y cómodo; puedes decir una frase corta.'},
+ {id:'rodillas-altas',block:'cardio',attr:'cardio',name:'Rodillas altas controlado',level:4,own:null,youtube:null,cue:'Joelhos hacia la cadera sin saltar, postura firme.'},
+ {id:'calma',block:'calma',attr:'core',name:'Respiración y estiramiento',level:0,own:null,youtube:null,cue:'Respira lento, estira pecho y cadera sin forzar.'}
+].map(e=>({...e,animeTodo:true}));
+
+const HOW={
+marcha:['De pie, postura alta, brazos libres.','Eleva una rodilla, apoya el pie entero y alterna sin deslizar.','Ritmo firme; respira por la nariz si puedes.','Arrastrar los pies o inclinar el tronco.','Baja el ritmo o la altura de rodilla si pierdes postura.'],
+movilidad:['De pie, pies al ancho de cadera.','Círculos lentos de hombros y cadera, un lado por vez.','Respira lento, 30–45 s sin prisa.','Forzar el rango o girar rápido.','Reduce el círculo si hay molestia.'],
+'flex-pared':['Manos en la pared al pecho, pies atrás, cuerpo en línea.','Dobla codos acercando el pecho y empuja hasta estirar.','Inhala al bajar, exhala al empujar.','Doblar la cadera o encoger hombros.','Acerca los pies a la pared si cuesta.'],
+'flex-rodillas':['Rodillas en el suelo, manos bajo hombros, línea rodillas–cabeza.','Baja el pecho controlado y empuja el suelo.','Inhala abajo, exhala arriba.','Cadera doblada como en cuatro apoyos.','Usa pared si la línea se rompe.'],
+'flex-completa':['Manos bajo hombros, cuerpo recto cabeza–talones.','Baja pecho cerca del suelo y sube estirando brazos.','Inhala al bajar, exhala al subir.','Cadera caída o cuello mirando al frente.','Pasa a rodillas o pared si pierdes la línea.'],
+'remo-mochila':['Cadera atrás, espalda neutra, mochila en ambas manos.','Tira la mochila a la barriga, pausa 1 s y baja lento.','Exhala al tirar, inhala al bajar.','Redondear la espalda o tirar con el cuello.','Quita carga si no pausas arriba.'],
+'remo-mesa':['Bajo una mesa firme, talones en el suelo, cuerpo en línea, agarra el borde.','Tira el pecho al borde y baja controlado.','Exhala al subir, inhala al bajar.','Mesa que se mueve o cadera caída.','Dobla rodillas o usa mochila ligera.'],
+'sent-asistida':['Frente a silla firme, pies al ancho de hombros, mano de apoyo.','Cadera atrás, toca apenas la silla y sube empujando el suelo.','Inhala al bajar, exhala al subir.','Rodillas hacia adentro o talones levantados.','Baja menos si hay dolor de rodilla.'],
+sentadilla:['Pies al ancho de hombros, pecho alto.','Cadera atrás y abajo, rodillas siguen los pies, sube firme.','Inhala abajo, exhala arriba.','Talones levantados o espalda redonda.','Usa silla de apoyo o baja menos.'],
+split:['Un pie adelante, otro atrás, apoyo lateral firme.','Baja vertical controlado y sube; cambia de lado.','Respira continuo, sin aguantar el aire.','Rodilla delantera colapsando hacia adentro.','Acorta el paso o usa más apoyo.'],
+puente:['Boca arriba, rodillas dobladas, pies firmes.','Empuja talones, sube cadera y aprieta glúteos 1 s.','Exhala arriba, inhala al bajar.','Arquear la espalda baja.','Acerca los pies si tira la espalda.'],
+'plancha-rodillas':['Antebrazos en el suelo, rodillas apoyadas, línea rodillas–hombros.','Aprieta abdomen y glúteos, sostén sin moverte.','Respira corto y continuo.','Cadera muy alta o caída.','Sal antes si tiemblas sin control.'],
+plancha:['Antebrazos bajo hombros, cuerpo recto cabeza–talones.','Aprieta glúteos y abdomen, sostén la línea.','Respira continuo; no aguantes el aire.','Cadera caída o mirada al frente.','Pasa a rodillas si la línea se rompe.'],
+deadbug:['Boca arriba, brazos arriba, cadera y rodillas a 90°.','Baja brazo y pierna contrarios sin despegar la espalda baja.','Exhala al extender, inhala al volver.','Espalda baja arqueada.','Dobla más la pierna o mueve solo brazos.'],
+'plancha-lateral':['De lado, codo bajo el hombro, pies apilados o uno adelante.','Sube la cadera y sostén línea recta; ambos lados.','Respira continuo.','Cadera girada hacia el suelo.','Apoya la rodilla inferior.'],
+'marcha-fuerte':['De pie, postura alta, espacio libre.','Alterna tramo moderado y cómodo elevando rodillas.','En el tramo fuerte puedes decir una frase corta.','Deslizar pies o perder postura.','Baja cadencia si no puedes hablar.'],
+'rodillas-altas':['De pie, tronco firme, brazos listos.','Eleva rodillas hacia la cadera alternando, sin saltar.','Ritmo constante, exhala por boca.','Inclinarse atrás o golpear el suelo.','Vuelve a marcha moderada.'],
+calma:['De pie o sentado, hombros sueltos.','Respira lento y estira pecho y cadera suave.','Inhala 4 s, exhala 6 s.','Forzar el estiramiento.','Reduce el rango si tira.']
+};
+const BLOCKS=[['calentamiento','Calentamiento'],['empuje','Empuje'],['tiron','Tirón'],['piernas','Piernas'],['core','Core'],['cardio','Cardio'],['calma','Vuelta a la calma']];
+const FOCUS={entrada:['empuje','tiron','piernas','core'],cardio:['piernas','core'],fuerzaA:['empuje','core'],ligera:['piernas','core'],fuerzaB:['tiron','piernas','core'],circuito:['empuje','tiron','piernas','core']};
+function pickExercise(block,setup,attrRanks,pain){
+ const gear=setup.gear||[];const goal=setup.goal||'consistencia';
+ let pool=LIBRARY.filter(e=>e.block===block&&(!e.gear||gear.includes(e.gear)));
+ if(block==='tiron'&&!pool.length)pool=LIBRARY.filter(e=>e.id==='marcha-fuerte');
+ if(block==='empuje'&&!pool.length)pool=LIBRARY.filter(e=>e.id==='marcha');
+ if(!pool.length)return null;
+ const attr=pool[0].attr;
+ const letter=(attrRanks&&attrRanks[attr])||setup.rank||'D';
+ let target={E:0,D:1,C:2,B:3,A:3,S:4}[letter]??1;
+ if(goal==='movilidad')target=Math.max(0,target-1);
+ if(pain&&pain[block])target=Math.max(0,target-pain[block]);
+ return pool.reduce((best,e)=>Math.abs(e.level-target)<Math.abs(best.level-target)?e:best,pool[0]);
+}
+function sequenceFor(mission,setup,attrRanks,pain,short){
+ const time=+setup.time||20;const focus=FOCUS[mission.id]||FOCUS.circuito;
+ let blocks;
+ if(short)blocks=['calentamiento',focus[0],'core','calma'];
+ else if(time<=10)blocks=['calentamiento',focus[0],'core','calma'];
+ else if(time<=20)blocks=['calentamiento',...focus.slice(0,3),'cardio','calma'];
+ else blocks=['calentamiento','empuje','tiron','piernas','core','cardio','calma'];
+ blocks=[...new Set(blocks)];
+ return blocks.map(block=>{
+  let ex=block==='calentamiento'?LIBRARY.find(e=>e.id==='marcha'):block==='calma'?LIBRARY.find(e=>e.id==='calma'):pickExercise(block,setup,attrRanks,pain);
+  if(block==='core'&&mission.id==='circuito'&&ex&&ex.level>=2&&ex.level<=3&&!(pain&&pain.core))ex=LIBRARY.find(e=>e.id==='deadbug');
+  const letter=(attrRanks&&ex&&attrRanks[ex.attr])||setup.rank||'D';
+  const d=rankDose(letter);const goal=setup.goal||'consistencia';
+  let dose,rest=d.rest;
+  if(block==='calentamiento')dose=(time<=10?'2':'3')+' min · marcha + movilidad de hombros y cadera';
+  else if(block==='calma')dose='2 min · respiración lenta y estiramiento suave';
+  else if(block==='cardio'){const base=goal==='cardio'?8:goal==='consistencia'?5:4;dose='Intervalos '+(time<=20?Math.max(3,base-2):base)+' min: '+d.intervalo;}
+  else if(ex&&ex.attr==='core'){const n=short?1:Math.max(1,2+d.seriesDelta);dose=n+(n===1?' serie':' series')+' · '+(ex.id==='deadbug'?'6–10 por lado, '+d.reserve:d.plancha);}
+  else{const n=short?1:Math.max(1,(goal==='fuerza'?3:2)+d.seriesDelta);dose=n+(n===1?' serie':' series')+' · '+d.reserve+(ex&&ex.id==='remo-mochila'?' · '+d.remo:'');}
+  if(goal==='fuerza')rest='descanso largo: '+rest;
+  if(goal==='movilidad')dose+=' · amplitud cómoda, sin dolor';
+  return{block,blockLabel:(BLOCKS.find(b=>b[0]===block)||[])[1]||block,exercise:ex,rank:letter,dose,rest};
+ }).filter(x=>x.exercise);
+}
+
 const VIDEOS={'flex|En pared':'videos/flexion-pared.mp4','flex|Completa':'videos/flexion-completa.mp4','remo|Con mochila inclinado':'videos/remo-mochila.mp4','plancha|En antebrazos':'videos/plancha-antebrazos.mp4','marcha|Moderada':'videos/cardio-marcha.mp4'};
-const Core={EX,MISSIONS,PLANS,ATTRS,RESCUE,VIDEOS,RANK_DOSE,rankDose,doseFor,shortFor,planFor,availableVariants,missionExercises,suggestedVariant,emptyLog,hasRecord,progress,totals,attrRanksFrom,defaultState,normalizeState,generalLetter,rankLetter};
+const Core={EX,MISSIONS,PLANS,ATTRS,RESCUE,VIDEOS,LIBRARY,BLOCKS,HOW,VIDEO_SOURCE,sequenceFor,pickExercise,RANK_DOSE,rankDose,doseFor,shortFor,planFor,availableVariants,missionExercises,suggestedVariant,emptyLog,hasRecord,progress,totals,attrRanksFrom,defaultState,normalizeState,generalLetter,rankLetter};
 if(typeof module!=='undefined'&&module.exports)module.exports=Core;
 
 /* ===== Interfaz ===== */
@@ -314,12 +432,8 @@ function esc(v){return String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'
 
 function collectDraft(){
  const m=currentMission(),log=missionLog(m.id)[state.mode];
- if(state.mode==='full'){
-  $$('#mission select[data-ex]').forEach(s=>log.variants[s.dataset.ex]=s.value);
-  $$('#mission input[data-res]').forEach(s=>log.results[s.dataset.ex]=s.value);
- }else{
-  const inp=$('#shortResult');if(inp)log.shortResult=inp.value;
- }
+ $$('#mission input[data-res]').forEach(s=>log.results[s.dataset.res]=s.value);
+ const inp=$('#shortResult');if(inp)log.shortResult=inp.value;
  log.feeling=$('#feeling').value;log.confirm=$('#confirmDone').checked;
  const dec=$('#decision .chip.on');log.decision=dec?dec.dataset.v:'';
  persist();return log;
@@ -327,10 +441,12 @@ function collectDraft(){
 function setupNote(){
  const g=state.setup.gear,notes=[];
  notes.push('Tu plan muestra '+state.setup.days+' misiones de entrenamiento. El descanso va aparte y no entra en el marcador.');
- if(!g.includes('pared'))notes.push('Sin pared libre: si tu Rank es E o D, la flexión se cambia por marcha moderada esta semana; desde Rank C verás la flexión completa.');
- if(!g.includes('mochila'))notes.push('Sin mochila: el remo se cambia por intervalos de marcha moderada esta semana.');
+ if(!g.includes('pared'))notes.push('Sin pared libre: el empuje baja a la variante disponible según tu Rank.');
+ if(!g.includes('mesa'))notes.push('Sin mesa firme: el tirón usa mochila.');
+ if(!g.includes('silla'))notes.push('Sin silla firme: piernas usa sentadilla o puente.');
+ if(!g.includes('mochila'))notes.push('Sin mochila: el tirón usa mesa firme o intervalos de marcha.');
  $('#setupNote').textContent=notes.join(' ');
- $('#furnitureWarn').innerHTML='<b>Seguridad:</b> usa una pared libre, sin objetos cerca. Empieza con una mochila ligera, bien cerrada y con la carga sin moverse; mantén la espalda neutra y detente si aparece dolor articular.';
+ $('#furnitureWarn').innerHTML='<b>Seguridad:</b> pared libre, mesa y silla firmes que no se muevan ni se vuelquen (pruébalas empujando antes), mochila bien cerrada con carga sin moverse. Si algo duele, toca «Me duele» y el bloque baja de nivel; dolor articular detiene el bloque.';
 }
 function renderTabs(){
  const plan=planFor(state.setup.days),cur=currentMission();
@@ -346,26 +462,27 @@ function renderMission(){
  const attrRanks=attrRanksFrom(state.rank);
  const rd=rankDose(state.setup.rank);
  let html=`<div class="mission-title">${m.t}</div><div class="mission-meta">${m.meta}</div><div class="level-banner">Nivel aplicado: <b>Rank ${state.setup.rank} · ${rd.label}</b> — variante, series, repeticiones/tiempo y descanso (${rd.rest}) ya están ajustados a este Rank. Cambia el Rank arriba y la dosis cambia en pantalla.</div>`;
- if(state.mode==='short'){
-  html+=`<div class="ex"><b>Versión corta</b><div class="dose">${shortFor(m,state.setup.rank)}</div>
-   <div class="rest">Se guarda por separado: no borra tu misión completa.</div>
-   <input type="text" id="shortResult" placeholder="Tu registro corto: qué hiciste, series o minutos" value="${esc(log.shortResult)}"></div>`;
- }else{
-  html+=`<p class="note" style="margin:0 0 12px">${m.warm}</p>`;
-  html+=missionExercises(m,state.setup.gear,state.setup.rank).map(([k,dose,rest],i)=>{
-   const vs=availableVariants(k,state.setup.gear);
-   const sugg=suggestedVariant(k,state.setup.gear,state.setup.rank,attrRanks);
-   let sel=log.variants[i];
-   if(!sel||!vs.some(v=>v.n===sel))sel=sugg;
-   const letter=state.setup.rank;
-   const vid=VIDEOS[k+'|'+sel];
-   const media=`<video src="${vid}" autoplay muted loop playsinline preload="metadata" aria-label="${EX[k].name} ${sel}"></video>`;
-   return `<div class="ex"><b>${EX[k].name}</b> <span class="dose">· ${dose}</span><div class="rest">Descanso: ${rest}</div>${media}
-    <div class="suggested">Sugerida para tu Rank ${letter}: ${sugg}</div>
-    <select data-ex="${i}">${vs.map(v=>`<option ${v.n===sel?'selected':''}>${v.n}</option>`).join('')}</select>
-    <input type="text" data-res="${i}" placeholder="Tu registro: series × repeticiones o segundos" value="${esc(log.results[i]||'')}"></div>`;
+ const seq=sequenceFor(m,state.setup,attrRanks,state.pain,state.mode==='short');
+  if(state.mode==='short')html+=`<div class="warn-note"><b>Versión corta:</b> ${shortFor(m,state.setup.rank)} Cada ejercicio trae video y explicación, igual que la completa.</div>`;
+  html+=seq.map((item,i)=>{
+   const e=item.exercise;let media='';
+   const yt=e.youtube?`https://www.youtube.com/watch?v=${e.youtube}`:null;
+   if(e.own){
+    media=`<div class="media"><video src="${e.own}" poster="" autoplay muted loop playsinline controls preload="metadata" aria-label="${e.name}" data-anime-todo="${e.id}"></video><a class="media-link" href="${yt||e.own}" target="_blank" rel="noopener">${yt?'Ver referencia en YouTube ↗':'Abrir video en pantalla completa ↗'}</a></div>`;
+   }else if(e.youtube){
+    media=`<div class="media"><button type="button" class="play-facade" data-yt="${e.youtube}" aria-label="Reproducir ${e.name}"><img src="https://i.ytimg.com/vi/${e.youtube}/hqdefault.jpg" alt="Miniatura de ${e.name}" loading="lazy" onerror="this.style.display='none'"><span>▶</span></button><a class="media-link" href="${yt}" target="_blank" rel="noopener">Si el video no carga aquí, ábrelo en YouTube ↗</a></div>`;
+   }else{
+    const q=encodeURIComponent(e.name+' calistenia en casa técnica');
+    media=`<div class="media"><a class="play-facade" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener" aria-label="Buscar demostración de ${e.name}"><span style="position:static;font-size:1rem;padding:42px 12px;text-align:center">▶ Ver demostración<br><small>${e.name}</small></span></a><a class="media-link" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver demostración en YouTube ↗</a></div>`;
+   }
+   const h=HOW[e.id]||[e.cue,e.cue,'Respira continuo.','Perder la postura.','Baja un nivel si duele.'];
+   const how=`<div class="how"><div><b>Inicio</b> ${h[0]}</div><div><b>Movimiento</b> ${h[1]}</div><div><b>Respiración</b> ${h[2]}</div><div><b>Error común</b> ${h[3]}</div><div><b>Baja un nivel si</b> ${h[4]}</div></div>`;
+   return `<div class="block-title">${i+1} · ${item.blockLabel}</div><div class="ex"><b>${e.name}</b> <span class="dose">· ${item.dose}</span><div class="rest">Descanso: ${item.rest}</div>${media}
+    <div class="suggested">Nivel aplicado: Rank ${item.rank} en ${e.attr} · ${e.cue}</div>${how}
+    <input type="text" data-res="${e.id}" placeholder="Tu registro: series × repeticiones o segundos" value="${esc(log.results[e.id]||'')}">
+    <button class="pain-btn" data-pain="${item.block}">Me duele / bajar nivel</button></div>`;
   }).join('');
- }
+  if(state.mode==='short')html+=`<div class="ex"><b>Registro corto</b><input type="text" id="shortResult" placeholder="Qué hiciste en total: minutos o rondas" value="${esc(log.shortResult)}"></div>`;
  $('#mission').innerHTML=html;
  $('#feeling').value=log.feeling||'';
  $('#confirmDone').checked=!!log.confirm;
@@ -375,9 +492,10 @@ function renderMission(){
  $('#savedMsg').textContent=(log.done?'✓ '+(state.mode==='full'?'Misión completa':'Versión corta')+' registrada'+(log.date?' el '+log.date:'')+'. Puedes editarla sin borrar la otra. ':'')
   +(other.done?'La otra versión también está registrada y se conserva.':'');
  $$('#mission select,#mission input').forEach(el=>el.addEventListener('input',collectDraft));
- $$('#mission select').forEach(el=>el.addEventListener('change',()=>{collectDraft();renderMission();}));
+ $$('#mission [data-pain]').forEach(b=>b.onclick=()=>{collectDraft();state.pain[b.dataset.pain]=(state.pain[b.dataset.pain]||0)+1;persist();renderMission();});
+ $$('#mission [data-yt]').forEach(b=>b.onclick=()=>{const id=b.dataset.yt;b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?start=0&end=10&autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0" title="Video de demostración" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;});
 }
-function rankCard(a,data,editable){
+function rankCard(a,data,editable,sideOnly){
  const side=(name,label)=>{
   const d=(data&&data[name])||{};
   const has=d.val!==''&&d.val!=null&&!isNaN(+d.val);
@@ -388,27 +506,86 @@ function rankCard(a,data,editable){
    <label>Resultado (${a.unit})</label><input type="number" min="0" data-r="${a.k}-${name}-val" placeholder="${a.unit}" value="${esc(d.val??'')}">
    <div class="pts">${p==null?'Sin registrar':p+' pts · Rank '+rankLetter(p)}</div></div>`;
  };
- return `<div class="attr-card"><h3>${a.n}</h3><div class="test">${a.test}</div>${side('before','Antes')}${side('after','Después')}
+ const sides=sideOnly?side(sideOnly,sideOnly==='before'?'Evaluación inicial':'Reteste'):side('before','Antes')+side('after','Después');
+ return `<div class="attr-card"><h3>${a.n}</h3><div class="test">${a.test}</div>${sides}
   <div class="next"><b>Próximo paso:</b> ${a.next}</div></div>`;
 }
-function renderRank(){
- $('#rankCards').innerHTML=ATTRS.map(a=>rankCard(a,state.rank[a.k]||{},true)).join('');
- $$('#rankCards [data-r]').forEach(el=>el.onchange=()=>{
+function parseNum(v){const m=String(v||'').replace(',','.').match(/\d+(?:\.\d+)?/g);return m?Math.max(...m.map(Number)):null;}
+function evolutionData(){
+ const byAttr={};ATTRS.forEach(a=>byAttr[a.k]=[]);
+ const sessions=new Set();
+ Object.entries(state.logs||{}).forEach(([mid,modes])=>{
+  ['full','short'].forEach(mode=>{const log=modes&&modes[mode];if(!log)return;
+   const when=log.savedAt||log.date||'';if(log.done)sessions.add(mid+'-'+mode+'-'+when);
+   Object.entries(log.results||{}).forEach(([exId,val])=>{
+    const ex=LIBRARY.find(e=>e.id===exId);const n=parseNum(val);if(!ex||n==null)return;
+    byAttr[ex.attr].push({when:when||'sin fecha',mission:mid,exercise:ex.name,value:n,raw:val});
+   });});
+ });
+ ATTRS.forEach(a=>byAttr[a.k].sort((x,y)=>String(x.when).localeCompare(String(y.when))));
+ return{byAttr,sessions:sessions.size};
+}
+function estimatedPoints(a,entries){
+ if(!entries.length)return null;
+ const best=Math.max(...entries.map(e=>e.value));
+ const variant=a.variants[a.variants.length-1];
+ return{best,points:a.pts(best,variant)};
+}
+function trendText(entries){
+ if(entries.length<2)return 'Registra otra sesión para ver tendencia.';
+ const first=entries[0].value,last=entries[entries.length-1].value;
+ if(last>first)return 'Tendencia: subiendo ↑ ('+first+' → '+last+').';
+ if(last<first)return 'Tendencia: bajó en el último registro ('+first+' → '+last+'); revisa descanso y técnica.';
+ return 'Tendencia: estable ('+last+'). Suma una repetición o 5 s cuando salga limpio.';
+}
+function renderEvolution(){
+ const ev=evolutionData();const t=totals(state.rank);
+ let totalEst=0,covered=0;
+ const cards=ATTRS.map(a=>{
+  const entries=ev.byAttr[a.k];const est=estimatedPoints(a,entries);
+  const init=state.rank[a.k]&&state.rank[a.k].before;
+  const initPts=init&&init.val!==''&&init.val!=null?a.pts(+init.val,init.variant||a.variants[1]):null;
+  if(est){totalEst+=est.points;covered++;}
+  const bars=entries.slice(-8).map(e=>`<i title="${esc(e.when)} · ${e.value}" style="height:${Math.max(12,Math.min(64,e.value))}px"></i>`).join('')||'<span class="note">Aún sin registros de misión en este atributo.</span>';
+  return `<div class="attr-card"><h3>${a.n} ${est?'· Rank estimado '+rankLetter(est.points):''}</h3>
+   <div class="timeline">${bars}</div>
+   <div class="evo-grid"><div><b>${entries.length}</b>registros</div><div><b>${est?est.best+' '+a.unit:'—'}</b>mejor resultado</div>
+   <div><b>${est?est.points+' pts':'—'}</b>puntos estimados</div><div><b>${initPts==null?'—':initPts+' pts'}</b>punto de partida</div></div>
+   <p class="note">${trendText(entries)}</p>
+   <div class="next"><b>Próximo paso:</b> ${a.next}</div></div>`;
+ }).join('');
+ $('#evolution').innerHTML=`<div class="level-banner">Sesiones registradas: <b>${ev.sessions}</b>${covered?' · Total estimado por misiones: <b>'+totalEst+'/100</b> en '+covered+'/5 atributos':' · Completa una misión y tu evolución aparece aquí sola.'}${t.beforeComplete?' · Evaluación inicial: <b>'+t.tb+'/100 · Rank '+generalLetter(t.tb)+'</b>':''}</div>`+cards;
+ const start=state.rankStart?new Date(state.rankStart):null;
+ const days=start?Math.floor((Date.now()-start)/86400000):null;
+ $('#retestNote').textContent=days==null?'Haz primero tu evaluación inicial. El reteste guiado se sugiere al día 7 y al día 30, con la misma variante.':
+  'Vas en el día '+days+' desde tu evaluación inicial. '+(days>=30?'Ya puedes hacer el reteste de 30 días.':days>=7?'Ya puedes hacer el reteste de 7 días.':'El primer reteste se sugiere al día 7; no necesitas medirte cada día.');
+}
+function bindRankInputs(scope){
+ $$(scope+' [data-r]').forEach(el=>el.onchange=()=>{
   const[k,side,field]=el.dataset.r.split('-');
   state.rank[k]=state.rank[k]||{};state.rank[k][side]=state.rank[k][side]||{};
-  state.rank[k][side][field]=el.value;persist();renderRank();renderMission();});
+  state.rank[k][side][field]=el.value;
+  if(side==='before'&&!state.rankStart&&sideComplete(state.rank,'before'))state.rankStart=new Date().toISOString();
+  persist();renderRank();renderMission();});
+}
+function renderRank(){
+ $('#rankCards').innerHTML=ATTRS.map(a=>rankCard(a,state.rank[a.k]||{},true,'before')).join('');
+ $('#retestCards').innerHTML=ATTRS.map(a=>rankCard(a,state.rank[a.k]||{},true,'after')).join('');
+ bindRankInputs('#rankCards');bindRankInputs('#retestCards');
  const t=totals(state.rank);let msg='';
- if(t.beforeComplete)msg+='Antes: <b>'+t.tb+'/100 · Rank '+generalLetter(t.tb)+'</b>. ';
- else msg+='Completa los 5 atributos de «antes» para ver tu Rank general y orientar las variantes sugeridas. ';
- if(t.afterComplete)msg+='Después: <b>'+t.ta+'/100 · Rank '+generalLetter(t.ta)+'</b>. ';
- if(t.comparable)msg+='Diferencia comparable: <b>'+(t.diff>=0?'+':'')+t.diff+' puntos</b>.';
- else if(t.afterComplete||t.mismatched.length)msg+='<b>No calculo la diferencia todavía:</b> '+(t.mismatched.length?'cambiaste la variante en '+t.mismatched.join(', ')+'; repite con la misma variante para comparar.':'falta completar ambos lados con la misma variante.');
+ if(t.beforeComplete)msg+='Punto de partida: <b>'+t.tb+'/100 · Rank '+generalLetter(t.tb)+'</b>. ';
+ else msg+='Completa los 5 atributos una vez para fijar tu punto de partida y orientar variantes.';
+ if(t.comparable)msg+='Reteste comparable: <b>'+(t.diff>=0?'+':'')+t.diff+' puntos</b>.';
+ else if(t.afterComplete||t.mismatched.length)msg+=' <b>Reteste no comparable todavía:</b> usa la misma variante en los 5 atributos.';
  $('#rankTotals').innerHTML=msg;
+ renderEvolution();
 }
 function render(){
  $$('#daysPerWeek .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v===state.setup.days));
  $$('#rankPick .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===state.setup.rank));
  $$('#gear .chip').forEach(c=>c.classList.toggle('on',state.setup.gear.includes(c.dataset.v)));
+ $$('#timePick .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v===+state.setup.time));
+ $$('#goalPick .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===state.setup.goal));
  $('#modeFull').classList.toggle('on',state.mode==='full');
  $('#modeShort').classList.toggle('on',state.mode==='short');
  setupNote();renderTabs();renderMission();renderRank();
@@ -419,6 +596,8 @@ $$('#daysPerWeek .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.da
 $$('#rankPick .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.rank=c.dataset.v;Object.values(state.logs).forEach(l=>{l.full.variants={};});persist();render();});
 $$('#gear .chip').forEach(c=>c.onclick=()=>{collectDraft();const v=c.dataset.v;
  state.setup.gear=state.setup.gear.includes(v)?state.setup.gear.filter(x=>x!==v):[...state.setup.gear,v];persist();render();});
+$$('#timePick .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.time=+c.dataset.v;persist();render();});
+$$('#goalPick .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.goal=c.dataset.v;persist();render();});
 $('#modeFull').onclick=()=>{collectDraft();state.mode='full';persist();render();};
 $('#modeShort').onclick=()=>{collectDraft();state.mode='short';persist();render();};
 $$('#decision .chip').forEach(c=>c.onclick=()=>{$$('#decision .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');collectDraft();});
@@ -430,7 +609,7 @@ $('#saveMission').onclick=()=>{
   $('#saveError').textContent='Todavía no hay registro: escribe al menos un resultado, cómo se sintió, una decisión, o marca «Hice la misión aunque no registré números». No marqué nada como cumplido.';
   return;
  }
- log.done=true;log.date=new Date().toLocaleDateString('es');persist();
+ log.done=true;log.date=new Date().toLocaleDateString('es');log.savedAt=new Date().toISOString();persist();
  const plan=planFor(state.setup.days),idx=plan.findIndex(m=>m.id===state.currentId);
  const next=plan.slice(idx+1).find(m=>{const l=state.logs[m.id];return !(l&&(l.full.done||l.short.done));});
  if(next)state.currentId=next.id;
@@ -454,6 +633,8 @@ const EXAMPLE={empuje:{before:{variant:'Completa',val:7},after:{variant:'Complet
  core:{before:{variant:'En antebrazos',val:25},after:{variant:'En antebrazos',val:40}},
  cardio:{before:{variant:'Moderada',val:10},after:{variant:'Moderada',val:12}}};
 $('#exampleCards').innerHTML=ATTRS.map(a=>rankCard(a,EXAMPLE[a.k],false)).join('');
+$('#initialBtn').onclick=()=>$('#initialBox').classList.toggle('hidden');
+$('#retestBtn').onclick=()=>$('#retestBox').classList.toggle('hidden');
 $('#exampleBtn').onclick=()=>$('#exampleBox').classList.toggle('hidden');
 $('#exportBtn').onclick=()=>{
  collectDraft();const text=JSON.stringify(state,null,2);$('#backupText').value=text;
