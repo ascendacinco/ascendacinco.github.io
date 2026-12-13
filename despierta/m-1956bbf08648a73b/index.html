@@ -29,6 +29,8 @@ textarea{min-height:56px;resize:vertical}
 .ex b{font-size:1rem}.ex .dose{color:var(--cyan);font-weight:700;font-size:.92rem}
 .ex .rest{color:var(--muted);font-size:.85rem}.ex select,.ex input{margin-top:8px;padding:9px}
 .suggested{color:var(--gold);font-size:.82rem;margin-top:6px}
+.level-banner{border:1px solid rgba(255,211,77,.55);background:rgba(255,211,77,.09);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:0 0 12px}
+.level-banner b{color:var(--gold)}
 .btn{display:block;width:100%;background:var(--cyan);color:#03222b;font-weight:800;font-size:1.02rem;border:none;border-radius:12px;padding:15px;cursor:pointer;margin-top:12px}
 .btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
 .btn.warn{background:rgba(255,211,77,.12);color:var(--gold);border:2px solid var(--gold);font-size:1.08rem}
@@ -67,7 +69,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 <button class="chip" data-v="3">3 días</button><button class="chip" data-v="4">4 días</button>
 <button class="chip" data-v="5">5 días</button><button class="chip" data-v="6">6 días</button>
 </div>
-<label>Tu Rank actual (orienta la variante sugerida)</label>
+<label>Tu Rank actual (cambia variante, series, repeticiones/tiempo y descanso)</label>
 <div class="chips" id="rankPick">
 <button class="chip" data-v="E">E</button><button class="chip" data-v="D">D</button><button class="chip" data-v="C">C</button>
 <button class="chip" data-v="B">B</button><button class="chip" data-v="A">A</button><button class="chip" data-v="S">S</button>
@@ -164,22 +166,22 @@ const EX={
 };
 const MISSIONS={
  entrada:{id:'entrada',type:'training',label:'Entrada',t:'Misión de entrada',meta:'15–20 min · Conoce los movimientos y termina con ganas de volver',warm:'Calienta 2 min con marcha moderada a ritmo cómodo y 6 flexiones en pared lentas. Si no marcaste pared, empieza solo con la marcha.',
-  ex:[['flex','2 series · deja 3 repeticiones en reserva','60–90 s entre series'],['remo','2 series · mochila ligera, deja 3 en reserva','60–90 s entre series'],['plancha','2 series · 10–25 segundos','60 s entre series'],['marcha','2 minutos a ritmo moderado','ritmo en que puedes decir una frase corta']],
+  ex:[['flex',2,'reps'],['remo',2,'reps'],['plancha',2,'plancha'],['marcha',2,'marchaMin']],
   short:'5 min: 1 serie suave de flexión, 20–30 s de plancha en antebrazos y 2 min de marcha moderada + registro.'},
  cardio:{id:'cardio',type:'training',label:'Cardio',t:'Cardio moderado',meta:'10–15 min · Piernas y motor sin saltos',warm:'Empieza 1 min a ritmo cómodo y sube de a poco.',
-  ex:[['marcha','Intervalos 8–12 min: 1 min moderado + 1 min cómodo','puedes decir una frase corta en el minuto moderado'],['plancha','2 series · 10–25 segundos','60 s entre series']],
+  ex:[['marcha',10,'intervalos'],['plancha',2,'plancha']],
   short:'5 min de marcha moderada, con el último minuto cómodo + registro.'},
  fuerzaA:{id:'fuerzaA',type:'training',label:'Fuerza A',t:'Fuerza A — Empuje + Core',meta:'15–25 min · Técnica limpia, 3 repeticiones en reserva',warm:'Calienta 2 min con marcha moderada y una serie suave de flexión en pared. Si no marcaste pared, calienta solo con marcha.',
-  ex:[['flex','3 series · deja 3 en reserva','60–90 s entre series'],['plancha','3 series · 15–40 segundos','60 s entre series']],
+  ex:[['flex',3,'reps'],['plancha',3,'plancha']],
   short:'1 serie de flexión y 1 de plancha en antebrazos, con técnica limpia + registro.'},
  ligera:{id:'ligera',type:'training',label:'Ligera',t:'Sesión ligera',meta:'12–18 min · Movimiento moderado para sostener el ritmo',warm:'Empieza a ritmo cómodo y sube solo si te sientes bien.',
-  ex:[['marcha','10–15 min a ritmo moderado','puedes decir una frase corta'],['plancha','2 series · 10–25 segundos','60 s entre series']],
+  ex:[['marcha',12,'marchaMin'],['plancha',2,'plancha']],
   short:'5 min de marcha moderada. Eso mantiene viva la cadena.'},
  fuerzaB:{id:'fuerzaB',type:'training',label:'Fuerza B',t:'Fuerza B — Tirón + Piernas/Cardio',meta:'18–28 min · Mochila ligera al empezar, 3 repeticiones en reserva',warm:'Calienta 2 min con marcha moderada. Revisa que la mochila cierre bien y que la carga no se mueva.',
-  ex:[['remo','3 series · deja 3 en reserva','60–90 s entre series'],['marcha','Intervalos 6–10 min: 1 min moderado + 1 min cómodo','puedes decir una frase corta en el minuto moderado'],['plancha','2 series · 15–30 segundos','60 s entre series']],
+  ex:[['remo',3,'reps'],['marcha',8,'intervalos'],['plancha',2,'plancha']],
   short:'1 serie de remo con mochila ligera y 3 min de marcha moderada + registro.'},
  circuito:{id:'circuito',type:'training',label:'Circuito',t:'Circuito corto',meta:'15–25 min · Dos rondas con técnica limpia',warm:'Calienta 2 min con marcha moderada a ritmo cómodo.',
-  ex:[['flex','2 rondas · deja 3 repeticiones en reserva','descansa lo que necesites'],['remo','2 rondas · mochila ligera, deja 3 en reserva','descansa lo que necesites'],['plancha','2 rondas · 15–30 segundos','descansa lo que necesites'],['marcha','1 minuto moderado por ronda','60–90 s entre rondas']],
+  ex:[['flex',2,'rondas'],['remo',2,'rondas'],['plancha',2,'rondasPlancha'],['marcha',1,'rondasMarcha']],
   short:'1 ronda suave de flexión, remo con mochila, plancha y 1 min de marcha + registro.'}
 };
 const PLANS={3:['fuerzaA','fuerzaB','circuito'],4:['fuerzaA','cardio','fuerzaB','circuito'],
@@ -203,6 +205,28 @@ const ATTRS=[
 const rankLetter=p=>p<=3?'E':p<=7?'D':p<=11?'C':p<=14?'B':p<=17?'A':'S';
 const generalLetter=t=>t<=19?'E':t<=39?'D':t<=59?'C':t<=74?'B':t<=89?'A':'S';
 const RANK_LEVEL={E:0,D:0,C:3,B:3,A:3,S:3};
+const RANK_DOSE={
+ E:{label:'base segura',seriesDelta:-1,reserve:'deja 4 repeticiones en reserva',rest:'90–120 s entre series',plancha:'8–20 segundos',remo:'mochila muy ligera',marcha:'ritmo cómodo',intervalo:'30 s moderado + 90 s cómodo',short:'1 serie muy suave de cada ejercicio, sin llegar cerca del fallo'},
+ D:{label:'construcción',seriesDelta:0,reserve:'deja 3 repeticiones en reserva',rest:'75–90 s entre series',plancha:'12–30 segundos',remo:'mochila ligera',marcha:'ritmo moderado cómodo',intervalo:'45 s moderado + 75 s cómodo',short:'1 serie suave de cada ejercicio con técnica limpia'},
+ C:{label:'intermedio',seriesDelta:0,reserve:'deja 3 repeticiones en reserva',rest:'60–90 s entre series',plancha:'15–40 segundos',remo:'mochila con carga moderada',marcha:'ritmo moderado',intervalo:'1 min moderado + 1 min cómodo',short:'1 serie de cada ejercicio dejando 3 en reserva'},
+ B:{label:'avanzado en construcción',seriesDelta:1,reserve:'deja 2 repeticiones en reserva',rest:'45–75 s entre series',plancha:'30–55 segundos',remo:'mochila cargada, pausa 1 s arriba',marcha:'ritmo moderado firme',intervalo:'90 s moderado + 60 s cómodo',short:'2 series cortas de cada ejercicio dejando 2 en reserva'},
+ A:{label:'avanzado',seriesDelta:1,reserve:'deja 1–2 repeticiones en reserva',rest:'45–60 s entre series',plancha:'40–70 segundos',remo:'mochila cargada, bajada lenta en 3 s',marcha:'ritmo moderado fuerte sin perder postura',intervalo:'2 min moderado + 60 s cómodo',short:'2 series de cada ejercicio dejando 1–2 en reserva'},
+ S:{label:'élite de la semana',seriesDelta:2,reserve:'deja 1 repetición en reserva, nunca al fallo',rest:'30–45 s entre series',plancha:'55–90 segundos',remo:'mochila cargada, pausa 1 s y bajada lenta',marcha:'ritmo moderado fuerte controlado',intervalo:'2 min moderado + 45 s cómodo',short:'2 series exigentes de cada ejercicio dejando 1 en reserva'}
+};
+function rankDose(rank){return RANK_DOSE[rank]||RANK_DOSE.D;}
+function doseFor(key,base,kind,rank){
+ const d=rankDose(rank);
+ const series=Math.max(1,Math.min(5,base+d.seriesDelta));
+ if(kind==='plancha')return[series+' series · '+d.plancha,d.rest];
+ if(kind==='rondasPlancha')return[series+' rondas · '+d.plancha,'descansa lo que necesites, mínimo '+d.rest.split(' entre')[0]];
+ if(kind==='marchaMin'){const min=Math.max(2,base+(rank==='E'?-4:rank==='D'?-2:rank==='B'?2:rank==='A'?4:rank==='S'?6:0));return[min+' minutos a '+d.marcha,'puedes decir una frase corta'];}
+ if(kind==='intervalos'){const min=Math.max(6,base+(rank==='E'?-4:rank==='D'?-2:rank==='B'?2:rank==='A'?4:rank==='S'?6:0));return['Intervalos '+min+' min: '+d.intervalo,'puedes decir una frase corta en el tramo moderado'];}
+ if(kind==='rondasMarcha')return[series+' minuto(s) moderado(s), 1 por ronda',d.rest.replace('entre series','entre rondas')];
+ const extra=key==='remo'?' · '+d.remo:'';
+ if(kind==='rondas')return[series+' rondas · '+d.reserve+extra,'descansa lo que necesites, mínimo '+d.rest.split(' entre')[0]];
+ return[series+' series · '+d.reserve+extra,d.rest];
+}
+function shortFor(mission,rank){return 'Nivel Rank '+rank+': '+rankDose(rank).short+'. Base: '+mission.short;}
 function planFor(days){return (PLANS[days]||PLANS[4]).map(id=>MISSIONS[id]);}
 function availableVariants(key,gear){
  const g=gear||[];
@@ -210,16 +234,17 @@ function availableVariants(key,gear){
  return vs.length?vs:[EX[key].variants[EX[key].variants.length-1]];
 }
 function missionExercises(mission,gear,rank){
- const g=gear||[];
- return mission.ex.map(([k,dose,rest])=>{
-  if(k==='remo'&&!g.includes('mochila'))return['marcha','Intervalos 6–10 min: 1 min moderado + 1 min cómodo','puedes decir una frase corta en el minuto moderado'];
-  if(k==='flex'&&!g.includes('pared')&&['E','D'].includes(rank||'D'))return['marcha','2 minutos a ritmo moderado','puedes decir una frase corta'];
+ const g=gear||[];const r=rank||'D';
+ return mission.ex.map(([k,base,kind])=>{
+  const[dose,rest]=doseFor(k,base,kind,r);
+  if(k==='remo'&&!g.includes('mochila'))return['marcha',...doseFor('marcha',8,'intervalos',r)];
+  if(k==='flex'&&!g.includes('pared')&&['E','D'].includes(r))return['marcha',...doseFor('marcha',2,'marchaMin',r)];
   return[k,dose,rest];
  });
 }
 function suggestedVariant(key,gear,rank,attrRanks){
  const vs=availableVariants(key,gear);
- const letter=(attrRanks&&attrRanks[EX[key].attr])||rank||'D';
+ const letter=rank||'D';
  const target=RANK_LEVEL[letter]??1;
  return vs.reduce((best,v)=>Math.abs(v.level-target)<Math.abs(best.level-target)?v:best,vs[0]).n;
 }
@@ -262,7 +287,7 @@ function normalizeState(s){
  return out;
 }
 const VIDEOS={'flex|En pared':'videos/flexion-pared.mp4','flex|Completa':'videos/flexion-completa.mp4','remo|Con mochila inclinado':'videos/remo-mochila.mp4','plancha|En antebrazos':'videos/plancha-antebrazos.mp4','marcha|Moderada':'videos/cardio-marcha.mp4'};
-const Core={EX,MISSIONS,PLANS,ATTRS,RESCUE,VIDEOS,planFor,availableVariants,missionExercises,suggestedVariant,emptyLog,hasRecord,progress,totals,attrRanksFrom,defaultState,normalizeState,generalLetter,rankLetter};
+const Core={EX,MISSIONS,PLANS,ATTRS,RESCUE,VIDEOS,RANK_DOSE,rankDose,doseFor,shortFor,planFor,availableVariants,missionExercises,suggestedVariant,emptyLog,hasRecord,progress,totals,attrRanksFrom,defaultState,normalizeState,generalLetter,rankLetter};
 if(typeof module!=='undefined'&&module.exports)module.exports=Core;
 
 /* ===== Interfaz ===== */
@@ -319,9 +344,10 @@ function renderTabs(){
 function renderMission(){
  const m=currentMission(),log=missionLog(m.id)[state.mode];
  const attrRanks=attrRanksFrom(state.rank);
- let html=`<div class="mission-title">${m.t}</div><div class="mission-meta">${m.meta}</div>`;
+ const rd=rankDose(state.setup.rank);
+ let html=`<div class="mission-title">${m.t}</div><div class="mission-meta">${m.meta}</div><div class="level-banner">Nivel aplicado: <b>Rank ${state.setup.rank} · ${rd.label}</b> — variante, series, repeticiones/tiempo y descanso (${rd.rest}) ya están ajustados a este Rank. Cambia el Rank arriba y la dosis cambia en pantalla.</div>`;
  if(state.mode==='short'){
-  html+=`<div class="ex"><b>Versión corta</b><div class="dose">${m.short}</div>
+  html+=`<div class="ex"><b>Versión corta</b><div class="dose">${shortFor(m,state.setup.rank)}</div>
    <div class="rest">Se guarda por separado: no borra tu misión completa.</div>
    <input type="text" id="shortResult" placeholder="Tu registro corto: qué hiciste, series o minutos" value="${esc(log.shortResult)}"></div>`;
  }else{
@@ -331,7 +357,7 @@ function renderMission(){
    const sugg=suggestedVariant(k,state.setup.gear,state.setup.rank,attrRanks);
    let sel=log.variants[i];
    if(!sel||!vs.some(v=>v.n===sel))sel=sugg;
-   const letter=(attrRanks&&attrRanks[EX[k].attr])||state.setup.rank;
+   const letter=state.setup.rank;
    const vid=VIDEOS[k+'|'+sel];
    const media=`<video src="${vid}" autoplay muted loop playsinline preload="metadata" aria-label="${EX[k].name} ${sel}"></video>`;
    return `<div class="ex"><b>${EX[k].name}</b> <span class="dose">· ${dose}</span><div class="rest">Descanso: ${rest}</div>${media}
@@ -390,7 +416,7 @@ function render(){
  $('#restMsg').textContent=state.rest[today]?'✓ Descanso registrado hoy. No suma al marcador de entrenamiento.':'';
 }
 $$('#daysPerWeek .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.days=+c.dataset.v;currentMission();persist();render();});
-$$('#rankPick .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.rank=c.dataset.v;persist();render();});
+$$('#rankPick .chip').forEach(c=>c.onclick=()=>{collectDraft();state.setup.rank=c.dataset.v;Object.values(state.logs).forEach(l=>{l.full.variants={};});persist();render();});
 $$('#gear .chip').forEach(c=>c.onclick=()=>{collectDraft();const v=c.dataset.v;
  state.setup.gear=state.setup.gear.includes(v)?state.setup.gear.filter(x=>x!==v):[...state.setup.gear,v];persist();render();});
 $('#modeFull').onclick=()=>{collectDraft();state.mode='full';persist();render();};
