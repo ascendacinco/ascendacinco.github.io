@@ -211,21 +211,20 @@ const MISSIONS={
  cardio:{id:'cardio',type:'training',label:'Cardio',t:'Cardio moderado',meta:'10–15 min · Piernas y motor sin saltos',warm:'Empieza 1 min a ritmo cómodo y sube de a poco.',
   ex:[['marcha',10,'intervalos'],['plancha',2,'plancha']],
   short:'5 min de marcha moderada, con el último minuto cómodo + registro.'},
- fuerzaA:{id:'fuerzaA',type:'training',label:'Fuerza A',t:'Fuerza A — Empuje + Core',meta:'15–25 min · Técnica limpia, 3 repeticiones en reserva',warm:'Calienta 2 min con marcha moderada y una serie suave de flexión en pared. Si no marcaste pared, calienta solo con marcha.',
+ fuerzaA:{id:'fuerzaA',type:'training',label:'A',t:'Entrenamiento A — Empuje + Piernas + Core + Cardio',meta:'ABC · Empuje principal, core anti-extensión y cardio distribuido',warm:'Calienta 2 min con marcha moderada y una serie suave de flexión en pared. Si no marcaste pared, calienta solo con marcha.',
   ex:[['flex',3,'reps'],['plancha',3,'plancha']],
   short:'1 serie de flexión y 1 de plancha en antebrazos, con técnica limpia + registro.'},
  ligera:{id:'ligera',type:'training',label:'Ligera',t:'Sesión ligera',meta:'12–18 min · Movimiento moderado para sostener el ritmo',warm:'Empieza a ritmo cómodo y sube solo si te sientes bien.',
   ex:[['marcha',12,'marchaMin'],['plancha',2,'plancha']],
   short:'5 min de marcha moderada. Eso mantiene viva la cadena.'},
- fuerzaB:{id:'fuerzaB',type:'training',label:'Fuerza B',t:'Fuerza B — Tirón + Piernas/Cardio',meta:'18–28 min · Mochila ligera al empezar, 3 repeticiones en reserva',warm:'Calienta 2 min con marcha moderada. Revisa que la mochila cierre bien y que la carga no se mueva.',
+ fuerzaB:{id:'fuerzaB',type:'training',label:'B',t:'Entrenamiento B — Tirón + Piernas + Core + Cardio',meta:'ABC · Tirón principal, core lateral y cardio distribuido',warm:'Calienta 2 min con marcha moderada. Revisa que la mochila cierre bien y que la carga no se mueva.',
   ex:[['remo',3,'reps'],['marcha',8,'intervalos'],['plancha',2,'plancha']],
   short:'1 serie de remo con mochila ligera y 3 min de marcha moderada + registro.'},
- circuito:{id:'circuito',type:'training',label:'Circuito',t:'Circuito corto',meta:'15–25 min · Dos rondas con técnica limpia',warm:'Calienta 2 min con marcha moderada a ritmo cómodo.',
+ circuito:{id:'circuito',type:'training',label:'C',t:'Entrenamiento C — Piernas + Empuje/Tirón + Core + Cardio',meta:'ABC · Piernas principal, core y cardio distribuido',warm:'Calienta 2 min con marcha moderada a ritmo cómodo.',
   ex:[['flex',2,'rondas'],['remo',2,'rondas'],['plancha',2,'rondasPlancha'],['marcha',1,'rondasMarcha']],
   short:'1 ronda suave de flexión, remo con mochila, plancha y 1 min de marcha + registro.'}
 };
-const PLANS={3:['fuerzaA','fuerzaB','circuito'],4:['fuerzaA','cardio','fuerzaB','circuito'],
- 5:['entrada','fuerzaA','cardio','fuerzaB','circuito'],6:['entrada','cardio','fuerzaA','ligera','fuerzaB','circuito']};
+const PLANS={3:['fuerzaA','fuerzaB','circuito'],4:['fuerzaA','fuerzaB','circuito','fuerzaA'],5:['fuerzaA','fuerzaB','circuito','fuerzaA','fuerzaB'],6:['fuerzaA','fuerzaB','circuito','fuerzaA','fuerzaB','circuito']};
 const RESCUE=[
  ['Volver a aparecer','Marcha moderada 5 min + 1 serie de 6–10 flexiones en pared y 10–20 s de plancha en antebrazos. Mínima: marcha 5 min.'],
  ['Empuje y Core','2–3 series: flexión en tu variante dejando 3 en reserva y plancha en antebrazos 15–30 s. Mínima: 1 serie de cada uno.'],
@@ -335,23 +334,14 @@ function normalizeState(s){
    de terceros en producto pago (politica de YouTube). */
 const VIDEO_SOURCE='youtube-prototype';
 const LIBRARY=[
- {id:'marcha',block:'calentamiento',attr:'cardio',name:'Marcha moderada',level:0,own:'videos/cardio-marcha.mp4',youtube:'Ac8M_Osjy6s',ytDur:11,cue:'Ritmo cómodo, pie entero en el suelo, sin deslizar.'},
- {id:'movilidad',block:'calentamiento',attr:'core',name:'Círculos de brazos y movilidad',level:0,own:null,youtube:'hne3nHGXPRM',ytDur:14,cue:'Círculos lentos de hombros y cadera, amplitud cómoda, sin dolor.'},
- {id:'flex-pared',block:'empuje',attr:'empuje',name:'Flexión inclinada en superficie firme',level:0,gear:'pared',own:'videos/flexion-pared.mp4',youtube:'NnfAYkBRDPY',ytDur:9,cue:'Cuerpo en línea, pecho hacia la pared, empuja el suelo.'},
- {id:'flex-rodillas',block:'empuje',attr:'empuje',name:'Flexión de rodillas',level:1,own:null,youtube:'kqK74UFNKsY',ytDur:12,cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
- {id:'flex-completa',block:'empuje',attr:'empuje',name:'Flexión completa',level:3,own:'videos/flexion-completa.mp4',youtube:'WDIpL0pjun0',ytDur:14,cue:'Cuerpo en línea, pecho baja, empuja el suelo.'},
- {id:'remo-mochila',block:'tiron',attr:'tiron',name:'Remo con mochila',level:1,gear:'mochila',own:'videos/remo-mochila.mp4',youtube:'7J2o1OqNf5c',ytDur:14,cue:'Espalda neutra, lleva la mochila a la barriga, pausa arriba.'},
- {id:'remo-mesa',block:'tiron',attr:'tiron',name:'Remo en mesa firme',level:2,gear:'mesa',own:null,youtube:'EIFEKZe4Wm8',ytDur:9,cue:'Mesa que no se mueva ni se vuelque; pecho al borde, cuerpo en línea.'},
- {id:'sent-asistida',block:'piernas',attr:'piernas',name:'Sentadilla asistida',level:0,gear:'silla',own:null,youtube:'7Ke7_DkDCS8',ytDur:13,cue:'Cadera hacia atrás, pies enteros, toca apenas la silla y sube.'},
- {id:'sentadilla',block:'piernas',attr:'piernas',name:'Sentadilla',level:2,own:null,youtube:'0EpP3pYUYTk',ytDur:11,cue:'Cadera hacia atrás, rodillas siguen los pies, sube empujando el suelo.'},
- {id:'split',block:'piernas',attr:'piernas',name:'Sentadilla dividida asistida',level:3,gear:'silla',own:null,youtube:'0jjr1o_yexQ',ytDur:11,cue:'Un pie adelante, baja controlado apoyándote, cambia de lado.'},
- {id:'puente',block:'piernas',attr:'piernas',name:'Puente de glúteos',level:1,own:null,youtube:'3nQeWv5Tx1A',ytDur:12,cue:'Empuja con los talones, aprieta glúteos arriba 1 s.'},
- {id:'plancha',block:'core',attr:'core',name:'Plancha en antebrazos',level:2,own:'videos/plancha-antebrazos.mp4',youtube:'EPiXN2bkLoQ',ytDur:15,cue:'Aprieta glúteos y abdomen. Respira.'},
- {id:'deadbug',block:'core',attr:'core',name:'Dead bug',level:2,own:null,youtube:'jbWmbhElf3Q',ytDur:15,cue:'Espalda baja pegada al suelo, brazo y pierna contrarios.'},
- {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,own:null,youtube:'_R389Jk0tIo',ytDur:15,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
- {id:'marcha-fuerte',block:'cardio',attr:'cardio',name:'Intervalos de marcha',level:2,own:'videos/cardio-marcha.mp4',youtube:'Ac8M_Osjy6s',ytDur:11,cue:'Alterna tramo moderado y cómodo; puedes decir una frase corta.'},
- {id:'rodillas-altas',block:'cardio',attr:'cardio',name:'Rodillas altas controlado',level:4,own:null,youtube:'-aQbL65YHR0',ytDur:8,cue:'Rodillas hacia la cadera sin saltar, postura firme.'},
- {id:'calma',block:'calma',attr:'core',name:'Respiración y gato-vaca',level:0,own:null,youtube:'FLQDiUccsko',ytDur:11,cue:'Respira lento, estira pecho y cadera sin forzar.'}
+ {id:'marcha',block:'cardio',attr:'cardio',name:'Marcha moderada',level:0,youtube:'HKsUCwL1KjM',ytDur:10,cue:'Pie entero en el suelo, sin deslizar.'},
+ {id:'flex-rodillas',block:'principal',attr:'empuje',name:'Flexión de rodillas progresiva',level:1,youtube:'Iy9wkZS-gGI',ytDur:6,cue:'Línea recta de rodillas a hombros, sin doblar la cadera.'},
+ {id:'remo-mesa',block:'principal',attr:'tiron',name:'Remo invertido bajo mesa o barra firme',level:2,gear:'mesa',youtube:'vZy_Eu_Z0WA',ytDur:10,cue:'Superficie que no se mueva; pecho al borde, cuerpo en línea.'},
+ {id:'sentadilla',block:'principal',attr:'piernas',name:'Sentadilla con peso corporal',level:2,youtube:'M7tk0F1MkBE',ytDur:4,cue:'Rodillas siguen los pies, pies enteros en el suelo.'},
+ {id:'split',block:'accesorio',attr:'piernas',name:'Sentadilla dividida',level:3,youtube:'YuLqw3kHPaw',ytDur:9,cue:'Baja vertical controlado y cambia de lado.'},
+ {id:'deadbug',block:'core',attr:'core',name:'Dead bug',level:2,youtube:'uCV4qzKwyA4',ytDur:10,cue:'Espalda baja pegada al suelo, brazo y pierna contrarios.'},
+ {id:'plancha-lateral',block:'core',attr:'core',name:'Plancha lateral',level:3,youtube:'BtM0a9x1F5o',ytDur:10,cue:'Codo bajo el hombro, cadera arriba, ambos lados.'},
+ {id:'estiramiento-cadera',block:'estiramiento',attr:'core',name:'Estiramiento de cadera en posición dividida',level:0,youtube:'YuLqw3kHPaw',ytDur:9,cue:'Posición dividida suave, respira y cambia de lado sin forzar.'}
 ].map(e=>({...e,animeTodo:true}));
 
 const HOW={
@@ -372,46 +362,47 @@ deadbug:['Boca arriba, brazos arriba, cadera y rodillas a 90°.','Baja brazo y p
 'plancha-lateral':['De lado, codo bajo el hombro, pies apilados o uno adelante.','Sube la cadera y sostén línea recta; ambos lados.','Respira continuo.','Cadera girada hacia el suelo.','Apoya la rodilla inferior.'],
 'marcha-fuerte':['De pie, postura alta, espacio libre.','Alterna tramo moderado y cómodo elevando rodillas.','En el tramo fuerte puedes decir una frase corta.','Deslizar pies o perder postura.','Baja cadencia si no puedes hablar.'],
 'rodillas-altas':['De pie, tronco firme, brazos listos.','Eleva rodillas hacia la cadera alternando, sin saltar.','Ritmo constante, exhala por boca.','Inclinarse atrás o golpear el suelo.','Vuelve a marcha moderada.'],
+'estiramiento-cadera':['Un pie adelante y otro atrás, apoyo firme si lo necesitas.','Flexiona suave la rodilla delantera hasta sentir estiramiento en la cadera trasera; sostén y cambia de lado.','Respira lento, sin rebotes.','Forzar el rango o arquear la espalda.','Acorta el paso si hay dolor.'],
 calma:['De pie o sentado, hombros sueltos, como en el video.','Respira con el ritmo 4-7-8 y luego estira pecho y cadera suave.','Inhala 4 s, sostén 7 s, exhala 8 s.','Forzar la respiración o el estiramiento.','Respira normal si te mareas.']
 };
-const BLOCKS=[['calentamiento','Calentamiento'],['empuje','Empuje'],['tiron','Tirón'],['piernas','Piernas'],['core','Core'],['cardio','Cardio'],['calma','Vuelta a la calma']];
-const FOCUS={entrada:['empuje','tiron','piernas','core'],cardio:['piernas','core'],fuerzaA:['empuje','core'],ligera:['piernas','core'],fuerzaB:['tiron','piernas','core'],circuito:['empuje','tiron','piernas','core']};
-function pickExercise(block,setup,attrRanks,pain){
- const gear=setup.gear||[];const goal=setup.goal||'consistencia';
- let pool=LIBRARY.filter(e=>e.block===block&&(!e.gear||gear.includes(e.gear)));
- if(block==='tiron'&&!pool.length)pool=LIBRARY.filter(e=>e.id==='marcha-fuerte');
- if(block==='empuje'&&!pool.length)pool=LIBRARY.filter(e=>e.id==='marcha');
- if(!pool.length)return null;
- const attr=pool[0].attr;
- const letter=(attrRanks&&attrRanks[attr])||setup.rank||'D';
- let target={E:0,D:1,C:2,B:3,A:3,S:4}[letter]??1;
- if(goal==='movilidad')target=Math.max(0,target-1);
- if(pain&&pain[block])target=Math.max(0,target-pain[block]);
- return pool.reduce((best,e)=>Math.abs(e.level-target)<Math.abs(best.level-target)?e:best,pool[0]);
-}
+const BLOCKS=[['calentamiento','Calentamiento específico'],['principal','Ejercicio principal'],['accesorio','Accesorio'],['core','Core'],['cardio','Cardio'],['estiramiento','Estiramiento final']];
+const ABC={
+ fuerzaA:{warm:'flex-rodillas',main:'flex-rodillas',accessory:'split',core:'deadbug'},
+ fuerzaB:{warm:'remo-mesa',main:'remo-mesa',accessory:'sentadilla',core:'plancha-lateral'},
+ circuito:{warm:'sentadilla',main:'sentadilla',accessory:'flex-rodillas',core:'deadbug',accessory2:'remo-mesa'}
+};
+function pickExercise(block,setup,attrRanks,pain){return LIBRARY.find(e=>e.block===block)||null;}
 function sequenceFor(mission,setup,attrRanks,pain,short){
- const time=+setup.time||20;const focus=FOCUS[mission.id]||FOCUS.circuito;
- let blocks;
- if(short)blocks=['calentamiento',focus[0],'core','calma'];
- else if(time<=10)blocks=['calentamiento',focus[0],'core','calma'];
- else if(time<=20)blocks=['calentamiento',...focus.slice(0,3),'cardio','calma'];
- else blocks=['calentamiento','empuje','tiron','piernas','core','cardio','calma'];
- blocks=[...new Set(blocks)];
- return blocks.map(block=>{
-  let ex=block==='calentamiento'?LIBRARY.find(e=>e.id==='marcha'):block==='calma'?LIBRARY.find(e=>e.id==='calma'):pickExercise(block,setup,attrRanks,pain);
-  if(block==='core'&&mission.id==='circuito'&&ex&&ex.level>=2&&ex.level<=3&&!(pain&&pain.core))ex=LIBRARY.find(e=>e.id==='deadbug');
-  const letter=(attrRanks&&ex&&attrRanks[ex.attr])||setup.rank||'D';
-  const d=rankDose(letter);const goal=setup.goal||'consistencia';
-  let dose,rest=d.rest;
-  if(block==='calentamiento')dose=(time<=10?'2':'3')+' min · marcha moderada, pie entero en el suelo';
-  else if(block==='calma')dose='2 min · respiración lenta y gato-vaca suave';
-  else if(block==='cardio'){const base=goal==='cardio'?8:goal==='consistencia'?5:4;dose='Intervalos '+(time<=20?Math.max(3,base-2):base)+' min: '+d.intervalo;}
-  else if(ex&&ex.attr==='core'){const n=short?1:Math.max(1,2+d.seriesDelta);dose=n+(n===1?' serie':' series')+' · '+(ex.id==='deadbug'?'6–10 por lado, '+d.reserve:d.plancha);}
-  else{const n=short?1:Math.max(1,(goal==='fuerza'?3:2)+d.seriesDelta);dose=n+(n===1?' serie':' series')+' · '+d.reserve+(ex&&ex.id==='remo-mochila'?' · '+d.remo:'');}
-  if(goal==='fuerza')rest='descanso largo: '+rest;
+ const time=+setup.time||20,goal=setup.goal||'consistencia',gear=setup.gear||[];
+ const abc=ABC[mission.id]||ABC.fuerzaA;
+ const byId=id=>LIBRARY.find(e=>e.id===id);
+ const safe=id=>{const e=byId(id);if(e&&e.gear&&!gear.includes(e.gear))return byId('split');return e;};
+ let items=[];
+ const add=(block,id)=>{const e=block==='calentamiento'||block==='estiramiento'||block==='cardio'?byId(id):safe(id);if(e)items.push({block,exercise:e});};
+ add('calentamiento','marcha');
+ add('calentamiento',abc.warm);
+ add('principal',abc.main);
+ if(!short&&time>=20)add('accesorio',abc.accessory);
+ if(!short&&time>=30&&abc.accessory2)add('accesorio',abc.accessory2);
+ add('core',abc.core);
+ add('cardio','marcha');
+ add('estiramiento','estiramiento-cadera');
+ return items.map(({block,exercise:e})=>{
+  const letter=(attrRanks&&attrRanks[e.attr])||setup.rank||'D';
+  const d=rankDose(letter);let dose,rest=d.rest;
+  const painDown=pain&&pain[block]?Math.min(2,pain[block]):0;
+  const series=Math.max(1,(goal==='fuerza'?3:2)+d.seriesDelta-painDown);
+  if(block==='calentamiento'&&e.id==='marcha')dose=(time<=10?'2':'3')+' min · marcha cómoda para subir temperatura';
+  else if(block==='calentamiento')dose='1 serie fácil de ensayo · deja 5+ repeticiones en reserva, técnica del día';
+  else if(block==='estiramiento')dose='30–45 s por lado · respiración lenta, sin rebotes';
+  else if(block==='cardio'){const base=goal==='cardio'?8:goal==='consistencia'?5:4;dose='Intervalos '+(short?3:time<=10?3:time<=20?Math.max(3,base-2):base)+' min: '+d.intervalo;}
+  else if(block==='core')dose=(short?1:series)+' series · '+(e.id==='deadbug'?'6–10 por lado, '+d.reserve:'20–45 s por lado según Rank, '+d.reserve);
+  else dose=(short?1:series)+' series · '+d.reserve+(letter>='B'?' · bajada lenta 2–3 s':'');
+  if(goal==='fuerza'&&block!=='calentamiento')rest='descanso largo: '+rest;
   if(goal==='movilidad')dose+=' · amplitud cómoda, sin dolor';
-  return{block,blockLabel:(BLOCKS.find(b=>b[0]===block)||[])[1]||block,exercise:ex,rank:letter,dose,rest};
- }).filter(x=>x.exercise);
+  if(painDown)dose+=' · nivel reducido por dolor';
+  return{block,blockLabel:(BLOCKS.find(b=>b[0]===block)||[])[1]||block,exercise:e,rank:letter,dose,rest};
+ });
 }
 
 const VIDEOS={'flex|En pared':'videos/flexion-pared.mp4','flex|Completa':'videos/flexion-completa.mp4','remo|Con mochila inclinado':'videos/remo-mochila.mp4','plancha|En antebrazos':'videos/plancha-antebrazos.mp4','marcha|Moderada':'videos/cardio-marcha.mp4'};
