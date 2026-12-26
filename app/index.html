@@ -48,6 +48,7 @@
           } catch (e) {}
           try { window.dispatchEvent(new CustomEvent('ascenda:js_error', { detail: p })); } catch (e) {}
         }
+        var IGNORED_BRIDGE = /ResizeObserver loop|_AutofillCallbackHandler|webkit\.messageHandlers|IGWebView|FBWebView|__gCrWeb|enableDidUserTypeOnKeyboardLogging|Java object is gone|fb_.*is not defined/i;
         window.addEventListener('error', function (e) {
           var t = e && e.target;
           if (t && t !== window && t.tagName) {
@@ -59,7 +60,7 @@
             return;
           }
           var m = (e && (e.message || (e.error && e.error.message))) || '';
-          if (/ResizeObserver loop|_AutofillCallbackHandler/i.test(m)) return;
+          if (IGNORED_BRIDGE.test(m)) return;
           if (e.filename && !sameOrigin(e.filename)) return;
           if (!e.filename && /^Script error\.?$/i.test(m)) return;
           keep({ kind: 'error', message: clean(m || 'erro sem mensagem'), file: fileOf(e.filename), line: e.lineno || 0 });
@@ -67,6 +68,7 @@
         window.addEventListener('unhandledrejection', function (e) {
           var r = e && e.reason;
           var m = (r && (r.message || (typeof r === 'string' ? r : ''))) || 'promessa rejeitada sem motivo';
+          if (IGNORED_BRIDGE.test(m)) return;
           var f = r && r.stack ? (String(r.stack).match(/(https?:\/\/[^\s)]+?\.js)/) || [])[1] : '';
           if (f && !sameOrigin(f)) return;
           keep({ kind: 'rejection', message: clean(m), file: fileOf(f), line: 0 });
@@ -101,12 +103,12 @@
         })(window, document, "clarity", "script", "zmj2iqfb4z");
       })();
     </script>
-    <script type="module" crossorigin src="/app/assets/index-C5vO3z9V.js"></script>
-    <link rel="modulepreload" crossorigin href="/app/assets/react-BIuyhcD8.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/vendor-RWfD60s7.js">
+    <script type="module" crossorigin src="/app/assets/index-CFIZHq3l.js"></script>
+    <link rel="modulepreload" crossorigin href="/app/assets/react-SR-7wPMn.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/vendor-Dzq4IAoR.js">
     <link rel="modulepreload" crossorigin href="/app/assets/zod-2PKfHmD_.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/icons-CJnB9c8n.js">
-    <link rel="stylesheet" crossorigin href="/app/assets/index-DRIXZZRf.css">
+    <link rel="modulepreload" crossorigin href="/app/assets/icons-BFuvRzyu.js">
+    <link rel="stylesheet" crossorigin href="/app/assets/index-CFzrkjx7.css">
   </head>
   <!-- data-clarity-mask: o Clarity grava cliques e rolagem, mas todo texto do app (respostas de saúde, nome, números) sai mascarado. Fica no
        body: as janelas do app abrem fora do #root, e só com a marca nele elas iam sem máscara (25/12/2026). -->
