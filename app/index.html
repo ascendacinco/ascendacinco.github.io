@@ -85,6 +85,10 @@
             if (q[k]) urlSrc = (new URLSearchParams(q[k]).get('utm_source') || '').trim().toLowerCase();
           }
           if (urlSrc === 'teste') return;
+          // Disse ter menos de 18 neste aparelho: nada é medido (stopForMinor, em analytics.ts).
+          if (localStorage.getItem('ascenda:meta-pixel-minor-block') === '1') return;
+          // Desligou a medição de uso na página de Privacidade (setUsageOff).
+          if (localStorage.getItem('ascenda:medicao-desligada') === '1') return;
           if (!urlSrc) {
             var saved = JSON.parse(localStorage.getItem('cacador:utm') || '{}');
             if (saved && String(saved.utm_source || '').toLowerCase() === 'teste') return;
@@ -97,15 +101,16 @@
         })(window, document, "clarity", "script", "zmj2iqfb4z");
       })();
     </script>
-    <script type="module" crossorigin src="/app/assets/index-DYFoe6Vx.js"></script>
-    <link rel="modulepreload" crossorigin href="/app/assets/react-BKNNp8i5.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/vendor-TUx6sgUi.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/zod-lPy6_kR0.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/icons-DyDLLlnv.js">
-    <link rel="stylesheet" crossorigin href="/app/assets/index-C-UBr9f2.css">
+    <script type="module" crossorigin src="/app/assets/index-C5vO3z9V.js"></script>
+    <link rel="modulepreload" crossorigin href="/app/assets/react-BIuyhcD8.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/vendor-RWfD60s7.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/zod-2PKfHmD_.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/icons-CJnB9c8n.js">
+    <link rel="stylesheet" crossorigin href="/app/assets/index-DRIXZZRf.css">
   </head>
-  <body>
-    <!-- data-clarity-mask: o Clarity grava cliques e rolagem, mas todo texto do app (respostas de saúde, nome, números) sai mascarado. -->
+  <!-- data-clarity-mask: o Clarity grava cliques e rolagem, mas todo texto do app (respostas de saúde, nome, números) sai mascarado. Fica no
+       body: as janelas do app abrem fora do #root, e só com a marca nele elas iam sem máscara (25/12/2026). -->
+  <body data-clarity-mask="True">
     <div id="root" data-clarity-mask="True"></div>
   </body>
 </html>
