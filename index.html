@@ -1,17 +1,19 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ascenda 5 · Cinco atributos. Um corpo inteiro.</title>
-<meta name="description" content="Calistenia guiada em forma de jogo: 100+ exercícios com vídeo para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa. Treino que se adapta ao seu equipamento, às suas dores e ao seu dia. Avaliação grátis.">
-<meta property="og:title" content="Cinco atributos. Um corpo inteiro. · Ascenda 5">
-<meta property="og:description" content="Avaliação grátis. Treino em casa que se adapta a você e só sobe de Rank quando você prova que evoluiu.">
-<meta property="og:image" content="https://ascendacinco.github.io/landing/v2-og.jpg">
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é o seu Rank? · Ascenda 5</title>
+<meta name="description" content="Descubra seu Rank, do E ao S, e receba o treino pronto para fazer em casa. Calistenia em forma de jogo, com mais de 100 exercícios em vídeo. Avaliação grátis.">
+<link rel="canonical" href="https://ascendacinco.github.io/">
+<meta property="og:title" content="Qual é o seu Rank? · Ascenda 5">
+<meta property="og:description" content="Avaliação grátis. O Sistema mede seu corpo, do E ao S, e monta seu treino para fazer em casa.">
+<meta property="og:image" content="https://ascendacinco.github.io/site/img/og.jpg">
+<meta property="og:url" content="https://ascendacinco.github.io/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04101F">
 <link rel="icon" type="image/webp" href="app/icons/icon-96.webp">
-<link rel="preload" as="image" href="landing/v2-heroi.webp">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/chakra-petch-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="site/cards/0.webp">
 <script type="text/javascript">
 (function () {
   try {
@@ -34,382 +36,98 @@
   })(window, document, "clarity", "script", "zmj2iqfb4z");
 })();
 </script>
-<link rel="stylesheet" href="system.css">
-<style>
-  /* Visual: manual da marca v2 (29/12/2026). Pensado primeiro para 360 px; na tela grande a escala inteira sobe junta. */
-  .wrap{max-width:67rem;margin:0 auto;padding:0 1rem}
-  .faixa{padding:3.5rem 0}
-  .faixa.alta{background:rgb(7 24 46/.55);border-block:1px solid var(--linha)}
-  .cabeca{display:grid;gap:.5rem;margin-bottom:1.25rem}
-  .cabeca p,.apoio{color:var(--apoio);max-width:40em}
-  .topo{position:sticky;top:0;z-index:20;background:rgb(7 20 40/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
-  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:4rem}
-  .topo a:first-child{display:flex;align-items:center;min-height:2.75rem}
-  .topo img{width:7.5rem;height:auto}
-  .topo .botao{padding-inline:.75rem;letter-spacing:.06em}
-  .topo .longo{display:none}
-
-  .abertura{padding:1.75rem 0 3rem}
-  .abertura .texto{display:grid;gap:.75rem}
-  .lema{font:700 1.25rem/1.3 var(--titulo);color:var(--azul)}
-  .heroi{width:100%;max-width:23rem;height:auto;margin:1rem auto 0;-webkit-mask:linear-gradient(transparent,#000 5%,#000 97%,transparent);mask:linear-gradient(transparent,#000 5%,#000 97%,transparent)}
-  .aviso{display:grid;gap:.75rem;margin-top:.5rem}
-  .aviso h2{font-size:1.25rem;color:#bfe4ff}
-  .par{display:grid;gap:.75rem}
-  .miudo{font-size:.75rem;color:var(--apoio)}
-
-  .video h2{margin-bottom:.75rem}
-  .video-box{position:relative;aspect-ratio:16/9;border:1px solid rgb(92 195 255/.4);border-radius:3px;overflow:hidden;background:#04101f}
-  .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video-trigger{all:unset;display:block;width:100%;height:100%;cursor:pointer}
-  .video-trigger:focus-visible{outline:2px solid #cfe2ff;outline-offset:-4px}
-  .video-trigger img{width:100%;height:100%;object-fit:cover}
-  .video-play{position:absolute;inset:0 56% 0 0;display:grid;place-items:center}
-  .video-play i{display:grid;place-items:center;width:4rem;height:4rem;border-radius:3px;background:linear-gradient(180deg,#d9f0ff,#86ccff);color:#04101f;box-shadow:0 0 1.6rem rgb(92 195 255/.6)}
-
-  .atributos{display:grid;gap:.75rem}
-  .atributo{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;align-items:start;padding:.75rem}
-  .atributo .cena{width:6rem;height:auto;border-radius:3px}
-  .atributo p{color:var(--apoio);font-size:.875rem;line-height:1.5;margin:.25rem 0 .75rem}
-  .tira{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;max-width:15rem}
-  .tira img{width:100%;height:auto;border-radius:2px}
-  .dados{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
-  .dados span{display:block;font-size:.75rem;color:var(--apoio)}
-  .dados b{font:700 1.5rem/1.2 var(--titulo);font-variant-numeric:tabular-nums}
-
-  .dentro{display:grid;gap:1.25rem}
-  .tabs{display:flex;overflow-x:auto;scrollbar-width:none;border:1px solid var(--linha);border-radius:3px;background:#061325}
-  .tab,.seg button{flex:1 0 auto;min-height:3rem;padding:0 .85rem;border:0;border-top:2px solid transparent;background:none;color:var(--apoio);font:600 .875rem var(--titulo);cursor:pointer}
-  .tab+.tab,.seg button+button{border-left:1px solid var(--linha)}
-  .tab[aria-selected=true],.seg [aria-pressed=true]{border-top-color:var(--luz);background:linear-gradient(180deg,rgb(92 195 255/.24),rgb(92 195 255/.06));color:var(--texto)}
-  .legenda{color:var(--apoio);font-size:.875rem;margin:.75rem 0;min-height:4.8em}
-  .celular{width:min(100%,18rem);margin:0 auto;padding:.4rem;border:1px solid rgb(92 195 255/.4);border-radius:18px;background:#04101f;box-shadow:0 0 2.4rem -.8rem var(--luz)}
-  .celular img{width:100%;height:auto;border-radius:14px}
-  .seg{display:flex;border:1px solid var(--linha);border-radius:3px;background:#061325;max-width:24rem}
-  .seg button{flex:1}
-  .lista{display:grid;gap:.75rem}
-  .lista h3{font-size:1rem}
-  .lista p,.lista div{color:var(--apoio);font-size:.875rem;line-height:1.5}
-  .lista b{display:block;color:var(--texto);font:700 1rem/1.3 var(--titulo);margin-bottom:.15rem}
-
-  .escada{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .5rem;margin:1rem 0 0;padding:0;text-align:center}
-  .escada img{width:min(100%,6.5rem);height:auto;margin:0 auto .25rem}
-  .escada span{font:600 .875rem var(--titulo)}
-  .trio{display:grid;gap:1rem}
-  .trio h3{margin-bottom:.5rem}
-  .trio p{color:var(--apoio);font-size:.875rem;line-height:1.55}
-  .trio .rotulo{margin-bottom:.5rem}
-  .vermelho h3{color:#ffb3ba}
-
-  .planos{display:grid;gap:1rem}
-  .plano{display:flex;flex-direction:column;gap:.75rem}
-  .plano .cima{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
-  .selo{border:1px solid var(--ouro);border-radius:3px;color:var(--ouro);padding:.15rem .55rem;font:600 .875rem/1.4 var(--titulo)}
-  .preco{font:700 1.875rem/1.15 var(--titulo);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .preco small{font-size:1rem;color:var(--apoio)}
-  .dourado .preco{color:var(--ouro)}
-  .plano ul{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.875rem;line-height:1.5;color:var(--apoio)}
-  .plano li{display:grid;grid-template-columns:1.1rem 1fr}
-  .plano li::before{content:'✓';color:var(--certo);font-weight:700}
-  .plano li.nota::before{content:'◆';color:var(--azul);font-size:.6rem;line-height:2.1}
-  .conta{font-size:.875rem;color:var(--texto)}
-  .conta b{color:var(--ouro)}
-  .plano .botao{margin-top:auto}
-  .garantia{margin-top:1rem;display:grid;gap:.35rem}
-  .garantia a{display:flex;align-items:center;min-height:2.75rem}
-  .garantia p{color:var(--apoio);font-size:.875rem}
-  .garantia+.lista{margin-top:1rem}
-
-  .perguntas{display:grid;gap:1.5rem}
-  details{margin-top:.75rem}
-  details.caixa{padding:0 1rem}
-  summary{min-height:3rem;padding:.75rem 0;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:'+';color:var(--luz);font:700 1.25rem var(--titulo)}
-  [open]>summary::after{content:'−'}
-  details p{color:var(--apoio);font-size:.875rem;padding-bottom:.9rem}
-  .pais ul{margin:.75rem 0 0;padding-left:1.1rem;color:var(--apoio);font-size:.875rem}
-  .pais li{margin:.4rem 0}
-  .refs{padding-block:1.25rem;color:var(--apoio);font-size:.75rem}
-  .refs b{color:var(--texto)}
-
-  .fim{position:relative;overflow:hidden;border-top:1px solid var(--linha);background:#04101f}
-  .fim>img{width:100%;height:23rem;object-fit:cover;object-position:50% 12%;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
-  .fim .wrap{position:relative;margin-top:-5.5rem;padding-bottom:3.5rem}
-  .fim .holo{display:grid;gap:.75rem;max-width:34rem}
-  .fim p{color:var(--apoio)}
-  .siga{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
-  .siga a{display:flex;align-items:center;gap:.6rem;min-height:3rem;padding-block:0;color:var(--texto);text-decoration:none;font-size:.875rem;font-weight:600}
-  .siga a:hover{border-color:var(--luz)}
-  .siga svg{color:var(--azul);flex:none}
-  footer{padding:2rem 0 2.5rem;color:var(--apoio);font-size:.75rem;border-top:1px solid var(--linha)}
-  footer nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:1rem 0;font-size:.875rem}
-  footer nav a{min-height:2.75rem;display:inline-flex;align-items:center}
-
-  @media(min-width:640px){
-    .atributos{grid-template-columns:1fr 1fr} .dados{grid-template-columns:repeat(4,1fr)}
-    .lista,.siga{grid-template-columns:1fr 1fr} .escada{grid-template-columns:repeat(6,minmax(0,1fr))}
-    .par{grid-template-columns:1fr 1fr} .topo .curto{display:none} .topo .longo{display:inline} .topo .botao{padding-inline:1rem;letter-spacing:.12em}
-  }
-  @media(min-width:900px){
-    .faixa{padding:5rem 0} .topo img{width:9rem}
-    .abertura .wrap.grade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center}
-    .heroi{margin:0 auto} .texto h1{font-size:2.5rem}
-    .video .wrap{max-width:52rem}
-    .atributos{grid-template-columns:repeat(6,minmax(0,1fr))} .atributo{grid-column:span 2} .atributo:nth-child(n+4){grid-column:span 3}
-    .dentro{grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center} .tabs{overflow:visible}
-    .trio{grid-template-columns:1fr 1fr} .trio>:first-child{grid-column:1/-1}
-    .quem{grid-template-columns:repeat(4,1fr)} .confia{grid-template-columns:repeat(3,1fr)}
-    .planos{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .perguntas{grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:start}
-    .siga{grid-template-columns:repeat(4,1fr)}
-    .fim>img{height:38rem;object-position:50% 26%} .fim .wrap{margin-top:-10rem} .fim .holo{margin:0 auto;padding:1.5rem}
-  }
-</style>
+<link rel="stylesheet" href="site/estilo.css">
+<noscript><style>canvas,.leque,.carta,.pergunta,.escada,.aviso,#som,.olhos,.evolucao,.passos,.h2b,.h2c,.visor{display:none!important}.hero,.olhos,.passos,.evolucao,.final{height:auto!important}.tela{position:relative!important;height:auto!important;min-height:0!important;padding:90px 16px 40px}.tela *{position:static!important;opacity:1!important;transform:none!important;translate:none!important;filter:none!important;visibility:visible!important}.nojs{position:fixed;z-index:20;inset:auto 0 0;padding:14px;background:#07182e;text-align:center}</style></noscript>
 </head>
 <body>
-<header class="topo">
-  <div class="wrap">
-    <a href="#topo" aria-label="Ascenda 5, início"><img src="app/brand/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"></a>
-    <a class="botao secundario" href="/app/?utm_source=site&amp;utm_content=topo_sticky"><span class="curto">Meu Rank grátis</span><span class="longo">Descobrir meu Rank grátis (3 min)</span></a>
-  </div>
-</header>
+<canvas id="nevoa" aria-hidden="true"></canvas>
+<header class="topo"><a href="#inicio" aria-label="Ascenda 5, início"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"></a><button type="button" id="som" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg><span>Som</span></button></header>
+<main>
 
-<main id="topo">
-<section class="abertura">
-  <div class="wrap grade">
-    <div class="texto">
-      <span class="rotulo">[Calistenia em forma de jogo]</span>
-      <h1>Cinco atributos.<br>Um corpo inteiro.</h1>
-      <p class="lema">Use o Sistema. Ascenda.</p>
-      <p class="apoio">Não é um gerador aleatório de exercícios nem um jogo de XP vazio. O Ascenda 5 mede o que o seu corpo já consegue fazer e monta missões guiadas para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa.</p>
-      <div class="holo forte aviso" role="region" aria-label="Notificação do Sistema">
-        <span class="rotulo">[Sistema] Notificação</span>
-        <h2>Você adquiriu as qualificações para se tornar um Jogador. Você aceita?</h2>
-        <div class="par">
-          <a class="botao principal" href="app/?utm_source=site&amp;utm_content=hero">Sim, aceitar</a>
-          <a class="botao secundario" href="#app">Não, ver o app</a>
-        </div>
-        <p class="miudo">Avaliação de 3 minutos · sem cartão · para maiores de 18 anos</p>
-      </div>
-    </div>
-    <img class="heroi" src="landing/v2-heroi.webp" alt="Card do jogador no app: Ascendido de armadura dourada, Rank A, Level 82 e as notas dos cinco atributos" width="780" height="1488">
-  </div>
-</section>
+<section class="hero um" id="inicio" data-s><div class="tela">
+ <div class="h1b"><h1>Qual é o seu Rank?</h1><p>O Sistema mede seu corpo, do E ao S, e monta seu treino para fazer em casa.</p></div>
+ <div class="leque" aria-hidden="true"></div>
+ <button type="button" class="carta" aria-label="Parar a troca de visuais"><span class="giro"><canvas width="420" height="799"></canvas></span></button>
+ <div class="h1c">
+  <form class="pergunta" onsubmit="return false"><fieldset><legend>Quantas flexões você faz seguidas?</legend><div class="opcoes"><button type="button">Nenhuma</button><button type="button">1–4</button><button type="button">5–9</button><button type="button">10–19</button><button type="button">20–34</button><button type="button">35+</button></div></fieldset><p class="miudo">Grátis · cerca de 4 minutos · sem cartão · 18+</p></form>
+  <div class="resposta" aria-live="polite" hidden><div class="ganho holo"><i class="icone"></i><div><span class="rotulo"></span><strong></strong><p></p></div></div><a class="botao principal" href="app/?utm_source=site&amp;utm_content=pergunta">Descobrir meu Rank</a><button type="button" class="volta">Mudar resposta</button></div>
+ </div>
+ <div class="h2b"><h2>Cada treino muda quem ele é.</h2><p aria-live="polite">Equipamento você ganha treinando. O card e o filtro você escolhe.</p></div>
+ <div class="h2c"><dl class="visor"><div><dt>Equipamento</dt><dd></dd></div><div><dt>Card</dt><dd></dd></div><div><dt>Filtro</dt><dd></dd></div></dl><button type="button" class="botao secundario parar">Parar neste visual</button><a class="botao principal rankdele" href="app/?utm_source=site&amp;utm_content=visual">Descobrir o Rank dele</a></div>
+</div></section>
 
-<section class="faixa alta video">
-  <div class="wrap">
-    <h2>Veja como funciona em 3 minutos</h2>
-    <div class="video-box" id="explainer-box">
-      <button type="button" class="video-trigger" id="explainer-trigger" aria-label="Assistir: Veja como funciona em 3 minutos">
-        <img src="landing/v2-video.webp" alt="Como funciona o Ascenda 5 (calistenia em casa, do Rank E ao S)" width="1280" height="720" loading="lazy">
-        <span class="video-play"><i aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></i></span>
-      </button>
-    </div>
-  </div>
-</section>
 
-<section class="faixa">
-  <div class="wrap">
-    <div class="cabeca"><span class="rotulo">Os cinco atributos</span><h2>Cada um evolui com você, do Comum ao Mítico.</h2></div>
-    <div class="atributos">
-      <article class="atributo caixa"><img class="cena" src="landing/v2-emp-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Empurrar</h3><p>Peito, ombros e tríceps. Da flexão na parede à flexão de um braço.</p><span class="tira" aria-hidden="true"><img src="landing/v2-emp-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
-      <article class="atributo caixa"><img class="cena" src="landing/v2-pux-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Puxar</h3><p>Costas e bíceps. Com barra ou só com toalha e mesa, em casa.</p><span class="tira" aria-hidden="true"><img src="landing/v2-pux-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
-      <article class="atributo caixa"><img class="cena" src="landing/v2-per-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Pernas</h3><p>Metade dos músculos do corpo. Da cadeira ao pistol squat.</p><span class="tira" aria-hidden="true"><img src="landing/v2-per-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
-      <article class="atributo caixa"><img class="cena" src="landing/v2-cor-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Core</h3><p>O centro que protege a coluna. Da prancha ao L-sit.</p><span class="tira" aria-hidden="true"><img src="landing/v2-cor-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
-      <article class="atributo caixa"><img class="cena" src="landing/v2-car-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Cardio</h3><p>Fôlego para o treino e para o dia. Contínuo ou intervalado.</p><span class="tira" aria-hidden="true"><img src="landing/v2-car-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
-    </div>
-    <div class="dados">
-      <div class="caixa"><span>exercícios em 14 trilhas</span><b>100+</b></div>
-      <div class="caixa"><span>vídeos de demonstração</span><b>130</b></div>
-      <div class="caixa"><span>minutos por sessão</span><b>10 a 75</b></div>
-      <div class="caixa"><span>Ranks que se conquistam</span><b>E → S</b></div>
-    </div>
-  </div>
-</section>
 
-<section class="faixa alta" id="app">
-  <div class="wrap dentro">
-    <div>
-      <div class="cabeca"><span class="rotulo">O app por dentro</span><h2>Do aquecimento ao gráfico de evolução.</h2>
-      <p>Telas reais do app. O treino conduz você do primeiro minuto ao alongamento, e cada missão vira dado.</p></div>
-      <div class="tabs" role="tablist" aria-label="Telas do app"><button type="button" class="tab" role="tab" id="t-status" aria-selected="true" aria-controls="screen" data-img="landing/v2-app-status.webp" data-cap="Rank, Level, os cinco atributos e o seu elo fraco, em vermelho. Daqui sai o card para os Stories.">Status</button><button type="button" class="tab" role="tab" id="t-treino" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-treino.webp" data-cap="Série por série, com meta, vídeo, cronômetro e a sua marca da última vez.">Treino guiado</button><button type="button" class="tab" role="tab" id="t-calendario" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-calendario.webp" data-cap="Cada dia vira um quadradinho: concluído, parcial, agendado ou descanso.">Calendário</button><button type="button" class="tab" role="tab" id="t-graficos" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-pentagono.webp" data-cap="O pentágono, símbolo do Ascenda 5: seus 5 atributos de uma vez, o mínimo do próximo Rank e o próximo passo de cada um.">Gráficos</button><button type="button" class="tab" role="tab" id="t-ranks" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-ranks.webp" data-cap="Onde você está, do E ao S, e o que falta para o próximo Rank.">Ranks</button></div>
-      <p class="legenda" id="screen-cap">Rank, Level, os cinco atributos e o seu elo fraco, em vermelho. Daqui sai o card para os Stories.</p>
-    </div>
-    <div role="tabpanel" aria-labelledby="t-status"><div class="celular" id="screen"><img src="landing/v2-app-status.webp" alt="Tela do app Ascenda 5" loading="lazy" width="780" height="1688"></div></div>
-  </div>
-</section>
+<section class="olhos cena"><div class="tela"><canvas aria-hidden="true"></canvas><div class="frases">
+ <p class="fala on">Você já começou a treinar.</p><p class="fala">E já parou.</p><p class="fala">Força de vontade acaba.</p><h2 class="fala">O Sistema, não.</h2></div></div></section>
 
-<section class="faixa" id="adapta">
-  <div class="wrap dentro">
-    <div>
-      <div class="cabeca"><span class="rotulo">Feito para a vida real</span><h2>Dia difícil também conta.</h2>
-      <p>Cansado ou sem tempo? Troque para a versão reduzida: só o grupo do dia e o core. A constância continua.</p></div>
-      <div class="seg" role="group" aria-label="Versão da missão">
-        <button type="button" aria-pressed="true" data-img="landing/v2-app-missao.webp" data-note="Missão completa: aquecimento, exercícios do dia, core, cardio e desaquecimento. Cerca de 20 minutos neste exemplo.">Completa</button><button type="button" aria-pressed="false" data-img="landing/v2-app-missao-dificil.webp" data-note="Dia difícil: cerca de 7 minutos neste exemplo, só o grupo do dia e o core. Conta como missão cumprida.">Dia difícil</button>
-      </div>
-      <p class="legenda" id="seg-note">Missão completa: aquecimento, exercícios do dia, core, cardio e desaquecimento. Cerca de 20 minutos neste exemplo.</p>
-      <div class="lista">
-        <div class="caixa"><b>Seu equipamento</b>Só o chão já basta. Parede, cadeira, mesa, toalha na porta ou barra entram se você tiver.</div>
-        <div class="caixa"><b>Suas dores</b>Punho, ombro, joelho ou lombar: os exercícios que costumam piorar saem do treino.</div>
-        <div class="caixa"><b>Seu tempo</b>De 10 a 75 minutos por sessão, nos dias que você escolher.</div>
-        <div class="caixa"><b>Seu ritmo</b>Treinos fáceis? Entra mais uma série. Domina o exercício? O próximo passo entra sozinho.</div>
-      </div>
-    </div>
-    <div class="celular" id="mission"><img src="landing/v2-app-missao.webp" alt="Missão do dia no app Ascenda 5" loading="lazy" width="780" height="1688"></div>
-  </div>
-</section>
+<section class="passos" data-s><div class="tela">
+ <div class="p-txt"><h2>Do sofá à primeira missão.</h2><ol>
+  <li class="on"><b>Marque o que você já faz</b><span>Flexão na parede ou de um braço. Todo ponto de partida serve.</span></li>
+  <li><b>Veja seu Rank e seu elo fraco</b><span>Você confirma o e-mail e o resultado aparece: cinco notas e o ponto que segura você.</span></li>
+  <li><b>Cumpra a missão do dia</b><span>Exercício, série e tempo prontos. Só o chão já basta.</span></li>
+  <li><b>Suba e equipe</b><span>Seu treino vira nota, Level e armadura.</span></li></ol></div>
+ <div class="fone"><div class="aparelho" role="img" aria-label="O app sendo usado: marcar exercícios, ver o pentágono, cumprir a missão e evoluir o personagem"></div></div>
+</div></section>
 
-<section class="faixa alta">
-  <div class="wrap">
-    <div class="cabeca"><span class="rotulo">Disciplina</span><h2>Força de vontade acaba. Sistema não.</h2></div>
-    <div class="trio">
-      <div class="holo">
-        <span class="rotulo">[Sistema] Rank</span>
-        <h3>Rank se conquista</h3>
-        <p>O Rank vem de Empurrar, Puxar e Pernas. Para chegar ao A e ao S, Core e Cardio também precisam estar em dia. Ficar forte só no peito não basta.</p>
-        <ul class="escada"><li><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"><span>Rank E</span></li><li><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"><span>Rank D</span></li><li><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"><span>Rank C</span></li><li><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"><span>Rank B</span></li><li><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"><span>Rank A</span></li><li><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"><span>Rank S</span></li></ul>
-      </div>
-      <div class="holo vermelho">
-        <span class="rotulo">[Zona de Penalidade]</span>
-        <h3>Perdeu a missão?</h3>
-        <p>Um desafio leve de 3 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar. Grátis para sempre.</p>
-      </div>
-      <div class="holo">
-        <span class="rotulo">[Sistema] Recuperação</span>
-        <h3>Descanso no plano</h3>
-        <p>O app mostra quando cada grupo está pronto, propõe recuperação ativa leve e, a cada 4 semanas, uma semana mais leve.</p>
-      </div>
-    </div>
-    <div class="lista quem" style="margin-top:1rem">
-      <div class="caixa"><b>Começando do zero</b>O Rank E existe para isso.</div>
-      <div class="caixa"><b>Largou a academia</b>Treino em casa, no seu horário.</div>
-      <div class="caixa"><b>Já faz calistenia</b>Trilhas até o movimento de elite.</div>
-      <div class="caixa"><b>Sem equipamento</b>Chão e parede bastam para começar.</div>
-    </div>
-  </div>
-</section>
+<section class="video"><div class="wrap"><h2>Veja o Sistema funcionando.</h2><p class="apoio">Vídeo de 3 minutos, do Rank E ao S.</p><div class="video-box" id="explainer-box"><a id="explainer-trigger" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5grMJSH-BM8" aria-label="Assistir ao vídeo: como funciona o Ascenda 5"><img src="site/img/video.webp" alt="" width="1280" height="720" loading="lazy"><i aria-hidden="true"></i></a></div></div></section>
 
-<section class="faixa" id="planos">
-  <div class="wrap">
-    <div class="cabeca"><span class="rotulo">Planos</span><h2>Comece grátis. Assine quando quiser tudo.</h2></div>
-    <div class="planos">
-      <div class="holo dourado plano">
-        <div class="cima"><h3>Anual</h3><span class="selo">Economize 37%</span></div>
-        <div class="preco">R$ 149,90 <small>/ano</small></div>
-        <p class="conta">Equivale a R$ 12,49/mês. Doze meses do mensal: 12 × R$ 19,90 = R$ 238,80. <b>São R$ 88,90 a menos.</b></p>
-        <ul><li>Todas as missões, com progressão automática</li><li>Aquecimento, alongamento e recuperação com vídeo</li><li>Testes de Domínio para subir de Rank</li><li>7 dias grátis após cadastrar o cartão</li></ul>
-        <a class="botao assinatura" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
-      </div>
-      <div class="holo plano">
-        <h3>Mensal</h3>
-        <div class="preco">R$ 19,90 <small>/mês</small></div>
-        <ul><li>Tudo do anual</li><li>Cancele quando quiser</li><li class="nota">Sem teste grátis · cobra na hora (7 dias de garantia)</li></ul>
-        <a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
-      </div>
-      <div class="holo plano">
-        <h3>Grátis</h3>
-        <div class="preco">R$ 0</div>
-        <p class="conta">Para conhecer o Sistema.</p>
-        <ul><li>Avaliação, Rank e painel de atributos</li><li>2 missões por semana</li><li>Zona de Penalidade e histórico</li></ul>
-        <a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_gratis">Começar grátis</a>
-      </div>
-    </div>
-    <div class="caixa garantia"><h3>7 dias para desistir</h3><p>Pediu, recebe o dinheiro de volta. Fale com a gente: <a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></p></div>
-    <div class="lista confia" style="margin-top:.75rem">
-      <div class="caixa"><b>Cancele no app</b>Dois toques, sem ligar para ninguém.</div>
-      <div class="caixa"><b>Sem conta no Mercado Pago</b>Cartão de crédito no app.</div>
-      <div class="caixa"><b>Seus dados são seus</b>Exporte ou exclua quando quiser.</div>
-    </div>
-  </div>
-</section>
+<section class="evolucao cena" id="evolucao"><div class="tela"><canvas aria-hidden="true"></canvas>
+ <div class="brasao" aria-hidden="true"><img src="site/img/rank-E.webp" alt=""><img src="site/img/rank-D.webp" alt=""><img src="site/img/rank-C.webp" alt=""><img src="site/img/rank-B.webp" alt=""><img src="site/img/rank-A.webp" alt=""><span>?</span></div>
+ <nav class="escada" aria-label="Ranks"><button type="button" data-i="5" aria-label="Rank S">S</button><button type="button" data-i="4" aria-label="Rank A">A</button><button type="button" data-i="3" aria-label="Rank B">B</button><button type="button" data-i="2" aria-label="Rank C">C</button><button type="button" data-i="1" aria-label="Rank D">D</button><button type="button" data-i="0" aria-label="Rank E">E</button></nav>
+ <div class="caixa-falas">
+  <section class="fala holo on"><span class="rotulo">[Sistema] Rank E</span><h2>Aqui ninguém começa forte.</h2><p>Começa sabendo onde está.</p></section>
+  <section class="fala holo"><span class="rotulo">[Sistema] Rank D · nota 16+</span><h2>O chão já basta.</h2><p>Sem academia e sem equipamento.</p></section>
+  <section class="fala holo"><span class="rotulo">[Sistema] Rank C · nota 32+</span><h2>Agora dá para ver.</h2><p>Cada série vira ponto. Cada ponto aparece nele.</p></section>
+  <section class="fala holo"><span class="rotulo">[Sistema] Rank B · nota 48+</span><h2>O que era difícil virou aquecimento.</h2><p>Dominou um exercício, o próximo abre.</p></section>
+  <section class="fala holo"><span class="rotulo">[Sistema] Rank A · nota 66+</span><h2>O corpo inteiro em dia.</h2><p>Daqui em diante, Core e Cardio também contam.</p></section>
+  <section class="fala holo vermelho"><span class="rotulo">[Sistema] Rank S · secreto</span><h2>Este a gente não mostra aqui.</h2><p>Você descobre no app, treinando.</p><a class="botao principal" href="app/?utm_source=site&amp;utm_content=rank_s">Ver onde eu começo</a></section>
+ </div></div></section>
 
-<section class="faixa alta">
-  <div class="wrap perguntas">
-    <div>
-      <div class="cabeca" style="margin-bottom:.5rem"><span class="rotulo">Perguntas frequentes</span><h2>Antes de começar</h2></div>
-      <details class="caixa"><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme, mesa, toalha ou barra, o app usa a seu favor.</p></details>
-      <details class="caixa"><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí, do primeiro passo de cada trilha se for preciso.</p></details>
-      <details class="caixa"><summary>Tenho dor no joelho, punho, ombro ou lombar. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
-      <details class="caixa"><summary>O que é de graça?</summary><p>A avaliação, o seu Rank, o painel de atributos, o histórico, 2 missões por semana e a Zona de Penalidade. A assinatura libera todas as missões, aquecimento e recuperação com vídeo e os Testes de Domínio.</p></details>
-      <details class="caixa"><summary>Funciona sem internet?</summary><p>Sim. O treino e o progresso ficam no aparelho e sincronizam quando houver conexão. Só os vídeos precisam de internet.</p></details>
-      <details class="caixa"><summary>Preciso de conta no Mercado Pago? Como cancelo?</summary><p>Não precisa. Você paga com cartão de crédito dentro do app. Para cancelar: Configurações → Assinatura → Cancelar renovação. Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta.</p></details>
-      <details class="caixa"><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador e pode ser instalado na tela inicial. A versão da Google Play está a caminho.</p></details>
-    </div>
-    <div class="holo pais">
-      <span class="rotulo">Para pais e responsáveis</span>
-      <h3 style="margin-top:.5rem">Movimento que tira da tela e põe no corpo.</h3>
-      <ul>
-        <li>Só para maiores de 18 anos</li>
-        <li>Peso do corpo, adaptado ao nível e às dores informadas</li>
-        <li>Sem chat, sem perfis públicos, sem contato com estranhos</li>
-        <li>A conta e a assinatura são de um adulto</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section class="atributos"><div class="wrap"><h2>Cinco atributos. Um corpo inteiro.</h2><p class="apoio">Ficar forte só no peito não sobe de Rank. O Sistema mostra qual dos cinco está atrasado.</p><div class="lista-at"></div></div></section>
 
-<div class="wrap refs">
-  <b>O método se apoia em:</b> componentes da aptidão física do ACSM · Diretrizes da OMS (2020) · Guia de Atividade Física para a População Brasileira (Ministério da Saúde, 2021) · aquecimento RAMP (Ian Jeffreys) · movimentos fundamentais (Dan John) · progressões com o peso do corpo (Steven Low, <i>Overcoming Gravity</i>). Sem vínculo com esses autores e instituições. O app não substitui orientação médica.
-</div>
+<section class="ese"><div class="wrap"><h2>“E se eu parar de novo?”</h2><p class="apoio">O Sistema foi feito para o dia em que nada dá certo.</p></div>
+ <div class="pilha">
+  <article style="--c:#5cc3ff"><figure><img src="site/img/e-cansado.webp" alt="Ascendido exausto no chão" width="711" height="915" loading="lazy"></figure><div><h3>E se eu estiver cansado?</h3><p>Troque para o dia difícil: só o grupo do dia e o core. A constância continua.</p><div class="chave" aria-hidden="true"><span>Completa<b>20 min</b></span><span>Dia difícil<b>7 min</b></span></div></div></article>
+  <article style="--c:#ff7a86"><figure><img src="site/img/e-faltar.webp" alt="Ascendido dormindo na hora do treino" width="711" height="870" loading="lazy"></figure><div><h3>E se eu faltar?</h3><p>Abre a Zona de Penalidade: um desafio leve de 3 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar.</p><div class="dias" aria-hidden="true"></div></div></article>
+  <article class="dor" style="--c:#b79aff"><figure><span class="corpo"><img src="site/img/e-corpo.webp" alt="Corpo com punho, ombro, joelho e lombar marcados" width="880" height="896" loading="lazy"><i style="left:14.3%;top:20%"></i><i style="left:7%;top:50%"></i><i style="left:20.4%;top:72%"></i><i style="left:75%;top:42%"></i></span></figure><div><h3>E se doer?</h3><p>Diga onde dói. O que costuma piorar sai do treino. Dor forte pede um profissional de saúde.</p><div class="dores" aria-hidden="true"><span>Ombro</span><span>Punho</span><span>Joelho</span><span>Lombar</span></div></div></article>
+  <article style="--c:#5fd68f"><figure><img src="site/img/e-casa.webp" alt="Ascendido fazendo flexão na parede da sala" width="711" height="1174" loading="lazy"></figure><div><h3>E se eu não tiver nada em casa?</h3><p>Tem chão? Dá para começar. Parede, cadeira, mesa, toalha e barra entram se você tiver.</p><div class="itens" aria-hidden="true"><img src="site/img/i-chao.webp" alt="" width="72" height="72"><img src="site/img/i-parede.webp" alt="" width="72" height="72"><img src="site/img/i-banco-cadeira.webp" alt="" width="72" height="72"><img src="site/img/i-toalha.webp" alt="" width="72" height="72"></div></div></article>
+ </div></section>
 
-<section class="fim">
-  <img src="landing/v2-ascendido-capa.webp" alt="" loading="lazy" width="1152" height="2016">
-  <div class="wrap">
-    <div class="holo forte">
-      <span class="rotulo">[Sistema] Seu despertar</span>
-      <h2>O primeiro passo leva 3 minutos.</h2>
-      <p>Descubra seu Rank e o seu elo fraco agora. Se não fizer sentido para você, não custou nada.</p>
-      <a class="botao principal" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank grátis</a>
-    </div>
-  </div>
-</section>
+<section class="oferta" id="planos"><div class="wrap">
+ <h2>O preço vai subir. O seu não precisa.</h2><p class="apoio">Este é o preço de lançamento. Quem assina agora renova pelo mesmo valor.</p>
+ <div class="planos">
+  <article class="holo dourado anual"><span class="selo">Economize 37%</span><h3>Premium anual</h3><div class="preco"><small>R$</small> <b data-ate="12.49">12,49</b> <small>por mês</small></div><p class="conta">R$ 149,90 por ano. No mensal, 12 × R$ 19,90 dariam R$ 238,80. <b>São R$ 88,90 a menos.</b></p>
+   <ol class="linha"><li><b>Hoje</b><span>R$ 0. Tudo liberado por 7 dias.</span></li><li><b>Até o 7º dia</b><span>Cancelou, não paga nada.</span></li><li><b>8º dia</b><span>Cobra R$ 149,90 no cartão.</span></li></ol>
+   <a class="botao assinatura" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
+   <ul><li>Todas as missões, com progressão automática</li><li>Mais de 100 exercícios com vídeo, em 14 trilhas</li><li>Aquecimento, alongamento e recuperação em vídeo</li><li>Testes de Domínio para abrir o próximo movimento</li></ul></article>
+  <article class="holo"><h3>Mensal</h3><div class="preco"><small>R$</small> <b>19,90</b> <small>por mês</small></div><p class="conta">Tudo do anual. Sem teste grátis: cobra na hora, com 7 dias de garantia. Cancele quando quiser.</p><a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a></article>
+  <article class="holo"><h3>Grátis</h3><div class="preco"><small>R$</small> <b>0</b></div><p class="conta">Avaliação, Rank, histórico, Zona de Penalidade e 2 missões por semana.</p><a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_gratis">Começar grátis</a></article>
+ </div>
+ <div class="garantia"><b class="sete">7</b><div><h3>dias para desistir depois de pagar</h3><p>Pediu, recebe o dinheiro de volta: <a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a>. O cancelamento é dentro do app.</p></div></div>
+</div></section>
+
+<section class="duvidas"><div class="wrap"><h2>Antes de começar</h2>
+ <details><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí, do primeiro passo de cada trilha se for preciso.</p></details>
+ <details><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme, mesa, toalha ou barra, o app usa a seu favor.</p></details>
+ <details><summary>Quanto tempo leva cada treino?</summary><p>De 10 a 75 minutos, nos dias que você escolher.</p></details>
+ <details><summary>Tenho dor no joelho, punho, ombro ou lombar. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
+ <details><summary>O que é de graça?</summary><p>A avaliação, o seu Rank, o painel de atributos, o histórico, 2 missões por semana e a Zona de Penalidade. A assinatura libera todas as missões, aquecimento e recuperação com vídeo e os Testes de Domínio.</p></details>
+ <details><summary>Preciso de conta no Mercado Pago? Como cancelo?</summary><p>Não precisa. Você paga com cartão de crédito dentro do app. Para cancelar: Configurações, Assinatura, Cancelar renovação. Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta.</p></details>
+ <details><summary>Funciona sem internet?</summary><p>Sim. O treino e o progresso ficam no aparelho e sincronizam quando houver conexão. Só os vídeos precisam de internet.</p></details>
+ <details><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador e pode ser instalado na tela inicial. A versão da Google Play está a caminho.</p></details>
+ <details><summary>Quem pode usar? E os meus dados?</summary><p>Só maiores de 18 anos. O app não tem chat, perfil público nem contato com estranhos. Você exporta ou exclui os seus dados quando quiser.</p></details>
+ <p class="refs"><b>O método se apoia em:</b> componentes da aptidão física do ACSM, Diretrizes da OMS (2020), Guia de Atividade Física para a População Brasileira (2021), aquecimento RAMP (Ian Jeffreys), movimentos fundamentais (Dan John) e progressões com o peso do corpo (Steven Low, <i>Overcoming Gravity</i>). Sem vínculo com esses autores e instituições. O app não substitui orientação médica.</p>
+</div></section>
+
+<section class="final" data-s><div class="tela"><div class="f-txt"><h2>E você, qual é o seu Rank?</h2><p>Faça a avaliação. A sua letra aparece neste card.</p></div><div class="carta segredo" aria-hidden="true"><span class="giro"><canvas width="420" height="799"></canvas></span><b>?</b></div><div class="f-cta"><a class="botao principal" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank</a><p class="miudo">Se não fizer sentido para você, não custou nada.</p></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span class="rotulo">Siga a jornada</span>
-    <div class="siga">
-      <a class="caixa" href="https://www.instagram.com/ascenda.5/" target="_blank" rel="noopener" aria-label="Instagram (@ascenda.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
-      <a class="caixa" href="https://www.tiktok.com/@ascendacinco" target="_blank" rel="noopener" aria-label="TikTok (@ascendacinco)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg><span>TikTok</span></a>
-      <a class="caixa" href="https://www.facebook.com/profile.php?id=61597004793889" target="_blank" rel="noopener" aria-label="Facebook (Ascenda 5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook</span></a>
-      <a class="caixa" href="https://www.youtube.com/@ascenda5" target="_blank" rel="noopener" aria-label="YouTube (@ascenda5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a>
-    </div>
-    <nav><a href="app/">Abrir o app</a><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav>
-    <p>Ascenda 5 · Do Rank E ao S, quem evolui é você. Imagens do Ascendido ilustrativas. Em caso de dor forte ou lesão, procure um profissional de saúde.</p>
-  </div>
-</footer>
-
+<footer><div class="wrap"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"><p>Use o Sistema. Ascenda.</p><nav><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a target="_blank" rel="noopener" href="https://www.instagram.com/ascenda.5/">Instagram</a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@ascendacinco">TikTok</a><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61597004793889">Facebook</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@ascenda5">YouTube</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav><p class="refs">Cards e números de exemplo. Imagens do Ascendido ilustrativas. Em caso de dor forte ou lesão, procure um profissional de saúde.</p></div></footer>
+<aside class="avisos" aria-label="Avisos do Sistema"></aside>
+<a class="fixo botao principal" href="app/?utm_source=site&amp;utm_content=fixo" tabindex="-1">Descobrir meu Rank</a>
+<noscript><p class="nojs"><a href="app/?utm_source=site&amp;utm_content=sem_js">Descobrir meu Rank</a></p></noscript>
 <script>
 {
-  // Telas do app.
-  const tabs = [...document.querySelectorAll('.tab')];
-  const screen = document.querySelector('#screen img');
-  const cap = document.getElementById('screen-cap');
-  const panel = document.querySelector('[role=tabpanel]');
-  const pick = (t) => {
-    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-    screen.src = t.dataset.img; cap.textContent = t.dataset.cap; panel.setAttribute('aria-labelledby', t.id);
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(t));
-    t.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); pick(n);
-    });
-  });
-  // Pré-carrega as outras telas depois que a página abre.
-  addEventListener('load', () => tabs.forEach((t) => { const im = new Image(); im.src = t.dataset.img; }));
-
-  // Missão completa x dia difícil.
-  const seg = [...document.querySelectorAll('.seg button')];
-  const mission = document.querySelector('#mission img');
-  const note = document.getElementById('seg-note');
-  seg.forEach((b) => b.addEventListener('click', () => {
-    seg.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    mission.src = b.dataset.img; note.textContent = b.dataset.note;
-  }));
-
   // Preserva todos os parâmetros utm_* e o código de criador (c) da visita ao clicar nos links do app.
   const incoming = new URLSearchParams(location.search);
   let saved = {};
@@ -446,7 +164,8 @@
   const trigger = document.getElementById('explainer-trigger');
   const box = document.getElementById('explainer-box');
   if (trigger && box) {
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', (ev) => {
+      ev.preventDefault();
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/5grMJSH-BM8?autoplay=1&rel=0';
       iframe.title = 'Como funciona o Ascenda 5';
@@ -490,5 +209,5 @@
   }
 }
 </script>
-</body>
-</html>
+<script type="module" src="site/site.js"></script>
+</body></html>
