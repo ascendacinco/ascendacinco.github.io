@@ -110,3 +110,4 @@ legend{text-wrap:balance}@media(min-width:900px){.h1c{margin-top:14px}}
 .garantia a{display:inline-block;padding:4px 0}
 .avisos{transition:opacity .2s}.avisos.longe{opacity:0;pointer-events:none}.avisos.longe *{pointer-events:none!important}
 @media(max-width:899px){.video-box i{width:54px;height:54px;margin:-27px}.video-box i::after{border-left-width:18px;border-block-width:11px}}
+.yt{margin-top:8px}.yt a{display:inline-block;padding:12px 0;font-size:15px}
