@@ -7,11 +7,11 @@
 <meta name="description" content="Calistenia guiada em forma de jogo: 100+ exercícios com vídeo para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa. Treino que se adapta ao seu equipamento, às suas dores e ao seu dia. Avaliação grátis.">
 <meta property="og:title" content="Cinco atributos. Um corpo inteiro. · Ascenda 5">
 <meta property="og:description" content="Avaliação grátis. Treino em casa que se adapta a você e só sobe de Rank quando você prova que evoluiu.">
-<meta property="og:image" content="https://ascendacinco.github.io/landing/cor.webp">
+<meta property="og:image" content="https://ascendacinco.github.io/landing/v2-og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#080C26">
+<meta name="theme-color" content="#04101F">
 <link rel="icon" type="image/webp" href="app/icons/icon-96.webp">
-<link rel="preload" as="image" href="landing/emp.webp">
+<link rel="preload" as="image" href="landing/v2-heroi.webp">
 <script type="text/javascript">
 (function () {
   try {
@@ -34,433 +34,311 @@
   })(window, document, "clarity", "script", "zmj2iqfb4z");
 })();
 </script>
-<style>
-  /* VOICE: sistema de jogo sério e direto; foco, disciplina, prontidão.
-     IDEA: cinco despertares; cada atributo tem o seu caçador e a sua cor, e o app aparece como ele é.
-     PICTURE: carrossel de caçadores em tela cheia no celular; telas reais do app dentro de um celular.
-     COLOUR and TYPE: meia-noite #080C26, ciano #00EDF4; os cinco atributos são iguais em ciano, sem hierarquia; só o Rank muda a cor da janela (E prata, D verde, C azul, B violeta, A laranja, S ouro). Chakra Petch nos títulos, Open Sans no texto.
-     LAYOUT: pensado primeiro para 390 px; no computador, colunas lado a lado e conteúdo até 1120 px. */
-  @font-face { font-family:'Open Sans'; font-weight:400; font-display:swap; src:url('fonts/open-sans-latin-400-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Open Sans'; font-weight:600; font-display:swap; src:url('fonts/open-sans-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Open Sans'; font-weight:700; font-display:swap; src:url('fonts/open-sans-latin-700-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Chakra Petch'; font-weight:600; font-display:swap; src:url('fonts/chakra-petch-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Chakra Petch'; font-weight:700; font-display:swap; src:url('fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); }
-  :root { --bg:#080C26; --bg2:#0A1030; --card:#0E1536; --line:#1E2A66; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; --blue:#00A8FF; --gold:#FFC747; --violet:#AD78FF; --red:#FF5C7A; }
-  * { box-sizing:border-box; min-width:0; }
-  html { scroll-behavior:smooth; scroll-padding-top:108px; max-width:100%; overflow-x:clip; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; max-width:100%; overflow-x:clip; }
-  h1, h2, h3, .btn, .ghost, .k, .num, .price, .tab, .seg button { font-family:'Chakra Petch',sans-serif; }
-  a { color:var(--accent); }
-  img { display:block; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
-  .band { padding:72px 0; }
-  .band.alt { background:var(--bg2); border-block:1px solid var(--line); }
-  .k { display:block; font-weight:600; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; text-shadow:0 0 12px rgba(0,237,244,.45); }
-  h1 { font-size:clamp(2.2rem,8.5vw,4rem); line-height:1.02; margin:0 0 14px; text-wrap:balance; }
-  h1 em { font-style:normal; color:var(--accent); }
-  h2 { font-size:clamp(1.6rem,6vw,2.4rem); line-height:1.1; margin:0 0 12px; text-wrap:balance; }
-  h3 { font-size:1.08rem; line-height:1.25; margin:0 0 4px; }
-  .lead { color:var(--muted); font-size:1.05rem; margin:0; max-width:36em; }
-  .sub { color:var(--muted); margin:0 0 24px; max-width:40em; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 26px; border-radius:12px; background:var(--accent); background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 4px); color:var(--bg); font-weight:700; text-decoration:none; font-size:1.05rem; box-shadow:inset 0 0 0 1px #7ff6fa88, inset 0 0 16px rgba(255,255,255,.18), 0 0 22px rgba(0,237,244,.30); filter:drop-shadow(0 8px 24px rgba(0,237,244,.35)); clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
-  .btn:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,237,244,.45)); }
-  .ghost { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:12px; border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
-  .ghost:hover { border-color:var(--accent); color:var(--accent); }
-  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-
-  header.top { position:sticky; top:0; z-index:20; background:#080C26f2; backdrop-filter:blur(8px); border-bottom:1px solid #1E2A6688; }
-  header.top .wrap { display:flex; flex-direction:column; align-items:stretch; padding-block:8px 10px; gap:8px; }
-  header.top .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  header.top img { height:22px; width:auto; }
-  header.top .sticky-cta { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:8px 14px; border-radius:10px; background:#00EDF4; background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.12) 0 1px, transparent 1px 4px); color:#080C26; font:700 .92rem/1.15 'Chakra Petch',sans-serif; text-decoration:none; text-align:center; box-shadow:inset 0 0 0 1px #7ff6fa88, inset 0 0 14px rgba(255,255,255,.18), 0 0 20px rgba(0,237,244,.30); filter:drop-shadow(0 8px 24px rgba(0,237,244,.35)); clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
-  header.top .sticky-cta:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,237,244,.45)); }
-
-  /* topo */
-  .hero { padding:28px 0 8px; }
-  /* REGRA DE LEITURA: o holograma nunca pode lavar o texto acima dele — o
-     grid do hero tem folga de 28px entre o texto e a janela (32px no desktop). */
-  .hero-grid { display:grid; gap:28px; }
-  .fine { color:var(--muted); font-size:.88rem; margin:2px 0 0; }
-  .hunters { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; margin:40px -20px 0; padding:0 20px 4px; scrollbar-width:none; }
-  .hunters::-webkit-scrollbar { display:none; }
-  .hunter { flex:0 0 84%; scroll-snap-align:center; position:relative; aspect-ratio:3/4; border-radius:18px; overflow:hidden; border:1px solid color-mix(in srgb, var(--c) 55%, transparent); background:var(--card); }
-  .hunter img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
-  .hunter::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, #080C26f0 92%); }
-  .hunter .cap { position:absolute; z-index:1; left:0; right:0; bottom:0; padding:18px; }
-  .hunter .tag { font:700 .74rem/1 'Chakra Petch',sans-serif; letter-spacing:.16em; color:var(--c); }
-  .hunter h3 { font-size:1.7rem; margin:6px 0 4px; }
-  .hunter p { margin:0; color:var(--muted); font-size:.95rem; }
-  .dots { display:flex; justify-content:center; align-items:center; gap:2px; margin-top:6px; }
-  .dots button { width:40px; height:44px; border:0; background:none; padding:0; cursor:pointer; display:grid; place-items:center; }
-  .dots button i { width:8px; height:8px; border-radius:50%; background:#2a3878; transition:width .2s, background .2s; }
-  .dots button[aria-current="true"] i { width:24px; border-radius:4px; background:var(--c, var(--accent)); }
-
-  .stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:28px; }
-  .stat { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
-  .stat .num { display:block; font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1; text-shadow:0 0 14px rgba(0,237,244,.55); }
-  .stat span:last-child { color:var(--muted); font-size:.88rem; }
-
-  /* vídeo explicativo */
-  .video-wrap { width:100%; max-width:880px; margin:40px auto 0; min-width:0; }
-  .video-title { font-size:1.1rem; font-weight:700; color:var(--text); margin:0 0 10px; text-align:center; }
-  .video-box { position:relative; width:100%; max-width:100%; height:0; padding-bottom:56.25%; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05071a; box-shadow:0 24px 48px -18px #000, 0 0 32px -8px rgba(0,237,244,.35); }
-  .video-trigger { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; background:none; cursor:pointer; }
-  .video-trigger img { width:100%; height:100%; object-fit:cover; display:block; }
-  .video-play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(180deg, #080C2622, #080C2666); transition:background .15s; }
-  .video-trigger:hover .video-play { background:linear-gradient(180deg, #080C2611, #080C2644); }
-  .video-play-btn { display:inline-flex; align-items:center; justify-content:center; width:68px; height:68px; border-radius:999px; background:var(--accent); color:var(--bg); box-shadow:0 0 28px #00EDF499; transition:transform .15s; }
-  .video-trigger:hover .video-play-btn { transform:scale(1.06); }
-  .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-
-  /* app por dentro */
-  .phone { width:min(300px, 78vw); margin:0 auto; border-radius:34px; padding:10px; background:#05071a; border:1px solid #2a3878; box-shadow:0 30px 60px -20px #000, 0 0 0 6px #0b1236, 0 0 36px -6px rgba(0,237,244,.4); }
-  .phone img { width:100%; height:auto; border-radius:26px; }
-  .tabs { display:flex; gap:8px; overflow-x:auto; margin:0 -20px 4px; padding:0 20px 4px; scrollbar-width:none; }
-  .tabs::-webkit-scrollbar { display:none; }
-  .tab { flex:none; appearance:none; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:0 16px; min-height:44px; font-weight:700; font-size:.95rem; cursor:pointer; }
-  .tab[aria-selected="true"] { border-color:var(--accent); color:var(--accent); box-shadow:0 0 22px -8px var(--accent); }
-  .screen-cap { text-align:center; color:var(--muted); margin:12px auto 18px; max-width:30em; min-height:3.2em; }
-  .inside { display:grid; gap:4px; }
-
-  /* missão e adaptação */
-  .seg { display:inline-flex; border:1px solid var(--line); border-radius:12px; padding:4px; background:var(--card); margin-bottom:12px; }
-  .seg button { appearance:none; border:0; background:none; color:var(--muted); font-weight:700; font-size:.95rem; min-height:42px; padding:0 18px; border-radius:9px; cursor:pointer; }
-  .seg button[aria-pressed="true"] { background:#00EDF41f; color:var(--accent); }
-  .seg-note { color:var(--muted); font-size:.95rem; margin:0; min-height:3em; }
-  .life { display:grid; gap:24px; }
-  .alist { display:grid; gap:16px; }
-  .aitem { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card); }
-  .aitem p { margin:0; color:var(--muted); font-size:.95rem; }
-
-  /* disciplina — REGRA DE LEITURA: folga de 32px entre o título da seção e
-     os trilhos das janelas, para o brilho não lavar o texto acima. */
-  /* RITMO: 48px entre as janelas empilhadas; a Zona de Penalidade recua
-     28px à direita, quebrando a pilha de caixas (desktop zera o recuo). */
-  .trio { display:grid; gap:48px; margin-top:40px; }
-  .trio > .pen { margin-left:28px; }
-  .card { border:1px solid var(--line); border-radius:16px; padding:18px; background:var(--card); }
-  .card p { color:var(--muted); margin:0; font-size:.95rem; }
-  /* Selos de Rank: fileira única E→S com tamanhos crescentes e base comum
-     (a largura de cada selo está em system.css, por Rank). No celular a
-     fileira rola na horizontal com snap — nada de grade 2 colunas nem de
-     6 selos espremidos em 390px. */
-  .ranks { display:flex; align-items:flex-end; gap:12px; margin:18px 0 0; padding:0 2px 8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .ranks::-webkit-scrollbar { display:none; }
-  .ranks .rank-badge { scroll-snap-align:start; }
-  .who { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:32px; }
-  .who div { border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:.92rem; color:var(--muted); }
-  .who b { display:block; color:var(--text); }
-
-  /* planos — RITMO: 32px entre os planos empilhados; os três cards ficam
-     alinhados nas mesmas bordas — o ritmo vem do vão, nunca de recuo. */
-  .plans { display:grid; gap:32px; }
-  .plan { display:flex; flex-direction:column; position:relative; }
-  .plan .price { font-size:2rem; font-weight:700; margin:4px 0 0; white-space:nowrap; }
-  .plan .price small { font-size:.92rem; color:var(--muted); font-weight:600; }
-  .plan ul { list-style:none; padding:0; margin:12px 0 18px; flex:1; }
-  .plan li { padding-left:22px; position:relative; margin:7px 0; color:var(--muted); font-size:.95rem; }
-  .plan li::before { content:'▸'; position:absolute; left:4px; color:var(--accent); }
-  .plan.best { border-color:color-mix(in srgb, var(--gold) 75%, transparent); box-shadow:0 0 40px -12px rgba(255,199,71,.6); }
-  /* Cantoneiras douradas no plano topo (o painel base é ciano). */
-  .plan.best::before { border-top-color:var(--gold); border-left-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
-  .plan.best::after { border-bottom-color:var(--gold); border-right-color:var(--gold); filter:drop-shadow(0 0 4px rgba(255,199,71,.8)); }
-  .plan.best .badge { position:absolute; top:-11px; right:14px; background:var(--gold); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
-  /* Plano Mensal: cor PRÓPRIA de tier — azul #00A8FF (azul do Rank C).
-     O ciano é a cor padrão do Sistema; o Mensal não pode parecer "sem cor".
-     Selo "cancele quando quiser" + botão azul.
-     Plano Grátis: painel neutro do Sistema. */
-  .plan--blue { border-color:color-mix(in srgb, var(--blue) 75%, transparent); box-shadow:0 0 36px -12px rgba(0,168,255,.6); }
-  .plan--blue::before { border-top-color:var(--blue); border-left-color:var(--blue); filter:drop-shadow(0 0 4px rgba(0,168,255,.8)); }
-  .plan--blue::after { border-bottom-color:var(--blue); border-right-color:var(--blue); filter:drop-shadow(0 0 4px rgba(0,168,255,.8)); }
-  .plan--blue .badge { position:absolute; top:-11px; right:14px; background:var(--blue); color:var(--bg); font:700 .74rem 'Chakra Petch',sans-serif; padding:4px 10px; border-radius:999px; }
-  .plan--blue li::before { color:var(--blue); }
-  .btn-gold { background:var(--gold); background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.14) 0 1px, transparent 1px 4px); box-shadow:inset 0 0 0 1px #ffe1a180, inset 0 0 16px rgba(255,255,255,.20), 0 0 22px rgba(255,199,71,.30); filter:drop-shadow(0 8px 24px rgba(255,199,71,.35)); }
-  .btn-gold:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(255,199,71,.45)); }
-  .btn-blue { background:var(--blue); background-image:repeating-linear-gradient(to bottom, rgba(255,255,255,.14) 0 1px, transparent 1px 4px); box-shadow:inset 0 0 0 1px #9fd8ff80, inset 0 0 16px rgba(255,255,255,.20), 0 0 22px rgba(0,168,255,.30); filter:drop-shadow(0 8px 24px rgba(0,168,255,.35)); }
-  .btn-blue:hover { filter:brightness(1.08) drop-shadow(0 8px 24px rgba(0,168,255,.45)); }
-  .plan .btn, .plan .ghost { width:100%; }
-  .trust { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:32px; }
-  .trust div { font-size:.88rem; color:var(--muted); border:1px dashed var(--line); border-radius:12px; padding:12px; }
-  .trust b { display:block; color:var(--text); }
-
-  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin:12px 0; }
-  summary { cursor:pointer; font-weight:700; padding:14px 0; }
-  details p { color:var(--muted); margin:0 0 14px; }
-  .parents { margin-top:26px; }
-  .parents ul { margin:8px 0 0; padding-left:20px; color:var(--muted); font-size:.95rem; }
-  .parents li { margin:4px 0; }
-
-  .refs { padding-block:22px; color:var(--muted); font-size:.85rem; }
-  .refs b { color:var(--text); font-weight:600; }
-
-  .follow { border-top:1px solid var(--line); padding-block:22px; }
-  .follow .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; }
-  .follow-label { font:700 .8rem 'Chakra Petch',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
-  .follow-links { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .follow-links a { display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--text); text-decoration:none; font:600 .86rem 'Open Sans',sans-serif; transition:border-color .15s, color .15s; }
-  .follow-links a:hover { border-color:var(--accent); color:var(--accent); }
-  .follow-links svg { color:var(--accent); flex-shrink:0; }
-
-  .final { position:relative; overflow:hidden; border-top:1px solid var(--line); }
-  .final img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; opacity:.4; }
-  .final::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, #080C26cc, #080C26 85%); }
-  .final .wrap { position:relative; z-index:1; padding-block:72px; text-align:center; }
-  .final .sys-window { padding-block:36px; }
-  .final p { color:var(--muted); margin:0 auto 22px; max-width:28em; }
-  footer { padding:28px 0 44px; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); }
-  .footer-top { display:flex; align-items:center; justify-content:space-between; gap:14px 20px; flex-wrap:wrap; margin-bottom:12px; }
-  footer nav { display:flex; gap:8px 18px; flex-wrap:wrap; }
-  .socials { display:flex; align-items:center; gap:8px; }
-  .socials a { display:inline-grid; place-items:center; width:38px; height:38px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); text-decoration:none; transition:border-color .15s, color .15s; }
-  .socials a:hover { border-color:var(--accent); color:var(--accent); }
-
-  @media (min-width:760px) {
-    html { scroll-padding-top:76px; }
-    body { font-size:17px; }
-    header.top .wrap { flex-direction:row; align-items:center; justify-content:space-between; padding-block:10px; gap:16px; }
-    header.top img { height:26px; }
-    header.top .sticky-cta { width:auto; padding:0 20px; font-size:.95rem; white-space:nowrap; }
-    .wrap { padding:0 32px; }
-    .band { padding:96px 0; }
-    .hero { padding:56px 0 16px; }
-    .hero-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px; align-items:end; }
-    .hunters { margin:48px 0 0; padding:0; overflow:visible; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
-    .hunter { flex:none; }
-    .hunter h3 { font-size:1.35rem; }
-    .hunter p { font-size:.85rem; }
-    .dots { display:none; }
-    .stats { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:32px; }
-    .inside { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
-    .inside .tabs { flex-wrap:wrap; margin:0; padding:0; }
-    .screen-cap { text-align:left; margin:14px 0 0; }
-    .life { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:'t p' 'l p'; gap:20px 48px; align-items:start; }
-    .life > div:first-child { grid-area:t; } .life .lp { grid-area:p; align-self:center; } .life .alist { grid-area:l; }
-    /* Desktop: o card de Rank ocupa a largura total — a fileira única de
-       selos E→S precisa de ~900px (E 110px → S 190px) e não caberia no card
-       de 1.35fr. Os dois painéis ficam lado a lado abaixo; o recuo some. */
-    .trio { grid-template-columns:1fr 1fr; gap:24px; }
-    .trio > :first-child { grid-column:1 / -1; }
-    .trio > :first-child p { max-width:62ch; }
-    .trio > .pen { margin-left:0; }
-    .ranks { overflow-x:visible; justify-content:space-between; padding:0 4px 2px; }
-    .who { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .plans { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:24px; }
-    /* Os três planos ficam alinhados nas mesmas bordas; o Anual se destaca
-       pela borda/selo/botão dourados, não pela posição. */
-    .trust { grid-template-columns:repeat(4,minmax(0,1fr)); }
-    .faq-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:40px; align-items:start; }
-    .parents { margin-top:0; }
-  }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } html { scroll-behavior:auto; } }
-</style>
 <link rel="stylesheet" href="system.css">
+<style>
+  /* Visual: manual da marca v2 (29/12/2026). Pensado primeiro para 360 px; na tela grande a escala inteira sobe junta. */
+  .wrap{max-width:67rem;margin:0 auto;padding:0 1rem}
+  .faixa{padding:3.5rem 0}
+  .faixa.alta{background:rgb(7 24 46/.55);border-block:1px solid var(--linha)}
+  .cabeca{display:grid;gap:.5rem;margin-bottom:1.25rem}
+  .cabeca p,.apoio{color:var(--apoio);max-width:40em}
+  .topo{position:sticky;top:0;z-index:20;background:rgb(7 20 40/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:4rem}
+  .topo a:first-child{display:flex;align-items:center;min-height:2.75rem}
+  .topo img{width:7.5rem;height:auto}
+  .topo .botao{padding-inline:.75rem;letter-spacing:.06em}
+  .topo .longo{display:none}
+
+  .abertura{padding:1.75rem 0 3rem}
+  .abertura .texto{display:grid;gap:.75rem}
+  .lema{font:700 1.25rem/1.3 var(--titulo);color:var(--azul)}
+  .heroi{width:100%;max-width:23rem;height:auto;margin:1rem auto 0;-webkit-mask:linear-gradient(transparent,#000 5%,#000 97%,transparent);mask:linear-gradient(transparent,#000 5%,#000 97%,transparent)}
+  .aviso{display:grid;gap:.75rem;margin-top:.5rem}
+  .aviso h2{font-size:1.25rem;color:#bfe4ff}
+  .par{display:grid;gap:.75rem}
+  .miudo{font-size:.75rem;color:var(--apoio)}
+
+  .video h2{margin-bottom:.75rem}
+  .video-box{position:relative;aspect-ratio:16/9;border:1px solid rgb(92 195 255/.4);border-radius:3px;overflow:hidden;background:#04101f}
+  .video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-trigger{all:unset;display:block;width:100%;height:100%;cursor:pointer}
+  .video-trigger:focus-visible{outline:2px solid #cfe2ff;outline-offset:-4px}
+  .video-trigger img{width:100%;height:100%;object-fit:cover}
+  .video-play{position:absolute;inset:0 56% 0 0;display:grid;place-items:center}
+  .video-play i{display:grid;place-items:center;width:4rem;height:4rem;border-radius:3px;background:linear-gradient(180deg,#d9f0ff,#86ccff);color:#04101f;box-shadow:0 0 1.6rem rgb(92 195 255/.6)}
+
+  .atributos{display:grid;gap:.75rem}
+  .atributo{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;align-items:start;padding:.75rem}
+  .atributo .cena{width:6rem;height:auto;border-radius:3px}
+  .atributo p{color:var(--apoio);font-size:.875rem;line-height:1.5;margin:.25rem 0 .75rem}
+  .tira{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem;max-width:15rem}
+  .tira img{width:100%;height:auto;border-radius:2px}
+  .dados{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
+  .dados span{display:block;font-size:.75rem;color:var(--apoio)}
+  .dados b{font:700 1.5rem/1.2 var(--titulo);font-variant-numeric:tabular-nums}
+
+  .dentro{display:grid;gap:1.25rem}
+  .tabs{display:flex;overflow-x:auto;scrollbar-width:none;border:1px solid var(--linha);border-radius:3px;background:#061325}
+  .tab,.seg button{flex:1 0 auto;min-height:3rem;padding:0 .85rem;border:0;border-top:2px solid transparent;background:none;color:var(--apoio);font:600 .875rem var(--titulo);cursor:pointer}
+  .tab+.tab,.seg button+button{border-left:1px solid var(--linha)}
+  .tab[aria-selected=true],.seg [aria-pressed=true]{border-top-color:var(--luz);background:linear-gradient(180deg,rgb(92 195 255/.24),rgb(92 195 255/.06));color:var(--texto)}
+  .legenda{color:var(--apoio);font-size:.875rem;margin:.75rem 0;min-height:4.8em}
+  .celular{width:min(100%,18rem);margin:0 auto;padding:.4rem;border:1px solid rgb(92 195 255/.4);border-radius:18px;background:#04101f;box-shadow:0 0 2.4rem -.8rem var(--luz)}
+  .celular img{width:100%;height:auto;border-radius:14px}
+  .seg{display:flex;border:1px solid var(--linha);border-radius:3px;background:#061325;max-width:24rem}
+  .seg button{flex:1}
+  .lista{display:grid;gap:.75rem}
+  .lista h3{font-size:1rem}
+  .lista p,.lista div{color:var(--apoio);font-size:.875rem;line-height:1.5}
+  .lista b{display:block;color:var(--texto);font:700 1rem/1.3 var(--titulo);margin-bottom:.15rem}
+
+  .escada{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .5rem;margin:1rem 0 0;padding:0;text-align:center}
+  .escada img{width:min(100%,6.5rem);height:auto;margin:0 auto .25rem}
+  .escada span{font:600 .875rem var(--titulo)}
+  .trio{display:grid;gap:1rem}
+  .trio h3{margin-bottom:.5rem}
+  .trio p{color:var(--apoio);font-size:.875rem;line-height:1.55}
+  .trio .rotulo{margin-bottom:.5rem}
+  .vermelho h3{color:#ffb3ba}
+
+  .planos{display:grid;gap:1rem}
+  .plano{display:flex;flex-direction:column;gap:.75rem}
+  .plano .cima{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .selo{border:1px solid var(--ouro);border-radius:3px;color:var(--ouro);padding:.15rem .55rem;font:600 .875rem/1.4 var(--titulo)}
+  .preco{font:700 1.875rem/1.15 var(--titulo);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .preco small{font-size:1rem;color:var(--apoio)}
+  .dourado .preco{color:var(--ouro)}
+  .plano ul{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;font-size:.875rem;line-height:1.5;color:var(--apoio)}
+  .plano li{display:grid;grid-template-columns:1.1rem 1fr}
+  .plano li::before{content:'✓';color:var(--certo);font-weight:700}
+  .plano li.nota::before{content:'◆';color:var(--azul);font-size:.6rem;line-height:2.1}
+  .conta{font-size:.875rem;color:var(--texto)}
+  .conta b{color:var(--ouro)}
+  .plano .botao{margin-top:auto}
+  .garantia{margin-top:1rem;display:grid;gap:.35rem}
+  .garantia a{display:inline-flex;align-items:center;min-height:2.75rem}
+  .garantia p{color:var(--apoio);font-size:.875rem}
+  .garantia+.lista{margin-top:1rem}
+
+  .perguntas{display:grid;gap:1.5rem}
+  details{margin-top:.75rem}
+  details.caixa{padding:0 1rem}
+  summary{min-height:3rem;padding:.75rem 0;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';color:var(--luz);font:700 1.25rem var(--titulo)}
+  [open]>summary::after{content:'−'}
+  details p{color:var(--apoio);font-size:.875rem;padding-bottom:.9rem}
+  .pais ul{margin:.75rem 0 0;padding-left:1.1rem;color:var(--apoio);font-size:.875rem}
+  .pais li{margin:.4rem 0}
+  .refs{padding-block:1.25rem;color:var(--apoio);font-size:.75rem}
+  .refs b{color:var(--texto)}
+
+  .fim{position:relative;overflow:hidden;border-top:1px solid var(--linha);background:#04101f}
+  .fim>img{width:100%;height:23rem;object-fit:cover;object-position:50% 12%;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+  .fim .wrap{position:relative;margin-top:-5.5rem;padding-bottom:3.5rem}
+  .fim .holo{display:grid;gap:.75rem;max-width:34rem}
+  .fim p{color:var(--apoio)}
+  .siga{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
+  .siga a{display:flex;align-items:center;gap:.6rem;min-height:3rem;padding-block:0;color:var(--texto);text-decoration:none;font-size:.875rem;font-weight:600}
+  .siga a:hover{border-color:var(--luz)}
+  .siga svg{color:var(--azul);flex:none}
+  footer{padding:2rem 0 2.5rem;color:var(--apoio);font-size:.75rem;border-top:1px solid var(--linha)}
+  footer nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:1rem 0;font-size:.875rem}
+  footer nav a{min-height:2.75rem;display:inline-flex;align-items:center}
+
+  @media(min-width:640px){
+    .atributos{grid-template-columns:1fr 1fr} .dados{grid-template-columns:repeat(4,1fr)}
+    .lista,.siga{grid-template-columns:1fr 1fr} .escada{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .par{grid-template-columns:1fr 1fr} .topo .curto{display:none} .topo .longo{display:inline} .topo .botao{padding-inline:1rem;letter-spacing:.12em}
+  }
+  @media(min-width:900px){
+    .faixa{padding:5rem 0} .topo img{width:9rem}
+    .abertura .wrap.grade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center}
+    .heroi{margin:0 auto} .texto h1{font-size:2.5rem}
+    .video .wrap{max-width:52rem}
+    .atributos{grid-template-columns:repeat(6,minmax(0,1fr))} .atributo{grid-column:span 2} .atributo:nth-child(n+4){grid-column:span 3}
+    .dentro{grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center} .tabs{overflow:visible}
+    .trio{grid-template-columns:1fr 1fr} .trio>:first-child{grid-column:1/-1}
+    .quem{grid-template-columns:repeat(4,1fr)} .confia{grid-template-columns:repeat(3,1fr)}
+    .planos{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .perguntas{grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:start}
+    .siga{grid-template-columns:repeat(4,1fr)}
+    .fim>img{height:38rem;object-position:50% 26%} .fim .wrap{margin-top:-10rem} .fim .holo{margin:0 auto;padding:1.5rem}
+  }
+</style>
 </head>
 <body>
-<header class="top">
+<header class="topo">
   <div class="wrap">
-    <div class="top-row">
-      <a href="#topo" aria-label="Ascenda 5, início"><img src="app/brand/logo-horizontal.webp" alt="Ascenda 5" width="139" height="26"></a>
-    </div>
-    <a class="sticky-cta" href="/app/?utm_source=site&amp;utm_content=topo_sticky">Descobrir meu Rank grátis (3 min)</a>
+    <a href="#topo" aria-label="Ascenda 5, início"><img src="app/brand/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"></a>
+    <a class="botao secundario" href="/app/?utm_source=site&amp;utm_content=topo_sticky"><span class="curto">Meu Rank grátis</span><span class="longo">Descobrir meu Rank grátis (3 min)</span></a>
   </div>
 </header>
 
 <main id="topo">
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="k">[ Calistenia em forma de jogo ]</span>
-        <h1>Cinco atributos.<br><em>Um corpo inteiro.</em></h1>
-        <p class="sys-motto">Use o Sistema.</p>
-        <p class="lead">Não é um gerador aleatório de exercícios nem um jogo de XP vazio. O Ascenda 5 mede o que o seu corpo já consegue fazer e monta missões guiadas para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa.</p>
-      </div>
-      <div class="sys-window sys-popup sys-window--calm" role="region" aria-label="Notificação do Sistema">
-        <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
-        <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
-        <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
-        <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
-        <div class="sys-popup-head"><span class="sys-icon-box" aria-hidden="true">!</span><span class="sys-popup-title">Notificação</span></div>
-        <p class="sys-popup-text">Você adquiriu as qualificações para se tornar um Jogador. Você aceita?</p>
-        <div class="sys-popup-actions">
-          <span class="sys-btn-clip"><a class="sys-btn-clip-primary" href="app/?utm_source=site&amp;utm_content=hero">SIM — ACEITAR</a></span>
-          <span class="sys-btn-clip"><a class="sys-btn-clip-inner" href="#app">NÃO — VER O APP</a></span>
+<section class="abertura">
+  <div class="wrap grade">
+    <div class="texto">
+      <span class="rotulo">[Calistenia em forma de jogo]</span>
+      <h1>Cinco atributos.<br>Um corpo inteiro.</h1>
+      <p class="lema">Use o Sistema. Ascenda.</p>
+      <p class="apoio">Não é um gerador aleatório de exercícios nem um jogo de XP vazio. O Ascenda 5 mede o que o seu corpo já consegue fazer e monta missões guiadas para evoluir Empurrar, Puxar, Pernas, Core e Cardio, em casa.</p>
+      <div class="holo forte aviso" role="region" aria-label="Notificação do Sistema">
+        <span class="rotulo">[Sistema] Notificação</span>
+        <h2>Você adquiriu as qualificações para se tornar um Jogador. Você aceita?</h2>
+        <div class="par">
+          <a class="botao principal" href="app/?utm_source=site&amp;utm_content=hero">Sim, aceitar</a>
+          <a class="botao secundario" href="#app">Não, ver o app</a>
         </div>
-        <p class="fine">Avaliação de 3 minutos · sem cartão · para maiores de 18 anos</p>
+        <p class="miudo">Avaliação de 3 minutos · sem cartão · para maiores de 18 anos</p>
       </div>
     </div>
-
-    <div class="video-wrap">
-      <h2 class="video-title">Veja como funciona em 3 minutos</h2>
-      <div class="video-box" id="explainer-box">
-        <button type="button" class="video-trigger" id="explainer-trigger" aria-label="Assistir: Veja como funciona em 3 minutos">
-          <img src="landing/video-thumb.webp" alt="Como funciona o Ascenda 5 (calistenia em casa, do Rank E ao S)" width="1280" height="720" loading="lazy">
-          <span class="video-play">
-            <span class="video-play-btn" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-            </span>
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <div class="hunters" id="hunters" aria-label="Os cinco atributos">
-      <article class="hunter" style="--c:#00EDF4" aria-label="Empurrar">
-        <img src="landing/emp.webp" alt="" width="840" height="1120">
-        <div class="cap"><span class="tag">EMP</span><h3>Empurrar</h3><p>Peito, ombros e tríceps. Da flexão na parede à flexão de um braço.</p></div>
-      </article>
-      <article class="hunter" style="--c:#00EDF4" aria-label="Puxar">
-        <img src="landing/pux.webp" alt="" width="840" height="1120" loading="lazy">
-        <div class="cap"><span class="tag">PUX</span><h3>Puxar</h3><p>Costas e bíceps. Com barra ou só com toalha e mesa, em casa.</p></div>
-      </article>
-      <article class="hunter" style="--c:#00EDF4" aria-label="Pernas">
-        <img src="landing/per.webp" alt="" width="840" height="1120" loading="lazy">
-        <div class="cap"><span class="tag">PER</span><h3>Pernas</h3><p>Metade dos músculos do corpo. Da cadeira ao pistol squat.</p></div>
-      </article>
-      <article class="hunter" style="--c:#00EDF4" aria-label="Core">
-        <img src="landing/cor.webp" alt="" width="840" height="1120" loading="lazy">
-        <div class="cap"><span class="tag">COR</span><h3>Core</h3><p>O centro que protege a coluna. Da prancha ao L-sit.</p></div>
-      </article>
-      <article class="hunter" style="--c:#00EDF4" aria-label="Cardio">
-        <img src="landing/car.webp" alt="" width="840" height="1120" loading="lazy">
-        <div class="cap"><span class="tag">CAR</span><h3>Cardio</h3><p>Fôlego para o treino e para o dia. Contínuo ou intervalado.</p></div>
-      </article>
-    </div>
-    <div class="dots" role="group" aria-label="Escolher atributo">
-      <button type="button" style="--c:#00EDF4" aria-label="Empurrar" aria-current="true"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Puxar" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Pernas" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Core" aria-current="false"><i></i></button><button type="button" style="--c:#00EDF4" aria-label="Cardio" aria-current="false"><i></i></button>
-    </div>
-
-    <div class="stats">
-      <div class="stat sys-panel"><span class="num">100+</span><span>exercícios em 14 trilhas</span></div>
-      <div class="stat sys-panel"><span class="num">130</span><span>vídeos de demonstração</span></div>
-      <div class="stat sys-panel"><span class="num">10–75</span><span>minutos por sessão</span></div>
-      <div class="stat sys-panel"><span class="num">E → S</span><span>Ranks que se conquistam</span></div>
-    </div>
+    <img class="heroi" src="landing/v2-heroi.webp" alt="Card do jogador no app: Ascendido de armadura dourada, Rank A, Level 82 e as notas dos cinco atributos" width="780" height="1488">
   </div>
 </section>
 
-<section class="band alt" id="app">
-  <div class="wrap inside">
-    <div>
-      <span class="k">O app por dentro</span>
-      <h2>Do aquecimento ao gráfico de evolução.</h2>
-      <p class="sub">Telas reais do app. O treino conduz você do primeiro minuto ao alongamento, e cada missão vira dado.</p>
-      <div class="tabs" role="tablist" aria-label="Telas do app">
-        <button type="button" class="tab" role="tab" id="t-status" aria-selected="true" aria-controls="screen" data-img="landing/app-status.webp" data-cap="Rank, Level, XP, média dos atributos e o seu elo fraco. Daqui sai o card para os Stories.">Status</button><button type="button" class="tab" role="tab" id="t-treino" aria-selected="false" aria-controls="screen" data-img="landing/app-treino.webp" data-cap="Série por série, com meta, vídeo, cronômetro e a sua marca da última vez.">Treino guiado</button><button type="button" class="tab" role="tab" id="t-calendario" aria-selected="false" aria-controls="screen" data-img="landing/app-calendario.webp" data-cap="Cada dia vira um quadradinho: concluído, parcial, descanso ou falta.">Calendário</button><button type="button" class="tab" role="tab" id="t-graficos" aria-selected="false" aria-controls="screen" data-img="landing/app-pentagono.webp" data-cap="O pentágono, símbolo do Ascenda 5: seus 5 atributos de uma vez, o mínimo do próximo Rank e o próximo passo de cada um.">Gráficos</button><button type="button" class="tab" role="tab" id="t-ranks" aria-selected="false" aria-controls="screen" data-img="landing/app-ranks.webp" data-cap="O que falta para o próximo Rank e a galeria do seu caçador, do E ao S.">Ranks</button>
-      </div>
-      <p class="screen-cap" id="screen-cap">Rank, Level, XP, média dos atributos e o seu elo fraco. Daqui sai o card para os Stories.</p>
-    </div>
-    <div role="tabpanel" aria-labelledby="t-status"><div class="phone" id="screen"><img src="landing/app-status.webp" alt="Tela do app Ascenda 5" loading="lazy" width="600" height="1298"></div></div>
-  </div>
-</section>
-
-<section class="band" id="adapta">
-  <div class="wrap life">
-    <div>
-      <span class="k">Feito para a vida real</span>
-      <h2>Dia difícil também conta.</h2>
-      <p class="sub" style="margin-bottom:16px">Cansado ou sem tempo? Troque para a versão reduzida: só o grupo do dia e o core. A constância continua.</p>
-      <div class="seg" role="group" aria-label="Versão da missão">
-        <button type="button" aria-pressed="true" data-img="landing/app-missao.webp" data-note="Missão completa: aquecimento, exercícios do dia, core, cardio e desaquecimento. Cerca de 30 minutos.">Completa</button>
-        <button type="button" aria-pressed="false" data-img="landing/app-missao-dificil.webp" data-note="Dia difícil: cerca de 12 minutos, só o grupo do dia e o core. Conta como missão cumprida.">Dia difícil</button>
-      </div>
-      <p class="seg-note" id="seg-note">Missão completa: aquecimento, exercícios do dia, core, cardio e desaquecimento. Cerca de 30 minutos.</p>
-    </div>
-    <div class="lp"><div class="phone" id="mission"><img src="landing/app-missao.webp" alt="Missão do dia no app Ascenda 5" loading="lazy" width="600" height="1298"></div></div>
-    <div class="alist">
-      <div class="aitem sys-panel"><h3>Seu equipamento</h3><p>Só o chão já basta. Parede, cadeira, mesa, toalha na porta ou barra entram se você tiver.</p></div>
-      <div class="aitem sys-panel"><h3>Suas dores</h3><p>Punho, ombro, joelho ou lombar: os exercícios que costumam piorar saem do treino.</p></div>
-      <div class="aitem sys-panel"><h3>Seu tempo</h3><p>De 10 a 75 minutos por sessão, nos dias que você escolher.</p></div>
-      <div class="aitem sys-panel"><h3>Seu ritmo</h3><p>Treinos fáceis? Entra mais uma série. Domina o exercício? O próximo passo entra sozinho.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt">
+<section class="faixa alta video">
   <div class="wrap">
-    <span class="k">Disciplina</span>
-    <h2>Força de vontade acaba. Sistema não.</h2>
+    <h2>Veja como funciona em 3 minutos</h2>
+    <div class="video-box" id="explainer-box">
+      <button type="button" class="video-trigger" id="explainer-trigger" aria-label="Assistir: Veja como funciona em 3 minutos">
+        <img src="landing/v2-video.webp" alt="Como funciona o Ascenda 5 (calistenia em casa, do Rank E ao S)" width="1280" height="720" loading="lazy">
+        <span class="video-play"><i aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></i></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="wrap">
+    <div class="cabeca"><span class="rotulo">Os cinco atributos</span><h2>Cada um evolui com você, do Comum ao Mítico.</h2></div>
+    <div class="atributos">
+      <article class="atributo caixa"><img class="cena" src="landing/v2-emp-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Empurrar</h3><p>Peito, ombros e tríceps. Da flexão na parede à flexão de um braço.</p><span class="tira" aria-hidden="true"><img src="landing/v2-emp-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-emp-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
+      <article class="atributo caixa"><img class="cena" src="landing/v2-pux-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Puxar</h3><p>Costas e bíceps. Com barra ou só com toalha e mesa, em casa.</p><span class="tira" aria-hidden="true"><img src="landing/v2-pux-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-pux-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
+      <article class="atributo caixa"><img class="cena" src="landing/v2-per-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Pernas</h3><p>Metade dos músculos do corpo. Da cadeira ao pistol squat.</p><span class="tira" aria-hidden="true"><img src="landing/v2-per-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-per-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
+      <article class="atributo caixa"><img class="cena" src="landing/v2-cor-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Core</h3><p>O centro que protege a coluna. Da prancha ao L-sit.</p><span class="tira" aria-hidden="true"><img src="landing/v2-cor-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-cor-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
+      <article class="atributo caixa"><img class="cena" src="landing/v2-car-3.webp" alt="" width="300" height="300" loading="lazy"><div><h3>Cardio</h3><p>Fôlego para o treino e para o dia. Contínuo ou intervalado.</p><span class="tira" aria-hidden="true"><img src="landing/v2-car-1.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-2.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-3.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-4.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-5.webp" alt="" width="96" height="96" loading="lazy"><img src="landing/v2-car-6.webp" alt="" width="96" height="96" loading="lazy"></span></div></article>
+    </div>
+    <div class="dados">
+      <div class="caixa"><span>exercícios em 14 trilhas</span><b>100+</b></div>
+      <div class="caixa"><span>vídeos de demonstração</span><b>130</b></div>
+      <div class="caixa"><span>minutos por sessão</span><b>10 a 75</b></div>
+      <div class="caixa"><span>Ranks que se conquistam</span><b>E → S</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa alta" id="app">
+  <div class="wrap dentro">
+    <div>
+      <div class="cabeca"><span class="rotulo">O app por dentro</span><h2>Do aquecimento ao gráfico de evolução.</h2>
+      <p>Telas reais do app. O treino conduz você do primeiro minuto ao alongamento, e cada missão vira dado.</p></div>
+      <div class="tabs" role="tablist" aria-label="Telas do app"><button type="button" class="tab" role="tab" id="t-status" aria-selected="true" aria-controls="screen" data-img="landing/v2-app-status.webp" data-cap="Rank, Level, os cinco atributos e o seu elo fraco, em vermelho. Daqui sai o card para os Stories.">Status</button><button type="button" class="tab" role="tab" id="t-treino" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-treino.webp" data-cap="Série por série, com meta, vídeo, cronômetro e a sua marca da última vez.">Treino guiado</button><button type="button" class="tab" role="tab" id="t-calendario" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-calendario.webp" data-cap="Cada dia vira um quadradinho: concluído, parcial, agendado ou descanso.">Calendário</button><button type="button" class="tab" role="tab" id="t-graficos" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-pentagono.webp" data-cap="O pentágono, símbolo do Ascenda 5: seus 5 atributos de uma vez, o mínimo do próximo Rank e o próximo passo de cada um.">Gráficos</button><button type="button" class="tab" role="tab" id="t-ranks" aria-selected="false" aria-controls="screen" data-img="landing/v2-app-ranks.webp" data-cap="Onde você está, do E ao S, e o que falta para o próximo Rank.">Ranks</button></div>
+      <p class="legenda" id="screen-cap">Rank, Level, os cinco atributos e o seu elo fraco, em vermelho. Daqui sai o card para os Stories.</p>
+    </div>
+    <div role="tabpanel" aria-labelledby="t-status"><div class="celular" id="screen"><img src="landing/v2-app-status.webp" alt="Tela do app Ascenda 5" loading="lazy" width="780" height="1688"></div></div>
+  </div>
+</section>
+
+<section class="faixa" id="adapta">
+  <div class="wrap dentro">
+    <div>
+      <div class="cabeca"><span class="rotulo">Feito para a vida real</span><h2>Dia difícil também conta.</h2>
+      <p>Cansado ou sem tempo? Troque para a versão reduzida: só o grupo do dia e o core. A constância continua.</p></div>
+      <div class="seg" role="group" aria-label="Versão da missão">
+        <button type="button" aria-pressed="true" data-img="landing/v2-app-missao.webp" data-note="Missão completa: aquecimento, exercícios do dia, core, cardio e desaquecimento. Cerca de 20 minutos neste exemplo.">Completa</button><button type="button" aria-pressed="false" data-img="landing/v2-app-missao-dificil.webp" data-note="Dia difícil: cerca de 7 minutos neste exemplo, só o grupo do dia e o core. Conta como missão cumprida.">Dia difícil</button>
+      </div>
+      <p class="legenda" id="seg-note">Missão completa: aquecimento, exercícios do dia, core, cardio e desaquecimento. Cerca de 20 minutos neste exemplo.</p>
+      <div class="lista">
+        <div class="caixa"><b>Seu equipamento</b>Só o chão já basta. Parede, cadeira, mesa, toalha na porta ou barra entram se você tiver.</div>
+        <div class="caixa"><b>Suas dores</b>Punho, ombro, joelho ou lombar: os exercícios que costumam piorar saem do treino.</div>
+        <div class="caixa"><b>Seu tempo</b>De 10 a 75 minutos por sessão, nos dias que você escolher.</div>
+        <div class="caixa"><b>Seu ritmo</b>Treinos fáceis? Entra mais uma série. Domina o exercício? O próximo passo entra sozinho.</div>
+      </div>
+    </div>
+    <div class="celular" id="mission"><img src="landing/v2-app-missao.webp" alt="Missão do dia no app Ascenda 5" loading="lazy" width="780" height="1688"></div>
+  </div>
+</section>
+
+<section class="faixa alta">
+  <div class="wrap">
+    <div class="cabeca"><span class="rotulo">Disciplina</span><h2>Força de vontade acaba. Sistema não.</h2></div>
     <div class="trio">
-      <div class="card sys-window sys-window--calm">
-        <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
-        <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
-        <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
-        <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
-        <h3 class="sys-holo-text">Rank se conquista</h3>
-        <p>Cada Rank pede uma média dos cinco atributos e um mínimo em cada um. Ficar forte só no peito não basta.</p>
-        <div class="ranks"><span class="rank-badge sys-rank-e"><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"><span class="rank-label">RANK E</span></span><span class="rank-badge sys-rank-d"><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"><span class="rank-label">RANK D</span></span><span class="rank-badge sys-rank-c"><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"><span class="rank-label">RANK C</span></span><span class="rank-badge sys-rank-b"><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"><span class="rank-label">RANK B</span></span><span class="rank-badge sys-rank-a"><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"><span class="rank-label">RANK A</span></span><span class="rank-badge sys-rank-s"><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"><span class="rank-label">RANK S</span></span></div>
+      <div class="holo">
+        <span class="rotulo">[Sistema] Rank</span>
+        <h3>Rank se conquista</h3>
+        <p>O Rank vem de Empurrar, Puxar e Pernas. Para chegar ao A e ao S, Core e Cardio também precisam estar em dia. Ficar forte só no peito não basta.</p>
+        <ul class="escada"><li><img src="landing/rank-E.webp" alt="Rank E" width="160" height="160" loading="lazy"><span>Rank E</span></li><li><img src="landing/rank-D.webp" alt="Rank D" width="160" height="160" loading="lazy"><span>Rank D</span></li><li><img src="landing/rank-C.webp" alt="Rank C" width="160" height="160" loading="lazy"><span>Rank C</span></li><li><img src="landing/rank-B.webp" alt="Rank B" width="160" height="160" loading="lazy"><span>Rank B</span></li><li><img src="landing/rank-A.webp" alt="Rank A" width="160" height="160" loading="lazy"><span>Rank A</span></li><li><img src="landing/rank-S.webp" alt="Rank S" width="160" height="160" loading="lazy"><span>Rank S</span></li></ul>
       </div>
-      <div class="card pen sys-panel sys-panel-red">
-        <h3 class="sys-holo-red">Zona de Penalidade</h3>
-        <p>Perdeu a missão? Um desafio leve de 3 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar. Grátis para sempre.</p>
+      <div class="holo vermelho">
+        <span class="rotulo">[Zona de Penalidade]</span>
+        <h3>Perdeu a missão?</h3>
+        <p>Um desafio leve de 3 minutos para não quebrar o ritmo. Com dor ou doente, é só dispensar. Grátis para sempre.</p>
       </div>
-      <div class="card sys-panel">
+      <div class="holo">
+        <span class="rotulo">[Sistema] Recuperação</span>
         <h3>Descanso no plano</h3>
         <p>O app mostra quando cada grupo está pronto, propõe recuperação ativa leve e, a cada 4 semanas, uma semana mais leve.</p>
       </div>
     </div>
-    <div class="who">
-      <div><b>Começando do zero</b>O Rank E existe para isso.</div>
-      <div><b>Largou a academia</b>Treino em casa, no seu horário.</div>
-      <div><b>Já faz calistenia</b>Trilhas até o movimento de elite.</div>
-      <div><b>Sem equipamento</b>Chão e parede bastam para começar.</div>
+    <div class="lista quem" style="margin-top:1rem">
+      <div class="caixa"><b>Começando do zero</b>O Rank E existe para isso.</div>
+      <div class="caixa"><b>Largou a academia</b>Treino em casa, no seu horário.</div>
+      <div class="caixa"><b>Já faz calistenia</b>Trilhas até o movimento de elite.</div>
+      <div class="caixa"><b>Sem equipamento</b>Chão e parede bastam para começar.</div>
     </div>
   </div>
 </section>
 
-<section class="band" id="planos">
+<section class="faixa" id="planos">
   <div class="wrap">
-    <span class="k">Planos</span>
-    <h2>Comece grátis. Assine quando quiser tudo.</h2>
-    <div class="plans">
-      <div class="card plan best sys-panel">
-        <span class="badge">MAIS ESCOLHIDO</span>
-        <h3>Anual</h3>
-        <div class="price">R$ 149,90 <small>/ano</small></div>
-        <p>equivale a R$ 12,49/mês</p>
+    <div class="cabeca"><span class="rotulo">Planos</span><h2>Comece grátis. Assine quando quiser tudo.</h2></div>
+    <div class="planos">
+      <div class="holo dourado plano">
+        <div class="cima"><h3>Anual</h3><span class="selo">Economize 37%</span></div>
+        <div class="preco">R$ 149,90 <small>/ano</small></div>
+        <p class="conta">Equivale a R$ 12,49/mês. Doze meses do mensal: 12 × R$ 19,90 = R$ 238,80. <b>São R$ 88,90 a menos.</b></p>
         <ul><li>Todas as missões, com progressão automática</li><li>Aquecimento, alongamento e recuperação com vídeo</li><li>Testes de Domínio para subir de Rank</li><li>7 dias grátis após cadastrar o cartão</li></ul>
-        <a class="btn btn-gold" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
+        <a class="botao assinatura" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
       </div>
-      <div class="card plan plan--blue sys-panel">
-        <span class="badge">cancele quando quiser</span>
+      <div class="holo plano">
         <h3>Mensal</h3>
-        <div class="price">R$ 19,90 <small>/mês</small></div>
-        <ul><li>Tudo do anual</li><li>Sem teste grátis · cobra na hora (7 dias de garantia)</li></ul>
-        <a class="btn btn-blue" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
+        <div class="preco">R$ 19,90 <small>/mês</small></div>
+        <ul><li>Tudo do anual</li><li>Cancele quando quiser</li><li class="nota">Sem teste grátis · cobra na hora (7 dias de garantia)</li></ul>
+        <a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a>
       </div>
-      <div class="card plan sys-panel">
+      <div class="holo plano">
         <h3>Grátis</h3>
-        <div class="price">R$ 0</div>
-        <p>para conhecer o sistema</p>
+        <div class="preco">R$ 0</div>
+        <p class="conta">Para conhecer o Sistema.</p>
         <ul><li>Avaliação, Rank e painel de atributos</li><li>2 missões por semana</li><li>Zona de Penalidade e histórico</li></ul>
-        <a class="ghost" href="app/?utm_source=site&amp;utm_content=plano_gratis">Começar grátis</a>
+        <a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_gratis">Começar grátis</a>
       </div>
     </div>
-    <div class="trust">
-      <div><b>Cancele no app</b>Dois toques, sem ligar para ninguém.</div>
-      <div><b>7 dias para desistir</b>Pediu, recebe o dinheiro de volta.</div>
-      <div><b>Sem conta no Mercado Pago</b>Cartão de crédito no app.</div>
-      <div><b>Seus dados são seus</b>Exporte ou exclua quando quiser.</div>
+    <div class="caixa garantia"><h3>7 dias para desistir</h3><p>Pediu, recebe o dinheiro de volta. Fale com a gente: <a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></p></div>
+    <div class="lista confia" style="margin-top:.75rem">
+      <div class="caixa"><b>Cancele no app</b>Dois toques, sem ligar para ninguém.</div>
+      <div class="caixa"><b>Sem conta no Mercado Pago</b>Cartão de crédito no app.</div>
+      <div class="caixa"><b>Seus dados são seus</b>Exporte ou exclua quando quiser.</div>
     </div>
   </div>
 </section>
 
-<section class="band alt">
-  <div class="wrap faq-grid">
+<section class="faixa alta">
+  <div class="wrap perguntas">
     <div>
-      <span class="k">Perguntas frequentes</span>
-      <h2>Antes de começar</h2>
-      <details class="sys-panel"><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme, mesa, toalha ou barra, o app usa a seu favor.</p></details>
-      <details class="sys-panel"><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí, do primeiro passo de cada trilha se for preciso.</p></details>
-      <details class="sys-panel"><summary>Tenho dor no joelho, punho, ombro ou lombar. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
-      <details class="sys-panel"><summary>O que é de graça?</summary><p>A avaliação, o seu Rank, o painel de atributos, o histórico, 2 missões por semana e a Zona de Penalidade. A assinatura libera todas as missões, aquecimento e recuperação com vídeo e os Testes de Domínio.</p></details>
-      <details class="sys-panel"><summary>Funciona sem internet?</summary><p>Sim. O treino e o progresso ficam no aparelho e sincronizam quando houver conexão. Só os vídeos precisam de internet.</p></details>
-      <details class="sys-panel"><summary>Preciso de conta no Mercado Pago? Como cancelo?</summary><p>Não precisa. Você paga com cartão de crédito dentro do app. Para cancelar: Configurações → Assinatura → Cancelar renovação. Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta.</p></details>
-      <details class="sys-panel"><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador e pode ser instalado na tela inicial. A versão da Google Play está a caminho.</p></details>
+      <div class="cabeca" style="margin-bottom:.5rem"><span class="rotulo">Perguntas frequentes</span><h2>Antes de começar</h2></div>
+      <details class="caixa"><summary>Preciso de academia ou equipamento?</summary><p>Não. Dá para começar só com o chão. Se tiver parede, cadeira firme, mesa, toalha ou barra, o app usa a seu favor.</p></details>
+      <details class="caixa"><summary>Funciona para quem está parado há muito tempo?</summary><p>Sim. A avaliação mede o seu nível hoje e o treino começa daí, do primeiro passo de cada trilha se for preciso.</p></details>
+      <details class="caixa"><summary>Tenho dor no joelho, punho, ombro ou lombar. E agora?</summary><p>A avaliação pergunta sobre dores e o app evita os exercícios que costumam piorar cada uma. Dor forte ou lesão: fale antes com um profissional de saúde.</p></details>
+      <details class="caixa"><summary>O que é de graça?</summary><p>A avaliação, o seu Rank, o painel de atributos, o histórico, 2 missões por semana e a Zona de Penalidade. A assinatura libera todas as missões, aquecimento e recuperação com vídeo e os Testes de Domínio.</p></details>
+      <details class="caixa"><summary>Funciona sem internet?</summary><p>Sim. O treino e o progresso ficam no aparelho e sincronizam quando houver conexão. Só os vídeos precisam de internet.</p></details>
+      <details class="caixa"><summary>Preciso de conta no Mercado Pago? Como cancelo?</summary><p>Não precisa. Você paga com cartão de crédito dentro do app. Para cancelar: Configurações → Assinatura → Cancelar renovação. Você tem 7 dias depois da primeira cobrança para pedir o dinheiro de volta.</p></details>
+      <details class="caixa"><summary>Tem para Android e iPhone?</summary><p>Hoje o app funciona no navegador do celular ou do computador e pode ser instalado na tela inicial. A versão da Google Play está a caminho.</p></details>
     </div>
-    <div class="card parents sys-panel">
-      <span class="k">Para pais e responsáveis</span>
-      <h3>Movimento que tira da tela e põe no corpo.</h3>
+    <div class="holo pais">
+      <span class="rotulo">Para pais e responsáveis</span>
+      <h3 style="margin-top:.5rem">Movimento que tira da tela e põe no corpo.</h3>
       <ul>
         <li>Só para maiores de 18 anos</li>
         <li>Peso do corpo, adaptado ao nível e às dores informadas</li>
@@ -475,63 +353,35 @@
   <b>O método se apoia em:</b> componentes da aptidão física do ACSM · Diretrizes da OMS (2020) · Guia de Atividade Física para a População Brasileira (Ministério da Saúde, 2021) · aquecimento RAMP (Ian Jeffreys) · movimentos fundamentais (Dan John) · progressões com o peso do corpo (Steven Low, <i>Overcoming Gravity</i>). Sem vínculo com esses autores e instituições. O app não substitui orientação médica.
 </div>
 
-<section class="follow" aria-label="Siga a jornada">
+<section class="fim">
+  <img src="landing/v2-ascendido-capa.webp" alt="" loading="lazy" width="1152" height="2016">
   <div class="wrap">
-    <span class="follow-label">Siga a jornada</span>
-    <div class="follow-links">
-      <a href="https://www.instagram.com/ascenda.5/" target="_blank" rel="noopener" aria-label="Instagram (@ascenda.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
-      <a href="https://www.tiktok.com/@ascendacinco" target="_blank" rel="noopener" aria-label="TikTok (@ascendacinco)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg><span>TikTok</span></a>
-      <a href="https://www.facebook.com/profile.php?id=61597004793889" target="_blank" rel="noopener" aria-label="Facebook (Ascenda 5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook</span></a>
-      <a href="https://www.youtube.com/@ascenda5" target="_blank" rel="noopener" aria-label="YouTube (@ascenda5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a>
+    <div class="holo forte">
+      <span class="rotulo">[Sistema] Seu despertar</span>
+      <h2>O primeiro passo leva 3 minutos.</h2>
+      <p>Descubra seu Rank e o seu elo fraco agora. Se não fizer sentido para você, não custou nada.</p>
+      <a class="botao principal" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank grátis</a>
     </div>
-  </div>
-</section>
-
-<section class="final">
-  <img src="landing/final.webp" alt="" loading="lazy" width="840" height="1120">
-  <div class="wrap sys-window">
-    <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
-    <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
-    <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
-    <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
-    <span class="k">Seu despertar</span>
-    <h2>O primeiro passo leva 3 minutos.</h2>
-    <p>Descubra seu Rank e o seu elo fraco agora. Se não fizer sentido para você, não custou nada.</p>
-    <a class="btn" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank grátis</a>
   </div>
 </section>
 </main>
 
-<div class="wrap">
-  <footer>
-    <div class="footer-top">
-      <nav><a href="app/">Abrir o app</a><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav>
-      <div class="socials" aria-label="Redes sociais">
-        <a href="https://www.instagram.com/ascenda.5/" target="_blank" rel="noopener" aria-label="Instagram (@ascenda.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
-        <a href="https://www.tiktok.com/@ascendacinco" target="_blank" rel="noopener" aria-label="TikTok (@ascendacinco)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
-        <a href="https://www.facebook.com/profile.php?id=61597004793889" target="_blank" rel="noopener" aria-label="Facebook (Ascenda 5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-        <a href="https://www.youtube.com/@ascenda5" target="_blank" rel="noopener" aria-label="YouTube (@ascenda5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
-      </div>
+<footer>
+  <div class="wrap">
+    <span class="rotulo">Siga a jornada</span>
+    <div class="siga">
+      <a class="caixa" href="https://www.instagram.com/ascenda.5/" target="_blank" rel="noopener" aria-label="Instagram (@ascenda.5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
+      <a class="caixa" href="https://www.tiktok.com/@ascendacinco" target="_blank" rel="noopener" aria-label="TikTok (@ascendacinco)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg><span>TikTok</span></a>
+      <a class="caixa" href="https://www.facebook.com/profile.php?id=61597004793889" target="_blank" rel="noopener" aria-label="Facebook (Ascenda 5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook</span></a>
+      <a class="caixa" href="https://www.youtube.com/@ascenda5" target="_blank" rel="noopener" aria-label="YouTube (@ascenda5)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/></svg><span>YouTube</span></a>
     </div>
-    <p>Ascenda 5 · Do Rank E ao S, quem evolui é você. Imagens dos caçadores ilustrativas. Em caso de dor forte ou lesão, procure um profissional de saúde.</p>
-  </footer>
-</div>
+    <nav><a href="app/">Abrir o app</a><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav>
+    <p>Ascenda 5 · Do Rank E ao S, quem evolui é você. Imagens do Ascendido ilustrativas. Em caso de dor forte ou lesão, procure um profissional de saúde.</p>
+  </div>
+</footer>
 
 <script>
 {
-  // Carrossel dos caçadores (celular): pontos acompanham a rolagem e levam ao card.
-  const track = document.getElementById('hunters');
-  const cards = [...track.children];
-  const dots = [...document.querySelectorAll('.dots button')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  dots.forEach((d, i) => d.addEventListener('click', () => {
-    track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft - (track.clientWidth - cards[i].clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
-  }));
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting && e.intersectionRatio > 0.6) { const i = cards.indexOf(e.target); dots.forEach((d, j) => d.setAttribute('aria-current', String(i === j))); }
-  }), { root: track, threshold: [0.6] });
-  cards.forEach((c) => io.observe(c));
-
   // Telas do app.
   const tabs = [...document.querySelectorAll('.tab')];
   const screen = document.querySelector('#screen img');

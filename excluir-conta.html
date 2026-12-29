@@ -5,47 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excluir conta · Ascenda 5</title>
 <meta name="description" content="Como excluir sua conta e seus dados do Ascenda 5.">
-<style>
-  :root { --bg:#080C26; --card:#0F1538; --text:#E8ECFF; --muted:#A9B2D9; --accent:#00EDF4; }
-  * { box-sizing: border-box; }
-  @font-face { font-family:'Open Sans'; font-weight:400; font-display:swap; src:url('fonts/open-sans-latin-400-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Open Sans'; font-weight:600; font-display:swap; src:url('fonts/open-sans-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Open Sans'; font-weight:700; font-display:swap; src:url('fonts/open-sans-latin-700-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Open Sans'; font-weight:800; font-display:swap; src:url('fonts/open-sans-latin-800-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Chakra Petch'; font-weight:500; font-display:swap; src:url('fonts/chakra-petch-latin-500-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Chakra Petch'; font-weight:600; font-display:swap; src:url('fonts/chakra-petch-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family:'Chakra Petch'; font-weight:700; font-display:swap; src:url('fonts/chakra-petch-latin-700-normal.woff2') format('woff2'); }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  header a { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .04em; }
-  h1, h2, header a, .cta { font-family:'Chakra Petch',sans-serif; }
-  h1 { font-size: 1.8rem; line-height: 1.2; margin: 24px 0 4px; }
-  h2 { font-size: 1.1rem; margin: 28px 0 6px; color: var(--accent); text-shadow: 0 0 12px rgba(0,237,244,.45); }
-  p, li { color: var(--muted); }
-  a { color: var(--accent); }
-  .meta { font-size: .9rem; }
-  .card { background: var(--card); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
-  .card h2:first-child { margin-top: 0; }
-  /* RITMO (revisão 07/12): respiro generoso abaixo da janela de topo. */
-  .sys-window + h2 { margin-top: 40px; }
-  .sys-window + .card { margin-top: 32px; }
-  .cta { display: inline-block; margin-top: 16px; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none; filter: drop-shadow(0 0 12px rgba(0,237,244,.4)); clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); }
-  nav { display:flex; gap:16px; flex-wrap:wrap; margin-top: 40px; font-size: .9rem; }
-</style>
+<meta name="theme-color" content="#04101F">
+<link rel="icon" type="image/webp" href="app/icons/icon-96.webp">
+
 <link rel="stylesheet" href="system.css">
 </head>
-<body><main>
-<header><a href="./">ASCENDA 5</a></header>
+<body><main class="documento">
+<header><a href="./"><img src="app/brand/logo-horizontal.webp" alt="ASCENDA 5" width="144" height="27"></a></header>
 <h1>Excluir sua conta e seus dados</h1>
-<div class="sys-window sys-window--calm" role="region" aria-label="Notificação do Sistema">
-  <span class="sys-rail sys-rail-top" aria-hidden="true"></span>
-  <span class="sys-rail sys-rail-bottom" aria-hidden="true"></span>
-  <span class="sys-side-line sys-side-line-left" aria-hidden="true"></span>
-  <span class="sys-side-line sys-side-line-right" aria-hidden="true"></span>
-  <div class="sys-popup-head"><span class="sys-icon-box" aria-hidden="true">i</span><span class="sys-popup-title">Sistema</span></div>
+<div class="holo" role="region" aria-label="Notificação do Sistema">
+  <span class="rotulo">[Sistema]</span>
   <p class="sys-popup-text">Você pode excluir a sua conta do Ascenda 5, com os dados ligados a ela, a qualquer momento.</p>
 </div>
-<div class="card sys-panel">
+<div class="card holo">
 <h2>Pelo app (na hora)</h2>
 <ol>
 <li>Abra a <a href="app/#/account#delete-account">tela da conta</a> e entre com o seu e-mail ou com o Google. Você não precisa autorizar nada. Dentro do app, ela fica em <strong>Configurações → Conta</strong>.</li>
@@ -53,7 +25,7 @@
 </ol>
 <p>A conta e o que está ligado a ela no nosso banco são apagados na hora.</p>
 </div>
-<div class="card sys-panel">
+<div class="card holo">
 <h2>Por e-mail</h2>
 <p>Se não conseguir pelo app, mande um e-mail para <a href="mailto:ascendacinco@gmail.com?subject=Excluir%20minha%20conta">ascendacinco@gmail.com</a> a partir do endereço da sua conta, com o assunto "Excluir minha conta". A exclusão é feita em até 7 dias e você recebe uma confirmação.</p>
 </div>
