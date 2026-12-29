@@ -37,14 +37,14 @@
 })();
 </script>
 <link rel="stylesheet" href="site/estilo.css">
-<noscript><style>canvas,.leque,.carta,.pergunta,.escada,.aviso,#som,.olhos,.evolucao,.passos,.h2b,.h2c,.visor{display:none!important}.hero,.olhos,.passos,.evolucao,.final{height:auto!important}.tela{position:relative!important;height:auto!important;min-height:0!important;padding:90px 16px 40px}.tela *{position:static!important;opacity:1!important;transform:none!important;translate:none!important;filter:none!important;visibility:visible!important}.nojs{position:fixed;z-index:20;inset:auto 0 0;padding:14px;background:#07182e;text-align:center}</style></noscript>
+<noscript><style>canvas,.leque,.carta,.pergunta,.escada,.aviso,#som,.olhos,.evolucao,.passos,.h2b,.h2c,.visor{display:none!important}.hero,.olhos,.passos,.evolucao,.final{height:auto!important}.tela{position:relative!important;height:auto!important;min-height:0!important;padding:90px 16px 40px}.palco{height:auto!important}.tela *{position:static!important;opacity:1!important;transform:none!important;translate:none!important;filter:none!important;visibility:visible!important}.nojs{position:fixed;z-index:20;inset:auto 0 0;padding:14px;background:#07182e;text-align:center}</style></noscript>
 </head>
 <body>
 <canvas id="nevoa" aria-hidden="true"></canvas>
 <header class="topo"><a href="#inicio" aria-label="Ascenda 5, início"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"></a><a class="ir" href="#planos">Planos</a><button type="button" id="som" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg><span>Som</span></button></header>
 <main>
 
-<section class="hero um" id="inicio" data-s><div class="tela">
+<section class="hero um" id="inicio" data-s><div class="tela"><div class="palco">
  <div class="h1b"><p class="oque">App de calistenia em forma de RPG</p><h1>Qual é o seu Rank?</h1><p>Descubra seu nível, do E ao S, e receba seu treino pronto para fazer em casa.</p></div>
  <div class="leque" aria-hidden="true"></div>
  <button type="button" class="carta" aria-label="Parar a troca de visuais"><span class="giro"><canvas width="420" height="799"></canvas></span></button>
@@ -54,25 +54,25 @@
  </div>
  <div class="h2b"><h2>Cada treino muda quem ele é.</h2><p aria-live="polite">Equipamento você ganha treinando. O card e o filtro você escolhe.</p></div>
  <div class="h2c"><dl class="visor"><div><dt>Equipamento</dt><dd></dd></div><div><dt>Card</dt><dd></dd></div><div><dt>Filtro</dt><dd></dd></div></dl><button type="button" class="botao secundario parar">Parar neste visual</button><a class="botao principal rankdele" href="app/?utm_source=site&amp;utm_content=visual">Descobrir o Rank dele</a></div>
-</div></section>
+</div></div></section>
 
 
 
-<section class="olhos cena"><div class="tela"><canvas aria-hidden="true"></canvas><div class="frases">
- <p class="fala on">Você já começou a treinar.</p><p class="fala">E já parou.</p><p class="fala">Força de vontade acaba.</p><h2 class="fala">O Sistema, não.</h2></div></div></section>
+<section class="olhos cena"><div class="tela"><canvas aria-hidden="true"></canvas><div class="palco"><div class="frases">
+ <p class="fala on">Você já começou a treinar.</p><p class="fala">E já parou.</p><p class="fala">Força de vontade acaba.</p><h2 class="fala">O Sistema, não.</h2></div></div></div></section>
 
-<section class="passos" data-s><div class="tela">
+<section class="passos" data-s><div class="tela"><div class="palco">
  <div class="p-txt"><h2>Do sofá à primeira missão.</h2><ol>
   <li class="on"><b>Marque o que você já faz</b><span>Flexão na parede ou de um braço. Todo ponto de partida serve.</span></li>
   <li><b>Veja seu Rank e seu elo fraco</b><span>Você confirma o e-mail e o resultado aparece: cinco notas e o ponto que segura você.</span></li>
   <li><b>Cumpra a missão do dia</b><span>Exercício, série e tempo prontos. Só o chão já basta.</span></li>
   <li><b>Suba e equipe</b><span>Seu treino vira nota, Level e armadura.</span></li></ol></div>
  <div class="fone"><div class="aparelho" role="img" aria-label="O app sendo usado: marcar exercícios, ver o pentágono, cumprir a missão e evoluir o personagem"></div></div>
-</div></section>
+</div></div></section>
 
 <section class="video"><div class="wrap"><h2>Veja o Sistema funcionando.</h2><p class="apoio">Vídeo de 4 minutos, do Rank E ao S.</p><div class="video-box" id="explainer-box"><a id="explainer-trigger" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5grMJSH-BM8" aria-label="Assistir ao vídeo: como funciona o Ascenda 5"><img src="site/img/video.webp" alt="" width="1280" height="720" loading="lazy"><i aria-hidden="true"></i></a></div><p class="yt"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5grMJSH-BM8">Abrir no YouTube</a></p></div></section>
 
-<section class="evolucao cena" id="evolucao"><div class="tela"><canvas aria-hidden="true"></canvas>
+<section class="evolucao cena" id="evolucao"><div class="tela"><canvas aria-hidden="true"></canvas><div class="palco">
  <div class="brasao" aria-hidden="true"><img src="site/img/rank-E.webp" alt=""><img src="site/img/rank-D.webp" alt=""><img src="site/img/rank-C.webp" alt=""><img src="site/img/rank-B.webp" alt=""><img src="site/img/rank-A.webp" alt=""><span>?</span></div>
  <nav class="escada" aria-label="Ranks"><button type="button" data-i="5" aria-label="Rank S">S</button><button type="button" data-i="4" aria-label="Rank A">A</button><button type="button" data-i="3" aria-label="Rank B">B</button><button type="button" data-i="2" aria-label="Rank C">C</button><button type="button" data-i="1" aria-label="Rank D">D</button><button type="button" data-i="0" aria-label="Rank E">E</button></nav>
  <div class="caixa-falas">
@@ -82,7 +82,7 @@
   <section class="fala holo"><span class="rotulo">[Sistema] Rank B · nota 48+</span><h2>O que era difícil virou aquecimento.</h2><p>Dominou um exercício, o próximo abre.</p></section>
   <section class="fala holo"><span class="rotulo">[Sistema] Rank A · nota 66+</span><h2>O corpo inteiro em dia.</h2><p>Daqui em diante, Core e Cardio também contam.</p></section>
   <section class="fala holo vermelho"><span class="rotulo">[Sistema] Rank S · secreto</span><h2>Este a gente não mostra aqui.</h2><p>Você descobre no app, treinando.</p><a class="botao principal" href="app/?utm_source=site&amp;utm_content=rank_s">Ver onde eu começo</a></section>
- </div></div></section>
+ </div></div></div></section>
 
 <section class="atributos"><div class="wrap"><h2>Cinco atributos. Um corpo inteiro.</h2><p class="apoio">Ficar forte só no peito não sobe de Rank. O Sistema mostra qual dos cinco está atrasado.</p><div class="lista-at"></div></div></section>
 
@@ -126,7 +126,7 @@
  <p class="refs"><b>O método se apoia em:</b> componentes da aptidão física do ACSM, Diretrizes da OMS (2020), Guia de Atividade Física para a População Brasileira (2021), aquecimento RAMP (Ian Jeffreys), movimentos fundamentais (Dan John) e progressões com o peso do corpo (Steven Low, <i>Overcoming Gravity</i>). Sem vínculo com esses autores e instituições. O app não substitui orientação médica.</p>
 </div></section>
 
-<section class="final" data-s><div class="tela"><div class="f-txt"><h2>E você, qual é o seu Rank?</h2><p>Faça a avaliação. A sua letra aparece neste card.</p></div><div class="carta segredo" aria-hidden="true"><span class="giro"><canvas width="420" height="799"></canvas></span><b>?</b></div><div class="f-cta"><a class="botao principal" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank</a><p class="miudo">Se não fizer sentido para você, não custou nada.</p></div></div></section>
+<section class="final" data-s><div class="tela"><div class="palco"><div class="f-txt"><h2>E você, qual é o seu Rank?</h2><p>Faça a avaliação. A sua letra aparece neste card.</p></div><div class="carta segredo" aria-hidden="true"><span class="giro"><canvas width="420" height="799"></canvas></span><b>?</b></div><div class="f-cta"><a class="botao principal" href="app/?utm_source=site&amp;utm_content=final">Descobrir meu Rank</a><p class="miudo">Se não fizer sentido para você, não custou nada.</p></div></div></div></section>
 </main>
 <footer><div class="wrap"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"><p>Use o Sistema. Ascenda.</p><nav><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a target="_blank" rel="noopener" href="https://www.instagram.com/ascenda.5/">Instagram</a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@ascendacinco">TikTok</a><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61597004793889">Facebook</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@ascenda5">YouTube</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav><p class="refs">Cards e números de exemplo. Imagens do Ascendido ilustrativas. Em caso de dor forte ou lesão, procure um profissional de saúde.</p></div></footer>
 <aside class="avisos" aria-label="Avisos do Sistema"></aside>

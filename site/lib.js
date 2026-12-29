@@ -35,8 +35,8 @@ function ruido(){const w=256,d=new Uint8Array(w*w*4);let s=7;const rnd=()=>(s=(s
  for(let i=0;i<w*w;i++){d[i*4+2]=0;d[i*4+3]=rnd()*255}return{data:d,w,h:w}}
 // laço: só trabalha quando a seção está na tela; a qualidade baixa sozinha se o aparelho cansar
 export function palco(lar,cv,quadro){
- const S={p:0,alvo:0,mx:0,my:0,tx:0,ty:0,t:0,W:1,H:1,q:1,fps:60,dpr:1,vel:0};let na=false,ant=0,soma=0,cont=0,ini=0,ro=0;
- const med=()=>{const r=cv.parentElement.getBoundingClientRect();S.W=r.width;S.H=r.height;const lim=Math.sqrt((S.W<900?1.15e6:1.6e6)/(S.W*S.H));S.dpr=Math.min(Math.min(devicePixelRatio||1,2)*S.q,Math.max(lim*S.q,.5));const w=Math.round(S.W*S.dpr),h=Math.round(S.H*S.dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
+ const S={p:0,alvo:0,mx:0,my:0,tx:0,ty:0,t:0,W:1,H:1,V:1,q:1,fps:60,dpr:1,vel:0};let na=false,ant=0,soma=0,cont=0,ini=0,ro=0;
+ const med=()=>{const r=cv.parentElement.getBoundingClientRect();S.W=r.width;S.H=r.height;S.V=cv.nextElementSibling?.offsetHeight||S.H;const lim=Math.sqrt((S.W<900?1.15e6:1.6e6)/(S.W*S.H));S.dpr=Math.min(Math.min(devicePixelRatio||1,2)*S.q,Math.max(lim*S.q,.5));const w=Math.round(S.W*S.dpr),h=Math.round(S.H*S.dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
  const f=a=>{if(!na){ro=0;return}ro=requestAnimationFrame(f);const dt=Math.min(.1,(a-ant)/1000||.016);ant=a;S.dt=dt;soma+=dt;
   if(++cont===40){S.fps=Math.round(40/soma);if(a-ini>1500&&!window.__fixo&&S.fps<42&&S.q>.4){S.q*=.8;med()}soma=cont=0}
   S.t=calmo?6:a/1000;const r=lar.getBoundingClientRect();S.alvo=clamp(-r.top/Math.max(1,r.height-S.H));const p0=S.p;S.p=calmo||window.__fixo?S.alvo:mix(S.p,S.alvo,1-Math.exp(-dt*9));S.vel=(S.p-p0)/dt;

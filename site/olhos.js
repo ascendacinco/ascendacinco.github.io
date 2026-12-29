@@ -33,6 +33,6 @@ export default function(lar){
  palco(lar,cv,S=>{if(!pd){pd=1;G.foto('rosto').then(t=>A=t);G.foto('prof').then(t=>B=t)}
   const p=S.p,n=p<.24?0:p<.46?1:p<.68?2:3;fala(n);const lig=p>.68;if(lig&&!foi){foi=true;if(!calmo)W=0;lar.dispatchEvent(new CustomEvent('acende'))}if(!lig)foi=false;
   const wk=ss(.10,.50,p)*.34+ss(.66,.72,p)*.66,ex=ss(.67,.73,p)*.75;W=Math.min(1,W+S.dt/1.25);if(!A||!B)return;
-  const d=S.dpr,desk=S.W>=900,z=1+p*.16,pw=(desk?Math.max(S.H*.92,S.W*.40):Math.max(S.W*1.06,S.H*.62))*z,ph=pw*1.75,cx=desk?S.W*.68:S.W*.5,py=(desk?S.H*.44:S.H*.35)-ph*.2965,R=[cv.width,cv.height];
+  const d=S.dpr,desk=S.W>=900,z=1+p*.16,pw=(desk?Math.max(S.V*.92,S.W*.40):Math.max(S.W*1.06,S.V*.62))*z,ph=pw*1.75,cx=desk?S.W*.68:S.W*.5,py=(desk?S.V*.44:S.V*.35)-ph*.2965,R=[cv.width,cv.height];
   g.viewport(0,0,...R);P.set({R,T:S.t,N:G.ruido,A,B,C:[(cx-pw*.496)*d,py*d,pw*d,ph*d],M:[S.mx,S.my],wk,ex,W:W<1?W:0,Dz:0,seg:0});G.quad(P);
   fg({T:S.t,R,c:[.30,.66,1],V:1+ex*2,F:.25+wk*.5+ex*.3,C:[0,.4],O:W<1?Math.sin(W*3.14)*.25:0});window.__olho=1})}

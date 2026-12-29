@@ -53,6 +53,6 @@ export default function(lar){
   pede('L','glow');pede('Z','altar');for(const k of[i,i+1,i+2])if(k<=N){pede('c'+k,'c'+(k+1));pede('s'+k,'s-'+E[k][0])}
   if(at!==ult){if(at>ult&&!calmo){onda=0;bri=1}ult=at;lar.dispatchEvent(new CustomEvent('troca'))}onda=Math.min(1,onda+S.dt/1.1);bri*=Math.exp(-S.dt*3.2);
   if(fala(at)){bs.forEach((b,k)=>b.classList.toggle('on',k===at));bt.forEach(b=>{b.classList.toggle('on',+b.dataset.i<=at);b.setAttribute('aria-current',+b.dataset.i===at)});lar.style.setProperty('--tom',E[at][1]);lar.dataset.at=at}
-  const d=S.dpr,desk=S.W>=900,H=S.H,ch=desk?H*.80:Math.min(H*.655-H*.03-64,S.W*1.40),cw=ch*480/784,topo=desk?H*.10:H*.650-ch,x=(desk?S.W*.66:S.W*.5)-cw*.49+S.mx*-6,y=topo+S.my*-3;
+  const d=S.dpr,desk=S.W>=900,H=S.V,ch=desk?H*.80:Math.min(H*.655-H*.03-64,S.W*1.40),cw=ch*480/784,topo=desk?H*.10:H*.650-ch,x=(desk?S.W*.66:S.W*.5)-cw*.49+S.mx*-6,y=topo+S.my*-3;
   const u={R:[cv.width,cv.height],T:S.t,N:G.ruido,A:X['s'+i],B:X['s'+(i+1)]||X['s'+i],S0:X['c'+i],S1:X['c'+(i+1)]||X['c'+i],L:X.L,Z:X.Z,X:null,C:[x*d,y*d,cw*d,ch*d],M:[S.mx,S.my],c0:cor[i],c1:cor[i+1],D,K,i0:i+1,i1:i+2,g0:aura[i],g1:aura[i+1],dr:0,seg:i===N-1?1:0,W:onda<1?onda:0,pr:S.p,brilho:bri,desk:desk?1:0};
   G.g.viewport(0,0,cv.width,cv.height);P.set(u);G.quad(P);fg({T:S.t,R:u.R,c:cor[i].map((a,k)=>mix(a,cor[i+1][k],K)),V:1+bri*3+i*.25,F:.5+i*.09,C:[(x+cw/2)/S.W*2-1,0],O:0});window.__evo=!!(X.c0&&X.s0&&X['c'+(i+1)]&&X['s'+(i+1)])})}
