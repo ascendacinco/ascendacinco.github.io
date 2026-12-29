@@ -4,7 +4,7 @@
 <meta name="description" content="Descubra seu Rank, do E ao S, e receba o treino pronto para fazer em casa. Calistenia em forma de jogo, com mais de 100 exercícios em vídeo. Avaliação grátis.">
 <link rel="canonical" href="https://ascenda5.com.br/">
 <meta property="og:title" content="Qual é o seu Rank? · Ascenda 5">
-<meta property="og:description" content="Avaliação grátis. O Sistema mede seu corpo, do E ao S, e monta seu treino para fazer em casa.">
+<meta property="og:description" content="App de calistenia em forma de RPG. Descubra seu nível, do E ao S, e receba seu treino pronto para fazer em casa. Avaliação grátis.">
 <meta property="og:image" content="https://ascenda5.com.br/site/img/og.jpg">
 <meta property="og:url" content="https://ascenda5.com.br/">
 <meta property="og:type" content="website">
@@ -41,11 +41,11 @@
 </head>
 <body>
 <canvas id="nevoa" aria-hidden="true"></canvas>
-<header class="topo"><a href="#inicio" aria-label="Ascenda 5, início"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"></a><button type="button" id="som" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg><span>Som</span></button></header>
+<header class="topo"><a href="#inicio" aria-label="Ascenda 5, início"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"></a><a class="ir" href="#planos">Planos</a><button type="button" id="som" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg><span>Som</span></button></header>
 <main>
 
 <section class="hero um" id="inicio" data-s><div class="tela">
- <div class="h1b"><h1>Qual é o seu Rank?</h1><p>O Sistema mede seu corpo, do E ao S, e monta seu treino para fazer em casa.</p></div>
+ <div class="h1b"><p class="oque">App de calistenia em forma de RPG</p><h1>Qual é o seu Rank?</h1><p>Descubra seu nível, do E ao S, e receba seu treino pronto para fazer em casa.</p></div>
  <div class="leque" aria-hidden="true"></div>
  <button type="button" class="carta" aria-label="Parar a troca de visuais"><span class="giro"><canvas width="420" height="799"></canvas></span></button>
  <div class="h1c">
@@ -96,13 +96,19 @@
 
 <section class="oferta" id="planos"><div class="wrap">
  <h2>O preço vai subir. O seu não precisa.</h2><p class="apoio">Este é o preço de lançamento. Quem assina agora renova pelo mesmo valor.</p>
+ <div class="porque holo"><h3>Anotar treino é fácil. Difícil é saber o que fazer.</h3>
+  <table><thead><tr><th scope="col">App de anotar treino</th><th scope="col">Ascenda 5</th></tr></thead><tbody>
+   <tr><td>Você monta o treino</td><td>O treino chega pronto</td></tr>
+   <tr><td>Você decide quando subir</td><td>O Sistema sobe a dificuldade</td></tr>
+   <tr><td>Guarda um histórico</td><td>Mostra seu Rank e o que falta para o próximo</td></tr></tbody></table></div>
+ <p class="comeca">Todo plano começa pela avaliação grátis. Você vê seu Rank e confirma o plano dentro do app.</p>
  <div class="planos">
-  <article class="holo dourado anual"><span class="selo">Economize 37%</span><h3>Premium anual</h3><div class="preco"><small>R$</small> <b data-ate="12.49">12,49</b> <small>por mês</small></div><p class="conta">R$ 149,90 por ano. No mensal, 12 × R$ 19,90 dariam R$ 238,80. <b>São R$ 88,90 a menos.</b></p>
+  <article class="holo dourado anual"><span class="selo">Economize 37%</span><h3>Premium anual</h3><div class="preco"><small>R$</small> <b data-ate="12.49">12,49</b> <small>por mês</small></div><p class="conta">R$ 149,90 por ano. No mensal, 12 × R$ 19,90 dariam R$ 238,80. <b>São R$ 88,90 a menos.</b> Dá R$&nbsp;0,41 por dia.</p>
    <ol class="linha"><li><b>Hoje</b><span>R$ 0. Tudo liberado por 7 dias.</span></li><li><b>Até o 7º dia</b><span>Cancelou, não paga nada.</span></li><li><b>8º dia</b><span>Cobra R$ 149,90 no cartão.</span></li></ol>
-   <a class="botao assinatura" href="app/?utm_source=site&amp;utm_content=plano_anual">Testar 7 dias grátis</a>
+   <a class="botao assinatura" href="app/?utm_source=site&amp;utm_content=plano_anual">Ver meu Rank e testar 7 dias</a>
    <ul><li>Todas as missões, com progressão automática</li><li>Mais de 100 exercícios com vídeo, em 14 trilhas</li><li>Aquecimento, alongamento e recuperação em vídeo</li><li>Testes de Domínio para abrir o próximo movimento</li></ul></article>
-  <article class="holo"><h3>Mensal</h3><div class="preco"><small>R$</small> <b>19,90</b> <small>por mês</small></div><p class="conta">Tudo do anual. Sem teste grátis: cobra na hora, com 7 dias de garantia. Cancele quando quiser.</p><a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_mensal">Assinar mensal</a></article>
-  <article class="holo"><h3>Grátis</h3><div class="preco"><small>R$</small> <b>0</b></div><p class="conta">Avaliação, Rank, histórico, Zona de Penalidade e 2 missões por semana.</p><a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_gratis">Começar grátis</a></article>
+  <article class="holo"><h3>Mensal</h3><div class="preco"><small>R$</small> <b>19,90</b> <small>por mês</small></div><p class="conta">Tudo do anual. Sem teste grátis: cobra na hora, com 7 dias de garantia. Cancele quando quiser.</p><a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_mensal">Ver meu Rank e assinar</a></article>
+  <article class="holo"><h3>Grátis</h3><div class="preco"><small>R$</small> <b>0</b></div><p class="conta">Avaliação, Rank, histórico, Zona de Penalidade e 2 missões por semana.</p><a class="botao secundario" href="app/?utm_source=site&amp;utm_content=plano_gratis">Ver meu Rank grátis</a></article>
  </div>
  <div class="garantia"><b class="sete">7</b><div><h3>dias para desistir depois de pagar</h3><p>Pediu, recebe o dinheiro de volta: <a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a>. O cancelamento é dentro do app.</p></div></div>
 </div></section>

@@ -35,7 +35,6 @@ const trava=()=>{const p=R1.alterna();hero.classList.toggle('travou',p);$('.h2b 
   r.style.setProperty('--t',C[n]);$('.icone',r).style.backgroundPositionX=n*25+'%';
   $('.rotulo',r).textContent=v?'Empurrar':'Ponto de partida';$('strong',r).textContent=v?v[1]:'Tudo bem. Comece na parede.';
   p.textContent=v?frase(v[0]):'Flexão na parede também vale ponto. O treino parte daí.';
-  {const a=$('.botao',r);a.href=a.href.replace(/utm_content=[^&#]*/,'utm_content=flexoes_'+['0','1a4','5a9','10a19','20a34','35mais'][i])}
   f.hidden=true;r.hidden=false;volta=b;$('.botao',r).focus({preventScroll:true});clique(.8,true);vibra(22);
   if(!calmo){
    $('.ganho',r).animate([{transform:'scale(.86)',opacity:0,filter:'brightness(2.2)'},{transform:'scale(1.03)',opacity:1,offset:.6},{transform:'none',filter:'none'}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1)'});
@@ -72,4 +71,10 @@ const pr=$('[data-ate]');new IntersectionObserver((e,o)=>{if(!e[0].isIntersectin
  nv=(t,dt)=>{if(cobre.some(e=>{const r=e.getBoundingClientRect();return r.top<=0&&r.bottom>=innerHeight}))return;if((par^=1)&&!window.__fixo)return;tom=tom.map((v,i)=>mix(v,tomAlvo[i],1-Math.exp(-dt*9)));G.g.viewport(0,0,cv.width,cv.height);P.set({R:[cv.width,cv.height],T:calmo?5:t/1000,N:G.ruido,c:tom,Y:scrollY/innerHeight,V:clamp(velRol/2500,-1,1)});G.quad(P)}}}
 avisos($('.avisos'),clique);olhos($('.olhos'));evolucao($('.evolucao'));$('.olhos').addEventListener('acende',()=>{clique(.7,true);vibra(25)});$('.evolucao').addEventListener('troca',()=>{clique(.8,true);vibra(12)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R1.vis&&!R1.parada)R1.roda()});
+// ---------- medição: até onde a pessoa rolou e qual botão tocou, uma vez cada, no Clarity que a página já usa. Sem dado pessoal
+{const ja=new Set,marca=n=>{if(ja.has(n))return;ja.add(n);try{window.clarity?.('event',n)}catch{}};
+ const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);marca('viu_'+e.target.classList[0])}}),{rootMargin:'-45% 0px -45% 0px'});$$('main>section').forEach(e=>o.observe(e));
+ $$('.opcoes button').forEach(b=>b.addEventListener('click',()=>marca('respondeu_pergunta'))); // só que respondeu, nunca a resposta
+ const LUGAR=[['.aviso','aviso'],['.resposta','resposta'],['.h2c','visual'],['.evolucao','rank_s'],['.final','final'],['.fixo','fixo']];
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href*="app/"]');if(a){const c=a.closest('.planos article'),n=c?'plano_'+(c.matches('.anual')?'anual':$('h3',c).textContent==='Mensal'?'mensal':'gratis'):LUGAR.find(l=>a.closest(l[0]))?.[1];if(n)marca('clique_'+n)}if(e.target.closest?.('#explainer-trigger'))marca('clique_video');if(e.target.closest?.('.ir'))marca('clique_menu_planos')},true)}
 

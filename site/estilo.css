@@ -111,3 +111,12 @@ legend{text-wrap:balance}@media(min-width:900px){.h1c{margin-top:14px}}
 .avisos{transition:opacity .2s}.avisos.longe{opacity:0;pointer-events:none}.avisos.longe *{pointer-events:none!important}
 @media(max-width:899px){.video-box i{width:54px;height:54px;margin:-27px}.video-box i::after{border-left-width:18px;border-block-width:11px}}
 .yt{margin-top:8px}.yt a{display:inline-block;padding:12px 0;font-size:15px}
+/* melhorias de 29/12: topo claro, página mais curta, por que custa mais */
+.h1b .oque{font:600 15px/1.3 var(--titulo);color:#cfefff;letter-spacing:.02em;max-width:none}
+.hero{height:205svh}.olhos{height:230svh}.passos{height:300svh}.evolucao{height:360svh}.final{height:140svh}
+.pilha article{margin-bottom:4svh}.oferta{scroll-margin-top:10px}
+.topo .ir{margin-left:auto;padding:0 14px;font:600 14px var(--titulo);color:#cfefff;text-decoration:none}.topo .ir:hover{text-decoration:underline;text-underline-offset:4px}
+.porque{margin-top:28px}.porque h3{font-size:clamp(22px,6vw,30px);text-wrap:balance}.porque table{width:100%;border-collapse:collapse;margin-top:14px;table-layout:fixed}.porque th,.porque td{text-align:left;vertical-align:top;padding:11px 10px 11px 0;border-top:1px solid #5cc3ff2e;font-size:16px;line-height:1.35}.porque th{border:0;padding-top:8px;font:600 15px/1.25 var(--titulo);color:var(--apoio)}.porque td{color:var(--apoio)}.porque th+th,.porque td+td{padding-left:14px;color:#fff;background:#5cc3ff14}.porque th+th{color:#cfefff}.porque td+td{font-weight:600}
+.comeca{margin-top:28px;font-size:16px;color:#dbe7f7;max-width:52ch}.comeca+.planos{margin-top:16px}
+@media(max-width:899px){.hero{--h:clamp(200px,100svh - 418px,600px)}.hero.um .carta{margin-top:-28px}.hero.um .leque canvas{margin-top:calc(var(--h)*-.5 - 6px)}.pilha article{grid-template-rows:min(24svh,200px) auto}.atributos{padding:70px 0 30px}.lista-at{gap:10px}.lista-at article{grid-template-columns:92px 1fr;gap:14px;padding:10px}.lista-at i{width:92px;height:92px}.lista-at h3{font-size:22px}.lista-at p{margin:2px 0 8px;font-size:15px}.oferta{padding-top:80px}.duvidas{padding:60px 0}.video{padding:50px 0 60px}.ese{padding:50px 0 30px}}
+@media(min-width:900px){.h1b .oque{font-size:20px}.porque{max-width:760px}.planos .botao{padding-inline:12px;letter-spacing:.06em}.pilha article{margin-bottom:9svh}}
