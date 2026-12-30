@@ -1,0 +1,1 @@
+const e="ascenda-rank-reveal-pending";function n(){try{sessionStorage.setItem(e,"1")}catch{}}function a(){try{return sessionStorage.getItem(e)==="1"}catch{return!1}}function t(){try{sessionStorage.removeItem(e)}catch{}}export{t as c,n as m,a as r};
