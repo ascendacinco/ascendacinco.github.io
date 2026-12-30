@@ -1,0 +1,1 @@
+import{j as s}from"./react-CFn_xQk-.js";import{u as e,a}from"./index-BsTTqvYA.js";import{L as t}from"./icons-DF3ufsKg.js";function m(){const{t:r}=e();return a()?null:s.jsxs("span",{className:"sub-seal",children:[s.jsx(t,{size:11,strokeWidth:2.6,"aria-hidden":!0})," ",r("seal.sub")]})}export{m as S};
