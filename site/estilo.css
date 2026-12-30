@@ -120,3 +120,28 @@ legend{text-wrap:balance}@media(min-width:900px){.h1c{margin-top:14px}}
 .f-txt p{text-wrap:balance}.comeca{margin-top:28px;font-size:16px;color:#dbe7f7;max-width:52ch}.comeca+.planos{margin-top:16px}
 @media(max-width:899px){.hero{--h:clamp(200px,100svh - 418px,600px)}.hero.um .carta{margin-top:-28px}.hero.um .leque canvas{margin-top:calc(var(--h)*-.5 - 6px)}.pilha article{grid-template-rows:min(24svh,200px) auto}.atributos{padding:70px 0 30px}.lista-at{gap:10px}.lista-at article{grid-template-columns:92px 1fr;gap:14px;padding:10px}.lista-at i{width:92px;height:92px}.lista-at h3{font-size:22px}.lista-at p{margin:2px 0 8px;font-size:15px}.oferta{padding-top:80px}.duvidas{padding:60px 0}.video{padding:50px 0 60px}.ese{padding:50px 0 30px}}
 @media(min-width:900px){.h1b .oque{font-size:20px}.porque{max-width:760px}.planos .botao{padding-inline:12px;letter-spacing:.06em}.pilha article{margin-bottom:9svh}}
+
+/* sinal de rolagem: a próxima parte aparece cortada na beirada da tela */
+.hero{--esp:74px;--larg:min(78vw,300px)}
+.espia{position:absolute;z-index:5;left:50%;bottom:-70px;width:var(--larg);height:calc(var(--esp) + 70px);margin-left:calc(var(--larg)/-2);display:grid;grid-template-rows:28px 1fr;justify-items:center;color:#cfefff;text-decoration:none;opacity:calc(1 - var(--a)*1.6);transform:translateY(calc(var(--a)*-90px))}
+.hero:not(.um) .espia{visibility:hidden}
+.espia span{display:flex;align-items:center;gap:6px;font:600 15px/1 var(--titulo)}
+.espia svg{animation:desce 2.3s ease-in-out infinite}
+@keyframes desce{0%,100%{transform:translateY(-2px);opacity:.6}50%{transform:translateY(3px);opacity:1}}
+.espia i{display:block;width:100%;border:1px solid rgb(92 195 255/.6);border-bottom:0;border-radius:22px 22px 0 0;padding:6px 6px 0;background:#020812;box-shadow:0 0 44px -8px var(--luz);overflow:hidden}
+.espia img{width:100%;border-radius:16px 16px 0 0}
+@media(max-width:899px){.hero.um .h1c{bottom:calc(var(--esp) + 6px)}.hero{--h:clamp(176px,100svh - 380px - var(--esp),600px)}.hero.um .carta{margin-top:-54px}.hero.um .leque canvas{margin-top:calc(var(--h)*-.5 - 32px)}}
+@media(max-width:899px) and (max-height:700px){.hero{--esp:62px;--h:clamp(176px,100svh - 424px,600px)}.espia{grid-template-rows:26px 1fr}}
+@media(min-width:900px){.hero{--larg:320px}.espia{left:max(6vw,calc(50vw - 600px));margin:0}.espia span{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.espia svg{animation:none}}
+@media(max-width:899px){.volta{margin-bottom:2px}}
+/* quem vem da assinatura do app */
+.chegou,.ao-plano{display:none}
+.do-app :is(.hero,.olhos,.passos,.evolucao,.atributos,.final,.planos,.comeca,.oferta .wrap>h2,.oferta .wrap>.apoio,.ir,#som,.fixo,.avisos){display:none!important}
+.do-app .chegou{display:block;padding:92px 0 0}
+.do-app .chegou h1{font-size:clamp(32px,9vw,54px);line-height:1.04;margin-top:8px}
+.do-app .video{padding-top:34px}
+.do-app .oferta{padding-top:50px}
+.do-app .porque{margin-top:0}
+.do-app .ao-plano{display:flex;position:fixed;z-index:9;left:16px;right:16px;bottom:14px;max-width:420px;margin-inline:auto}
+.do-app footer{padding-bottom:96px}

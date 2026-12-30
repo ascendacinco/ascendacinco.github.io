@@ -36,7 +36,8 @@
   })(window, document, "clarity", "script", "zmj2iqfb4z");
 })();
 </script>
-<link rel="stylesheet" href="site/estilo.css">
+<script>if(new URLSearchParams(location.search).get('de')==='app')document.documentElement.className='do-app'</script>
+<link rel="stylesheet" href="site/estilo.css?v=3012">
 <noscript><style>canvas,.leque,.carta,.pergunta,.escada,.aviso,#som,.olhos,.evolucao,.passos,.h2b,.h2c,.visor{display:none!important}.hero,.olhos,.passos,.evolucao,.final{height:auto!important}.tela{position:relative!important;height:auto!important;min-height:0!important;padding:90px 16px 40px}.palco{height:auto!important}.tela *{position:static!important;opacity:1!important;transform:none!important;translate:none!important;filter:none!important;visibility:visible!important}.nojs{position:fixed;z-index:20;inset:auto 0 0;padding:14px;background:#07182e;text-align:center}</style></noscript>
 </head>
 <body>
@@ -52,6 +53,7 @@
   <form class="pergunta" onsubmit="return false"><fieldset><legend>Quantas flexões você faz seguidas?</legend><div class="opcoes"><button type="button">Nenhuma</button><button type="button">1–4</button><button type="button">5–9</button><button type="button">10–19</button><button type="button">20–34</button><button type="button">35+</button></div></fieldset><p class="miudo">Grátis · cerca de 4 minutos · sem cartão · 18+</p></form>
   <div class="resposta" aria-live="polite" hidden><div class="ganho holo"><i class="icone"></i><div><span class="rotulo"></span><strong></strong><p></p></div></div><a class="botao principal" href="app/?utm_source=site&amp;utm_content=pergunta">Descobrir meu Rank</a><button type="button" class="volta">Mudar resposta</button></div>
  </div>
+ <a class="espia" href="#por-dentro"><span>Veja como funciona<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><i aria-hidden="true"><img src="site/img/espia.webp" alt="" width="468" height="190"></i></a>
  <div class="h2b"><h2>Cada treino muda quem ele é.</h2><p aria-live="polite">Equipamento você ganha treinando. O card e o filtro você escolhe.</p></div>
  <div class="h2c"><dl class="visor"><div><dt>Equipamento</dt><dd></dd></div><div><dt>Card</dt><dd></dd></div><div><dt>Filtro</dt><dd></dd></div></dl><button type="button" class="botao secundario parar">Parar neste visual</button><a class="botao principal rankdele" href="app/?utm_source=site&amp;utm_content=visual">Descobrir o Rank dele</a></div>
 </div></div></section>
@@ -61,7 +63,7 @@
 <section class="olhos cena"><div class="tela"><canvas aria-hidden="true"></canvas><div class="palco"><div class="frases">
  <p class="fala on">Você já começou a treinar.</p><p class="fala">E já parou.</p><p class="fala">Força de vontade acaba.</p><h2 class="fala">O Sistema, não.</h2></div></div></div></section>
 
-<section class="passos" data-s><div class="tela"><div class="palco">
+<section class="passos" id="por-dentro" data-s><div class="tela"><div class="palco">
  <div class="p-txt"><h2>Do sofá à primeira missão.</h2><ol>
   <li class="on"><b>Marque o que você já faz</b><span>Flexão na parede ou de um braço. Todo ponto de partida serve.</span></li>
   <li><b>Veja seu Rank e seu elo fraco</b><span>Você confirma o e-mail e o resultado aparece: cinco notas e o ponto que segura você.</span></li>
@@ -69,6 +71,8 @@
   <li><b>Suba e equipe</b><span>Seu treino vira nota, Level e armadura.</span></li></ol></div>
  <div class="fone"><div class="aparelho" role="img" aria-label="O app sendo usado: marcar exercícios, ver o pentágono, cumprir a missão e evoluir o personagem"></div></div>
 </div></div></section>
+
+<section class="chegou"><div class="wrap"><p class="rotulo">[Sistema] Por dentro do app</p><h1>Decida com calma.</h1><p class="apoio">Seu Rank e seu plano continuam guardados no app.</p></div></section>
 
 <section class="video"><div class="wrap"><h2>Veja o Sistema funcionando.</h2><p class="apoio">Vídeo de 4 minutos, do Rank E ao S.</p><div class="video-box" id="explainer-box"><a id="explainer-trigger" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5grMJSH-BM8" aria-label="Assistir ao vídeo: como funciona o Ascenda 5"><img src="site/img/video.webp" alt="" width="1280" height="720" loading="lazy"><i aria-hidden="true"></i></a></div><p class="yt"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5grMJSH-BM8">Abrir no YouTube</a></p></div></section>
 
@@ -131,6 +135,7 @@
 <footer><div class="wrap"><img src="site/img/logo-horizontal.webp" alt="Ascenda 5" width="640" height="120"><p>Use o Sistema. Ascenda.</p><nav><a href="privacidade.html">Política de Privacidade</a><a href="app/#/terms">Termos de Uso</a><a href="excluir-conta.html">Excluir conta e dados</a><a target="_blank" rel="noopener" href="https://www.instagram.com/ascenda.5/">Instagram</a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@ascendacinco">TikTok</a><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61597004793889">Facebook</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@ascenda5">YouTube</a><a href="mailto:ascendacinco@gmail.com">ascendacinco@gmail.com</a></nav><p class="refs">Cards e números de exemplo. Imagens do Ascendido ilustrativas. Em caso de dor forte ou lesão, procure um profissional de saúde.</p></div></footer>
 <aside class="avisos" aria-label="Avisos do Sistema"></aside>
 <a class="fixo botao principal" href="app/?utm_source=site&amp;utm_content=fixo" tabindex="-1">Descobrir meu Rank</a>
+<button type="button" class="ao-plano botao assinatura">Voltar para o meu plano</button>
 <noscript><p class="nojs"><a href="app/?utm_source=site&amp;utm_content=sem_js">Descobrir meu Rank</a></p></noscript>
 <script>
 {
@@ -215,5 +220,5 @@
   }
 }
 </script>
-<script type="module" src="site/site.js"></script>
+<script type="module" src="site/site.js?v=3012"></script>
 </body></html>
