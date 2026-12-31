@@ -4,7 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#05080f" />
+    <!-- A cor segue o tema do celular, e o fundo já nasce certo: sem clarão branco nem preto ao abrir. As mesmas cores de src/theme.css. -->
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1726" />
+    <style>html { background: #070d17; color-scheme: dark light } @media (prefers-color-scheme: light) { html { background: #f4f6f9 } }</style>
     <link rel="icon" type="image/png" sizes="192x192" href="/app/icons/icon-192.png" />
     <link rel="icon" type="image/webp" href="/app/icons/icon-96.webp" />
     <!-- iOS/Safari ignora ícone WebP e manifest: sem apple-touch-icon em PNG, a tela inicial cai no "A" genérico. -->
@@ -83,6 +87,10 @@
         });
       })();
     </script>
+    <script>
+      // Quiz que veio do Instagram (src/services/handoff.ts): a chave sai do endereço ANTES de o Clarity e o Pixel lerem a página.
+      (function () { var m = /^#\/abrir\/(.+)$/.exec(location.hash); if (m) { window.__ASCENDA_LEVAR__ = m[1]; history.replaceState(null, '', location.pathname + location.search + '#/abrir'); } })();
+    </script>
     <script type="text/javascript">
       (function () {
         // Só no navegador: no app Android/iOS (Capacitor serve em localhost) o Clarity não carrega.
@@ -111,27 +119,28 @@
         })(window, document, "clarity", "script", "zmj2iqfb4z");
       })();
     </script>
-    <script type="module" crossorigin src="/app/assets/index-bEtI3Ycw.js"></script>
+    <script type="module" crossorigin src="/app/assets/index-CRQJlD-6.js"></script>
     <link rel="modulepreload" crossorigin href="/app/assets/react-CFn_xQk-.js">
     <link rel="modulepreload" crossorigin href="/app/assets/vendor-D72q32Kt.js">
     <link rel="modulepreload" crossorigin href="/app/assets/zod-XPiR0DSs.js">
-    <link rel="stylesheet" crossorigin href="/app/assets/index-CmFO4NNV.css">
-    <link rel="modulepreload" crossorigin href="/app/assets/EntryPages-yYYvIpHt.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/RankQuizPage-DXrR2uaH.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/NeedButton-3YGN_SAk.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/icons-DF3ufsKg.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/PersonalizeAfterRank--NPKtit8.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/clarityHush-BqQgBAmG.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/HealthTermsConsent-cszwEemi.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/RungCard-BbIiA3i3.js">
-    <link rel="modulepreload" crossorigin href="/app/assets/Accessories-DWpvpBcS.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/icons-BiqiHfWu.js">
+    <link rel="stylesheet" crossorigin href="/app/assets/index-aGW92SWk.css">
+    <link rel="modulepreload" crossorigin href="/app/assets/EntryPages-C3Ih-gwR.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/RankQuizPage-CIoPPOvB.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/NeedButton-DXZf8Yrh.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/HealthTermsConsent-DElUckdl.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/RungCard-OQk-JOEn.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/PersonalizeAfterRank-HFuscap_.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/clarityHush-BvcmvUFp.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/RankBadge-BuMyFIE0.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/rankArt-ZKgfWgsY.js">
+    <link rel="modulepreload" crossorigin href="/app/assets/QuizPieces-NMNAvcTN.js">
     <link rel="modulepreload" crossorigin href="/app/assets/exitReason-W9S-8RMe.js">
     <link rel="modulepreload" crossorigin href="/app/assets/rankRevealFlow-pRFOjL8z.js">
     <link rel="modulepreload" crossorigin href="/app/assets/systemIntro-C-7WF264.js">
-    <link rel="preload" as="style" crossorigin href="/app/assets/NeedButton-CIQdmDOq.css">
-    <link rel="preload" as="style" crossorigin href="/app/assets/PersonalizeAfterRank-DbFlWgNj.css">
-    <link rel="preload" as="style" crossorigin href="/app/assets/HealthTermsConsent-C6hAiYhW.css">
-    <link rel="preload" as="style" crossorigin href="/app/assets/RungCard-B8atlw5B.css">
+    <link rel="preload" as="style" crossorigin href="/app/assets/rank-quiz-DsB670Fy.css">
+    <link rel="preload" as="style" crossorigin href="/app/assets/RungCard-DSQprFQw.css">
+    <link rel="preload" as="style" crossorigin href="/app/assets/PersonalizeAfterRank-CCDNP2tD.css">
   </head>
   <!-- data-clarity-mask: o Clarity grava cliques e rolagem, mas todo texto do app (respostas de saúde, nome, números) sai mascarado. Fica no
        body: as janelas do app abrem fora do #root, e só com a marca nele elas iam sem máscara (25/12/2026). -->
