@@ -1,0 +1,1 @@
+import{u as i,A as l,dt as o}from"./index-D-kX7XQf.js";function d(){const{t:e,tx:r}=i();return(t,u=!1)=>{const a=t.day?.kind??t.dayKind??"power",s=t.focus??"PUX",n=r(l[s].name);return a!=="power"?e(`split.${a}`):u||(t.day?.split??t.split)?.kind==="pplul"?n:e("abc.label",{letter:o[s],name:n})}}export{d as u};
