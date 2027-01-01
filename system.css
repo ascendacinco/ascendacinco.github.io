@@ -28,23 +28,27 @@ img{display:block;max-width:100%}
 .rotulo{display:block;font:600 .75rem/1.4 var(--titulo);letter-spacing:.24em;text-transform:uppercase;color:var(--azul)}
 
 /* Botões: 48px, canto de 3px, Chakra Petch 600 de 14px */
-.botao{display:flex;align-items:center;justify-content:center;min-height:3rem;padding:.4rem 1rem;border-radius:3px;border:1px solid transparent;font:600 .875rem/1.25 var(--titulo);letter-spacing:.12em;text-transform:uppercase;text-align:center;text-decoration:none}
-.principal{background:linear-gradient(180deg,#d9f0ff,#86ccff);color:#04101f;box-shadow:0 0 1.4rem -.5rem var(--luz)}
-.principal:hover{background:linear-gradient(180deg,#eaf7ff,#9fd7ff)}
-.secundario{background:#061325;border-color:rgb(92 195 255/.55);color:var(--texto)}
-.secundario:hover{border-color:var(--luz)}
-.assinatura{background:linear-gradient(180deg,#ffe9b8,#f0bd5c);color:#1a1103}
-.assinatura:hover{background:linear-gradient(180deg,#fff1cf,#f6c971)}
+.botao{--corte:13px;--curva:13px;display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.35rem 1.25rem;cursor:pointer;font-family:var(--titulo);font-size:1rem;font-weight:600;letter-spacing:.015em;text-align:center;text-decoration:none;transition:transform .15s ease}
+.botao:active{transform:scale(.985)}
+/* A forma do cristal, a mesma do app: corte reto em cima à esquerda e embaixo à direita, curva nos outros dois cantos. */
+.botao,.card.holo{--beira:rgb(190 215 255/.16);--placa:linear-gradient(180deg,#152135f0,#0f1929f0);position:relative;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none}
+:is(.botao,.card.holo)::before,:is(.botao,.card.holo)::after{content:'';position:absolute;z-index:-1;height:auto;pointer-events:none;clip-path:polygon(var(--k) 0,100% 0,100% calc(100% - var(--k)),calc(100% - var(--k)) 100%,0 100%,0 var(--k))}
+:is(.botao,.card.holo)::before{inset:0;--k:var(--corte);border-radius:0 var(--curva);background:linear-gradient(var(--beira) 0 0),#0f1929}
+:is(.botao,.card.holo)::after{inset:1px;--k:calc(var(--corte) - .586px);border-radius:0 calc(var(--curva) - 1px);background:var(--placa)}
+.card.holo{--corte:18px;--curva:16px}
+.principal{color:#0a1626;--placa:linear-gradient(90deg,transparent 18%,#19d3dc 50%,transparent 82%) 50% 100%/100% 2px no-repeat,linear-gradient(180deg,#fff,#cfe0f2)}.principal::before{background:#fff}
+.secundario{color:var(--texto);--beira:rgb(111 134 166/.7)}.secundario:hover{--beira:#66e3ee}
+.assinatura{color:#1a1103;--placa:linear-gradient(180deg,#ffe9b8,#f0bd5c)}.assinatura::before{background:linear-gradient(180deg,#fff3d6,#d9a13c)}
 
-/* Janela do Sistema: simples por padrão, .forte para a principal da tela */
-.holo{--tom:var(--luz);position:relative;padding:1rem;border-radius:3px;border:1px solid color-mix(in srgb,var(--tom) 34%,transparent);
+/* Janela do Sistema (holograma): só quando o Sistema fala. Simples por padrão, .forte para a principal da tela */
+.holo:not(.card){--tom:var(--luz);position:relative;padding:1rem;border-radius:3px;border:1px solid color-mix(in srgb,var(--tom) 34%,transparent);
   background:linear-gradient(180deg,color-mix(in srgb,var(--tom) 12%,transparent),transparent 34%),repeating-linear-gradient(180deg,color-mix(in srgb,var(--tom) 3%,transparent) 0 1px,transparent 1px 4px),rgb(4 11 26/.94);
   box-shadow:0 0 1.6rem -.6rem color-mix(in srgb,var(--tom) 70%,transparent),inset 0 0 1.9rem -1.1rem color-mix(in srgb,var(--tom) 80%,transparent),0 1.1rem 2.5rem rgb(0 0 0/.45)}
-.holo::before{content:'';position:absolute;inset:-1px 18% auto;height:1px;background:linear-gradient(90deg,transparent,#eaf7ff,transparent);pointer-events:none}
-.holo::after{content:'';position:absolute;inset:-1px;pointer-events:none;background:
+.holo:not(.card)::before{content:'';position:absolute;inset:-1px 18% auto;height:1px;background:linear-gradient(90deg,transparent,#eaf7ff,transparent);pointer-events:none}
+.holo:not(.card)::after{content:'';position:absolute;inset:-1px;pointer-events:none;background:
   linear-gradient(var(--tom) 0 0) 0 0/14px 2px,linear-gradient(var(--tom) 0 0) 0 0/2px 14px,linear-gradient(var(--tom) 0 0) 100% 0/14px 2px,linear-gradient(var(--tom) 0 0) 100% 0/2px 14px,
   linear-gradient(var(--tom) 0 0) 0 100%/14px 2px,linear-gradient(var(--tom) 0 0) 0 100%/2px 14px,linear-gradient(var(--tom) 0 0) 100% 100%/14px 2px,linear-gradient(var(--tom) 0 0) 100% 100%/2px 14px;background-repeat:no-repeat}
-.holo.forte{background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--tom) 30%,transparent),transparent),repeating-linear-gradient(180deg,color-mix(in srgb,var(--tom) 7%,transparent) 0 1px,transparent 1px 4px),rgb(4 14 32/.95);
+.holo.forte:not(.card){background:radial-gradient(120% 70% at 50% 0,color-mix(in srgb,var(--tom) 30%,transparent),transparent),repeating-linear-gradient(180deg,color-mix(in srgb,var(--tom) 7%,transparent) 0 1px,transparent 1px 4px),rgb(4 14 32/.95);
   box-shadow:0 0 2.2rem -.4rem color-mix(in srgb,var(--tom) 70%,transparent),inset 0 0 1.9rem -1rem var(--tom)}
 .holo.vermelho{--tom:var(--alerta)}.holo.dourado{--tom:var(--ouro)}
 .holo .rotulo{color:color-mix(in srgb,var(--tom) 72%,#fff)}
@@ -58,7 +62,7 @@ img{display:block;max-width:100%}
 .documento header a{display:inline-flex;align-items:center;min-height:2.75rem}
 .documento h1{font-size:1.5rem;line-height:1.2;margin:1.5rem 0 .75rem}
 .documento h2{font-size:1.125rem;margin:2rem 0 .5rem;color:var(--texto);display:flex;align-items:center;gap:.6rem}
-.documento h2::before{content:'';flex:none;width:7px;height:7px;background:var(--luz);transform:rotate(45deg)}
+.documento h2::before{content:'';flex:none;width:11px;height:11px;background:linear-gradient(135deg,#19d3dc,#3e7bff);clip-path:polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%)}
 .documento p,.documento li{color:var(--apoio);margin:.5rem 0}
 .documento ul,.documento ol{padding-left:1.25rem}
 .documento b,.documento strong{color:var(--texto)}
